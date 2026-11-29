@@ -187,7 +187,7 @@ function UserDashboard({ user, login, logout }) {
   return (
     <>
       <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
-        <h2 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Mi perfil</h2>
+        <p className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Mi perfil</p>
       </header>
 
       <main className="flex-1 p-6 lg:p-8 pb-32 animate-page-entry space-y-6 max-w-2xl mx-auto">
@@ -216,7 +216,7 @@ function UserDashboard({ user, login, logout }) {
         {/* Formulario de edición o panel de navegación */}
         {isEditing ? (
           <div className="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-primary/5 dark:border-slate-700/80 space-y-4 animate-feedback shadow-md shadow-primary/5 dark:shadow-black/20">
-            <h3 className="font-bold text-lg text-primary/95 dark:text-slate-100 mb-2">Editar Datos Personales</h3>
+            <h2 className="font-bold text-lg text-primary/95 dark:text-slate-100 mb-2">Editar Datos Personales</h2>
             
             {updateFeedback && (
               <div className={`p-3 rounded-xl text-xs font-semibold text-center ${updateFeedback.type === 'success' ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-650'}`}>
@@ -268,7 +268,7 @@ function UserDashboard({ user, login, logout }) {
 
               <div>
                 <label className="text-xs font-bold text-muted dark:text-slate-455 uppercase tracking-wider block mb-1.5">Número de Celular</label>
-                <input 
+                <input inputMode="numeric" 
                   type="tel" 
                   value={editPhone} 
                   onChange={(e) => setEditPhone(e.target.value)} 
@@ -305,7 +305,7 @@ function UserDashboard({ user, login, logout }) {
                   <span className="material-symbols-outlined text-2xl">admin_panel_settings</span>
                 </div>
                 <div className="flex-1 min-w-0 text-left">
-                  <h3 className="font-bold text-teal-800 dark:text-teal-450 text-sm leading-snug">Consola de administración</h3>
+                  <h2 className="font-bold text-teal-800 dark:text-teal-450 text-sm leading-snug">Consola de administración</h2>
                   <p className="text-xs text-teal-900/70 dark:text-slate-350 mt-1 leading-snug">Gestionar verificaciones, buzón de reclamos, chats de soporte y estadísticas.</p>
                 </div>
                 <span className="material-symbols-outlined text-teal-800/40 dark:text-teal-400/40 text-lg shrink-0">chevron_right</span>
@@ -320,7 +320,7 @@ function UserDashboard({ user, login, logout }) {
                 <span className="material-symbols-outlined text-2xl">chat</span>
               </div>
               <div className="flex-1 min-w-0 text-left">
-                <h3 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Mis Chats</h3>
+                <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Mis Chats</h2>
                 <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Ver tus conversaciones con clientes y profesionales.</p>
               </div>
               <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
@@ -336,7 +336,7 @@ function UserDashboard({ user, login, logout }) {
                     <span className="material-symbols-outlined text-2xl">visibility</span>
                   </div>
                   <div className="flex-1 min-w-0 text-left">
-                    <h3 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ver Mi perfil Público</h3>
+                    <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ver Mi perfil Público</h2>
                     <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Revisar cómo visualizan los clientes tu perfil y reseñas.</p>
                   </div>
                   <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
@@ -350,7 +350,7 @@ function UserDashboard({ user, login, logout }) {
                     <span className="material-symbols-outlined text-2xl">manage_accounts</span>
                   </div>
                   <div className="flex-1 min-w-0 text-left">
-                    <h3 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ajustes del Perfil Profesional</h3>
+                    <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ajustes del Perfil Profesional</h2>
                     <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Modificar tu biografía, catalogar tus servicios, actualizar ubicación y estado en línea.</p>
                   </div>
                   <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
@@ -360,10 +360,10 @@ function UserDashboard({ user, login, logout }) {
                 <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-primary/5 dark:border-slate-700/80 space-y-4 shadow-md shadow-primary/5 dark:shadow-black/20">
                   <div className="flex justify-between items-center flex-wrap gap-2">
                     <div>
-                      <h3 className="font-bold text-primary/95 dark:text-slate-100 flex items-center gap-1.5 text-sm">
+                      <h2 className="font-bold text-primary/95 dark:text-slate-100 flex items-center gap-1.5 text-sm">
                         <span className="material-symbols-outlined text-muted dark:text-teal-450">photo_library</span>
                         Mi Galería de Trabajos
-                      </h3>
+                      </h2>
                       <p className="text-xs text-primary/70 dark:text-slate-350 mt-1">Sube hasta 6 fotos de tus trabajos anteriores para que los clientes las vean.</p>
                     </div>
                     
@@ -430,7 +430,7 @@ function UserDashboard({ user, login, logout }) {
                   <span className="material-symbols-outlined text-2xl">settings</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ajustes de la Cuenta</h3>
+                  <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ajustes de la Cuenta</h2>
                   <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Modificar tu foto de perfil, nombre, correo y teléfono de contacto.</p>
                 </div>
                 <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>

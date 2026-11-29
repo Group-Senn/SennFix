@@ -179,7 +179,7 @@ function Profile() {
                 alt={professional.name}
                 className="w-24 h-24 rounded-2xl object-cover ring-4 ring-white dark:ring-slate-800 bg-slate-100 dark:bg-slate-700"
               />
-              <h1 className="mt-3 font-display text-2xl font-extrabold leading-tight text-ink dark:text-white">{professional.name}</h1>
+              <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-ink dark:text-white">{professional.name}</h1>
               {professional.specialty && <p className="text-muted dark:text-slate-400">{professional.specialty}</p>}
 
               <div className="mt-3 flex flex-wrap items-center gap-2">

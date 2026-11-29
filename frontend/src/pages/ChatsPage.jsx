@@ -31,7 +31,7 @@ function ChatsPage() {
   return (
     <>
       <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
-        <h2 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Chats</h2>
+        <h1 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Chats</h1>
       </header>
 
       <main className="flex-1 pb-32">
@@ -71,7 +71,7 @@ function ChatsPage() {
                 </div>
                 <div className="flex-1 overflow-hidden">
                   <div className="flex justify-between items-start">
-                    <h3 className="font-bold text-primary dark:text-slate-100">{chat.other_user_name}</h3>
+                    <h2 className="font-bold text-primary dark:text-slate-100">{chat.other_user_name}</h2>
                     <p className="text-xs text-muted flex-shrink-0">
                       {chat.last_message_time ? new Date(chat.last_message_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}
                     </p>

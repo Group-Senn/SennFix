@@ -222,7 +222,7 @@ function PhoneVerificationModal({ phoneNumber, onVerified, onClose }) {
             {codeSent && (
               <div className="flex justify-center gap-2 sm:gap-3 py-2" onPaste={handlePaste}>
                 {otp.map((digit, idx) => (
-                  <input
+                  <input inputMode="numeric"
                     key={idx}
                     ref={el => inputRefs.current[idx] = el}
                     type="text"

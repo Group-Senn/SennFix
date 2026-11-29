@@ -1971,7 +1971,7 @@ function AdminDashboardPage() {
 
                   <div>
                     <label className="text-xs font-bold text-primary/85 dark:text-slate-300 block mb-2">Teléfono Celular</label>
-                    <input
+                    <input inputMode="numeric"
                       type="text"
                       value={adminProfilePhone}
                       onChange={e => setAdminProfilePhone(e.target.value)}

@@ -185,7 +185,7 @@ function RegisterPage() {
                   <label htmlFor="reg-ci" className="text-xs font-bold text-primary/80 dark:text-slate-350 tracking-wider uppercase mb-1.5 block">C.I. (opcional)</label>
                   <div className="relative">
                     <span aria-hidden="true" className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400 text-lg">badge</span>
-                    <input 
+                    <input inputMode="numeric" 
                       type="text" 
                       maxLength={8} 
                       id="reg-ci" value={identityCard} autoComplete="off" 

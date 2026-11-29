@@ -208,7 +208,7 @@ function ChatRoomPage() {
           <span className="material-symbols-outlined">arrow_back</span>
         </Link>
         <div className="flex-1">
-          <h2 className="font-bold text-primary dark:text-slate-100">{otherUser?.name || 'Cargando...'}</h2>
+          <h1 className="font-bold text-primary dark:text-slate-100">{otherUser?.name || 'Cargando...'}</h1>
           <p className="text-xs text-muted dark:text-slate-450">En línea</p>
         </div>
         
@@ -311,7 +311,7 @@ function ChatRoomPage() {
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
-              <h3 className="font-display text-lg font-bold text-primary dark:text-slate-100">Calificar a {otherUser?.name}</h3>
+              <h2 className="font-display text-lg font-bold text-primary dark:text-slate-100">Calificar a {otherUser?.name}</h2>
               <button 
                 type="button" 
                 onClick={() => setShowReviewModal(false)} 
@@ -358,10 +358,10 @@ function ChatRoomPage() {
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
-              <h3 className="font-display text-lg font-bold text-error dark:text-red-400 flex items-center gap-1.5">
+              <h2 className="font-display text-lg font-bold text-error dark:text-red-400 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-error">report</span>
                 Reportar Usuario
-              </h3>
+              </h2>
               <button 
                 type="button" 
                 onClick={() => setShowReportModal(false)} 

@@ -248,7 +248,7 @@ function EditProfessionalPage() {
         >
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
-        <h2 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Editar Perfil Profesional</h2>
+        <h1 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Editar Perfil Profesional</h1>
       </header>
       <div className="flex flex-col items-center justify-start min-h-screen pt-4 px-4 pb-32 bg-background-light dark:bg-background-dark">
         <div className="w-full max-w-md lg:max-w-3xl p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
@@ -387,13 +387,13 @@ function EditProfessionalPage() {
               <label className="text-xs font-bold text-primary/80 dark:text-slate-350 tracking-wider uppercase mb-1.5 block">
                 Radio de Acción (km) (Opcional)
               </label>
-              <input
+              <input inputMode="numeric"
                 type="number"
                 name="action_radius"
                 value={formData.action_radius}
                 onChange={handleChange}
                 min="1"
-                max="100"
+                max="50"
                 className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
               />
             </div>

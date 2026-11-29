@@ -17,7 +17,7 @@ function TermsAndConditionsPage() {
         >
           <span className="material-symbols-outlined">arrow_back</span>
         </button>
-        <h2 className="font-display text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Términos y Condiciones</h2>
+        <p className="font-display text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Términos y Condiciones</p>
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-8 space-y-6">

@@ -671,13 +671,13 @@ function RegisterProfessionalPage() {
                   <label htmlFor="action_radius" className="text-xs font-bold text-primary/80 dark:text-slate-350 tracking-wider uppercase mb-1.5 block">
                     Radio de Acción (km) (Opcional)
                   </label>
-                  <input id="action_radius"
+                  <input inputMode="numeric" id="action_radius"
                     type="number"
                     name="action_radius"
                     value={formData.action_radius}
                     onChange={handleChange}
                     min="1"
-                    max="100"
+                    max="50"
                     className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                   />
                   <span className="text-xs text-muted dark:text-slate-450 block mt-1">Ej: 10 (km)</span>
