@@ -36,6 +36,17 @@ function App() {
   const location = useLocation();
   const { isAuthenticated } = useAuth();
 
+  // Dirección oficial de cada página: sennfix.com, aunque se abra desde senn-fix.vercel.app (evita contenido duplicado en Google)
+  useEffect(() => {
+    let link = document.querySelector('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = `https://sennfix.com${location.pathname}`;
+  }, [location.pathname]);
+
   useEffect(() => {
     const requestPermissions = async () => {
       if (Capacitor.isNativePlatform()) {

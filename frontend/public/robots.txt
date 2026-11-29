@@ -1,0 +1,11 @@
+# Pantallas privadas o personales: no tienen sentido en Google
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /chats
+Disallow: /my-profile
+Disallow: /panel
+Disallow: /profile/edit/
+Disallow: /jobs/
+
+Sitemap: https://sennfix.com/sitemap.xml

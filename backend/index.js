@@ -3213,6 +3213,34 @@ app.post('/api/explore/posts', authMiddleware, upload.single('image'), async (re
 });
 
 // Ruta raíz para evitar el Cannot GET /
+// Sitemap para Google: páginas públicas, cada oficio y cada perfil de profesional activo.
+// La web (Vercel) reenvía https://sennfix.com/sitemap.xml a esta ruta.
+const SITE_URL = 'https://sennfix.com';
+const xmlEscape = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+app.get('/sitemap.xml', async (req, res) => {
+  try {
+    const [{ rows: services }, { rows: pros }] = await Promise.all([
+      db.query('SELECT name FROM services ORDER BY name'),
+      db.query("SELECT p.id FROM professionals p JOIN users u ON u.id = p.id WHERE u.account_status = 'active'"),
+    ]);
+    const paths = ['/', '/home', '/explore', '/services', '/map',
+      '/legal/terms-and-conditions', '/legal/privacy-policy', '/legal/no-labor-relationship',
+      ...services.map(s => `/services/${encodeURIComponent(s.name)}`),
+      ...pros.map(p => `/profile/${p.id}`)];
+    const urls = paths.map(path => `  <url><loc>${xmlEscape(SITE_URL + path)}</loc></url>`).join('\n');
+    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`);
+  } catch (error) {
+    console.error('Error al generar el sitemap:', error);
+    res.status(500).send('Error al generar el sitemap');
+  }
+});
+
 app.get('/', (req, res) => {
   res.status(200).json({
     app: "SENN FIX API",
