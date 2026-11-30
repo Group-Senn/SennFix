@@ -15,7 +15,9 @@
     <!-- Íconos redondeados solo para la barra de celular: se piden aparte porque icon_names recorta toda la petición -->
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&icon_names=explore,forum,home,insights,location_on,person&display=block" rel="stylesheet" />
     <script>
-      window.API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+      // Solo el servidor de desarrollo (localhost CON puerto, ej. :5173) usa el backend local.
+      // La app de Android también corre en https://localhost, pero sin puerto: debe ir a producción.
+      window.API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port
         ? 'http://localhost:3000'
         : 'https://senn-fix-backend-api.onrender.com';
     </script>
