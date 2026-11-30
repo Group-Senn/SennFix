@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { tapFeedback } from '../utils/native';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -93,6 +94,7 @@ function ChatRoomPage() {
     e.preventDefault();
     const contentToSend = newMessage.trim();
     if (!contentToSend) return;
+    tapFeedback();
 
     const token = localStorage.getItem('token');
     const tempId = Date.now();

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { tapFeedback } from '../utils/native';
 import { Link } from 'react-router-dom';
 import { getAbsoluteImageUrl, handleImageError } from '../utils/imageHelper';
 
@@ -94,6 +95,7 @@ function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, o
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button
               onClick={() => {
+                tapFeedback();
                 if (canLike && !post.liked_by_me) setPlusOnes(n => n + 1);
                 onLike(post);
               }}

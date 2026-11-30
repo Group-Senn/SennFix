@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import PullToRefresh from '../components/PullToRefresh';
 import { Link } from 'react-router-dom';
 import { getAbsoluteImageUrl, handleImageError } from '../utils/imageHelper';
 
@@ -6,6 +7,7 @@ function ChatsPage() {
   const [conversations, setConversations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const refreshRef = useRef(null);
 
   useEffect(() => {
     const fetchConversations = async () => {
@@ -23,6 +25,7 @@ function ChatsPage() {
         setLoading(false);
       }
     };
+    refreshRef.current = fetchConversations;
     fetchConversations();
     const interval = setInterval(fetchConversations, 4000);
     return () => clearInterval(interval);
@@ -30,6 +33,7 @@ function ChatsPage() {
 
   return (
     <>
+      <PullToRefresh onRefresh={() => refreshRef.current?.()} />
       <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
         <h1 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Chats</h1>
       </header>

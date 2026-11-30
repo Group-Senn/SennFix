@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import PullToRefresh from '../components/PullToRefresh';
 import { flushSync } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -138,6 +139,7 @@ function ExplorePage() {
 
   return (
     <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-8 pb-10">
+      <PullToRefresh onRefresh={fetchPosts} />
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-primary dark:text-white">Explorar</h1>

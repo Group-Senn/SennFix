@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import PullToRefresh from '../components/PullToRefresh';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
 import { Link, useNavigate } from 'react-router-dom';
@@ -9,12 +10,15 @@ import { CredentialRow } from '../components/ProfessionalCredential';
 import { POPULAR_TRADES } from '../utils/trades';
 import AdBanner from '../components/AdBanner';
 import RecentWork from '../components/RecentWork';
-import ThemeSwitcher from '../components/ThemeSwitcher';
-import NotificationBell from '../components/NotificationBell';
-import { getAbsoluteImageUrl, handleImageError, DEFAULT_AVATAR } from '../utils/imageHelper';
+import { useTheme } from '../context/ThemeContext';
+import logoNav from '../assets/logoNav.svg';
+import logoNavDark from '../assets/logoNavDark.svg';
+import letra from '../assets/letra.svg';
+import letraDark from '../assets/letraDark.svg';
 
 function Home() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { showToast } = useFeedback();
   const navigate = useNavigate();
   const [locationName, setLocationName] = useState('Buscando ubicación...');
@@ -50,6 +54,8 @@ function Home() {
 
   // Cada vez que se toca "Usar mi ubicación" se vuelve a pedir (y recién ahí aparece el permiso)
   const [locateRequest, setLocateRequest] = useState(0);
+  // Deslizar para actualizar: vuelve a cargar profesionales y trabajos recientes
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
     // 1. Intentar cargar desde el localStorage
@@ -151,7 +157,7 @@ function Home() {
         .catch(askPosition);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- showToast es estable; solo se repite al pedir la ubicación
-  }, [locateRequest]);
+  }, [locateRequest, refreshKey]);
 
   // Los disponibles ahora van en su propia fila; "Cerca de ti" muestra al resto, sin repetir
   const onlineNow = nearbyProfessionals.filter(p => p.is_online);
@@ -169,113 +175,65 @@ function Home() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center justify-between bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-2.5 border-b border-primary/10 dark:border-slate-700 gap-2 md:hidden">
-        <div className="flex items-center gap-3">
-          {user ? (
-            <div className="flex items-center gap-2.5">
-              <img
-                src={getAbsoluteImageUrl(user.imageUrl)}
-                onError={handleImageError}
-                alt={user.name}
-                className="w-10 h-10 rounded-full border border-primary/10 object-cover shrink-0"
-              />
-              <div className="flex flex-col text-left">
-                <span className="text-sm font-bold text-primary dark:text-slate-100 leading-tight">{user.name}</span>
-                <div className="flex items-center gap-0.5 text-xs text-muted dark:text-slate-400 font-semibold mt-0.5">
-                  <span className="material-symbols-outlined !text-xs shrink-0">location_on</span>
-                  <span className="truncate max-w-[130px]">{locationName}</span>
-                </div>
-              </div>
+      <PullToRefresh onRefresh={() => { setRefreshKey(k => k + 1); return new Promise(resolve => setTimeout(resolve, 900)); }} />
+      {/* Barra superior de celular, como en una app: marca a la izquierda y menú a la derecha */}
+      <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-primary/10 bg-background-light/90 px-4 py-2 backdrop-blur-md dark:border-slate-700 dark:bg-background-dark/90 md:hidden">
+        <Link to="/home" className="flex items-center gap-2" aria-label="SENN Fix, inicio">
+          <img src={logoNav} alt="" className="h-8 w-auto dark:hidden" />
+          <img src={logoNavDark} alt="" className="hidden h-8 w-auto dark:block" />
+          <img src={letra} alt="" className="h-5 w-auto dark:hidden" />
+          <img src={letraDark} alt="" className="hidden h-5 w-auto dark:block" />
+        </Link>
+
+        <div className="relative" ref={menuRef}>
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Menú"
+            aria-expanded={isMenuOpen}
+            className="flex size-11 items-center justify-center rounded-full border-none bg-transparent text-primary active:bg-primary/10 dark:text-slate-200 dark:active:bg-slate-700 cursor-pointer"
+          >
+            <span className="material-symbols-outlined" aria-hidden="true">more_vert</span>
+          </button>
+
+          {isMenuOpen && (
+            <div className="animate-feedback absolute right-0 z-50 mt-2 flex w-64 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-800">
+              <button onClick={() => { toggleTheme(); setIsMenuOpen(false); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer">
+                <span className="material-symbols-outlined text-xl text-primary dark:text-teal-400" aria-hidden="true">{theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+                {theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+              </button>
+              <button onClick={handleContactSupport} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer">
+                <span className="material-symbols-outlined text-xl text-primary dark:text-teal-400" aria-hidden="true">help</span>
+                Soporte técnico
+              </button>
+              {user && user.user_type === 'admin' && (
+                <Link to="/admin/dashboard" onClick={() => setIsMenuOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer">
+                  <span className="material-symbols-outlined text-xl text-primary dark:text-teal-400" aria-hidden="true">admin_panel_settings</span>
+                  Consola de administración
+                </Link>
+              )}
+              <hr className="my-1 border-slate-200 dark:border-slate-700" />
+              <Link to="/legal/terms-and-conditions" onClick={() => setIsMenuOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer !font-medium !text-muted dark:!text-slate-400">Términos y Condiciones</Link>
+              <Link to="/legal/privacy-policy" onClick={() => setIsMenuOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer !font-medium !text-muted dark:!text-slate-400">Políticas de Privacidad</Link>
+              <Link to="/legal/no-labor-relationship" onClick={() => setIsMenuOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer !font-medium !text-muted dark:!text-slate-400">Deslinde Laboral</Link>
+              <hr className="my-1 border-slate-200 dark:border-slate-700" />
+              {user ? (
+                <button
+                  onClick={() => { setIsMenuOpen(false); logout(); navigate('/login'); }}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer !text-red-700 dark:!text-red-400"
+                >
+                  <span className="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
+                  Cerrar sesión
+                </button>
+              ) : (
+                <Link to="/login" onClick={() => setIsMenuOpen(false)} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer !text-primary dark:!text-teal-400">
+                  <span className="material-symbols-outlined text-xl" aria-hidden="true">login</span>
+                  Iniciar sesión
+                </Link>
+              )}
             </div>
-          ) : (
-            <Link to="/login" className="flex items-center gap-2.5 group">
-              <img
-                src={DEFAULT_AVATAR}
-                alt="Invitado"
-                className="w-10 h-10 rounded-full border border-primary/10 object-cover shrink-0"
-              />
-              <div className="flex flex-col text-left">
-                <span className="text-sm font-bold text-primary dark:text-teal-400 leading-tight group-hover:underline">Iniciar sesión</span>
-                <div className="flex items-center gap-0.5 text-xs text-muted dark:text-slate-400 font-semibold mt-0.5">
-                  <span className="material-symbols-outlined !text-xs shrink-0">location_on</span>
-                  <span className="truncate max-w-[130px]">{locationName}</span>
-                </div>
-              </div>
-            </Link>
           )}
         </div>
-
-        <div className="flex items-center gap-2">
-          <ThemeSwitcher />
-          <div className="relative" ref={menuRef}>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-full bg-primary/5 text-primary hover:bg-primary/10 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 transition-all active:scale-95 flex items-center justify-center border-none cursor-pointer"
-              title="Menú de opciones"
-            >
-              <span className="material-symbols-outlined">menu</span>
-            </button>
-
-            {isMenuOpen && (
-              <div className="absolute right-0 mt-3 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-outline-variant/10 dark:border-slate-700 overflow-hidden z-50 flex flex-col py-1 animate-feedback">
-                <Link
-                  to="/legal/terms-and-conditions"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="px-4 py-3 text-xs font-bold text-primary/80 dark:text-slate-350 hover:bg-primary/5 dark:hover:bg-slate-750 flex items-center gap-2 transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[18px]">gavel</span>
-                  Términos y Condiciones
-                </Link>
-                <Link
-                  to="/legal/privacy-policy"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="px-4 py-3 text-xs font-bold text-primary/80 dark:text-slate-350 hover:bg-primary/5 dark:hover:bg-slate-750 flex items-center gap-2 transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[18px]">policy</span>
-                  Políticas de Privacidad
-                </Link>
-                <Link
-                  to="/legal/no-labor-relationship"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="px-4 py-3 text-xs font-bold text-primary/80 dark:text-slate-350 hover:bg-primary/5 dark:hover:bg-slate-750 flex items-center gap-2 transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[18px]">verified_user</span>
-                  Deslinde Laboral
-                </Link>
-                <button
-                  onClick={handleContactSupport}
-                  className="w-full text-left px-4 py-3 text-xs font-bold text-primary/80 dark:text-slate-350 hover:bg-primary/5 dark:hover:bg-slate-750 flex items-center gap-2 transition-colors border-none bg-transparent cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[18px]">help</span>
-                  Soporte técnico
-                </button>
-                 <hr className="border-outline-variant/10 dark:border-slate-700 my-1" />
-                 {user && user.user_type === 'admin' && (
-                   <Link
-                     to="/admin/dashboard"
-                     onClick={() => setIsMenuOpen(false)}
-                     className="px-4 py-3 text-xs font-bold text-teal-600 dark:text-teal-400 hover:bg-teal-500/5 flex items-center gap-2 transition-colors"
-                   >
-                     <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
-                     Consola de administración
-                   </Link>
-                 )}
-                 <button
-                   onClick={() => {
-                     setIsMenuOpen(false);
-                     logout();
-                     navigate('/login');
-                   }}
-                   className="w-full text-left px-4 py-3 text-xs font-bold text-red-600 hover:bg-red-500/5 flex items-center gap-2 transition-colors border-none bg-transparent cursor-pointer"
-                 >
-                   <span className="material-symbols-outlined text-[18px]">logout</span>
-                   Cerrar sesión
-                 </button>
-               </div>
-             )}
-           </div>
-         </div>
-       </header>
+      </header>
 
        <div className="mx-auto w-full max-w-6xl animate-page-entry">
          <div className="p-6 lg:px-8">
@@ -297,6 +255,10 @@ function Home() {
                </Link>
              </div>
            )}
+           <p className="md:hidden flex items-center gap-1 text-sm font-semibold text-muted dark:text-slate-400">
+             <span className="material-symbols-outlined text-base text-primary dark:text-teal-400" aria-hidden="true">location_on</span>
+             <span className="truncate">{user ? `Hola, ${user.name.split(' ')[0]} · ` : ''}{locationName}</span>
+           </p>
            <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-primary dark:text-white mt-2">¿Qué necesitas arreglar hoy?</h1>
          </div>
 
@@ -335,7 +297,7 @@ function Home() {
             </ul>
           </section>
 
-          <RecentWork />
+          <RecentWork key={refreshKey} />
 
           <AdBanner />
 

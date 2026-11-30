@@ -1,6 +1,6 @@
 import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
+import { isNative } from './utils/native';
 import { useEffect } from 'react';
-import { Capacitor } from '@capacitor/core';
 import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { useTheme } from './context/ThemeContext';
@@ -35,7 +35,6 @@ import CookieConsent from './components/CookieConsent';
 import { Analytics } from '@vercel/analytics/react';
 
 // En la app de Android: sin landing, aviso de cookies ni analítica web (eso es para quien entra por el navegador)
-const isNative = Capacitor.isNativePlatform();
 
 function App() {
   const location = useLocation();

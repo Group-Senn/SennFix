@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { tapFeedback } from '../utils/native';
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
@@ -18,8 +19,22 @@ const PRO_TABS = CLIENT_TABS.map(t => (t.to === '/map' ? { to: '/panel', icon: '
 function BottomNav() {
   const { user } = useAuth();
   const { notifications } = useNotifications();
+  // Mientras se escribe, la barra se oculta: si no, sube con el teclado y tapa el campo
+  const [typing, setTyping] = useState(false);
 
-  if (user && user.user_type === 'admin') {
+  useEffect(() => {
+    const isTextField = (el) => el?.matches?.('textarea, select, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="button"]):not([type="submit"])');
+    const onFocusIn = (e) => setTyping(isTextField(e.target));
+    const onFocusOut = () => setTimeout(() => setTyping(isTextField(document.activeElement)), 0);
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    return () => {
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
+
+  if ((user && user.user_type === 'admin') || typing) {
     return null;
   }
 
@@ -39,6 +54,7 @@ function BottomNav() {
               <NavLink
                 to={tab.to}
                 aria-label={badge > 0 ? `${tab.text}, ${badge} sin leer` : tab.text}
+                onClick={tapFeedback}
                 className="group flex h-full flex-col items-center justify-center gap-1"
               >
                 {({ isActive }) => (

@@ -1,4 +1,5 @@
 import React from 'react'
+import { isNative } from './utils/native';
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'; // Importamos BrowserRouter
 import './index.css'
@@ -11,6 +12,8 @@ import { FeedbackProvider } from './context/FeedbackProvider.jsx';
 import { installNetworkHelpers } from './utils/network.js';
 
 installNetworkHelpers();
+// Estilos propios de la app (ver index.css: html.native)
+if (isNative) document.documentElement.classList.add('native');
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
