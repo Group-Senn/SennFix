@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/src/assets/logoNav.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Quien ejecuta JavaScript no ve el contenido de respaldo mientras carga la app -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js #fallback{display:none}</style>
     <title>SENN Fix - Soluciones a un toque | Santa Cruz, Bolivia</title>
     <meta name="description" content="Encuentra plomeros, electricistas, albañiles y más profesionales verificados en Santa Cruz, Bolivia. Mira sus trabajos y reseñas, y contáctalos por chat o llamada." />
     <meta property="og:type" content="website" />
@@ -26,7 +29,23 @@
      crossorigin="anonymous"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Contenido de respaldo: lo ven buscadores y revisores que no ejecutan JavaScript (Google, Meta). React lo reemplaza al cargar. -->
+    <div id="root">
+      <main id="fallback" style="max-width:720px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;color:#17201D">
+        <h1>SENN Fix — Soluciones a un toque</h1>
+        <p>SENN Fix es una plataforma de Santa Cruz, Bolivia, que conecta a clientes con profesionales de oficios para el hogar y la oficina: plomeros, electricistas, albañiles, pintores, gasistas, cerrajeros, jardineros y más. Cada profesional pasa por una verificación de identidad antes de aparecer como verificado.</p>
+        <h2>Cómo funciona</h2>
+        <ul>
+          <li>Busca el oficio que necesitas o mira el mapa de profesionales cerca de ti.</li>
+          <li>Revisa su perfil, sus trabajos y las reseñas de otros clientes.</li>
+          <li>Contáctalo por chat o llamada desde la app.</li>
+        </ul>
+        <h2>Contacto</h2>
+        <p>Correo: <a href="mailto:soporte@sennfix.com">soporte@sennfix.com</a><br />Teléfono: <a href="tel:+59171055317">+591 71055317</a><br />Santa Cruz, Bolivia</p>
+        <p><a href="/legal/privacy-policy">Políticas de Privacidad</a> · <a href="/legal/terms-and-conditions">Términos y Condiciones</a> · <a href="/legal/no-labor-relationship">Deslinde Laboral</a></p>
+        <p>© Group Senn</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
