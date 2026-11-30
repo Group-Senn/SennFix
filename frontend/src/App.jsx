@@ -95,9 +95,12 @@ function App() {
   const showNav = !['/', '/login', '/register', '/register-professional', '/legal/no-labor-relationship', '/legal/terms-and-conditions', '/legal/privacy-policy'].includes(location.pathname) && !isChatRoom;
 
   return (
-    <div className="relative w-full min-h-screen overflow-x-hidden bg-background-light dark:bg-background-dark flex flex-col">
+    <div className="relative w-full min-h-screen overflow-x-clip bg-background-light dark:bg-background-dark flex flex-col pt-[env(safe-area-inset-top)]">
+      {/* Android 16 dibuja la app detrás de la barra de estado: esta franja del color de la app queda detrás de la hora
+          para que el contenido que se desplaza no pase por debajo de los íconos del sistema (en la web mide 0) */}
+      <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[1150] h-[env(safe-area-inset-top)] bg-background-light dark:bg-background-dark" />
       {showNav && <DesktopHeader />}
-      <div className={`flex-1 w-full flex flex-col ${showNav ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
+      <div className={`flex-1 w-full flex flex-col ${showNav ? 'pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
         <Routes>
           <Route path="/" element={isNative ? <Navigate to="/home" replace /> : <Landing />} />
           <Route path="/login" element={<LoginPage />} />

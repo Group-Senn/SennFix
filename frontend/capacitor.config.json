@@ -1,5 +1,11 @@
 {
   "appId": "com.sennfix.app",
   "appName": "SENNFix",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }

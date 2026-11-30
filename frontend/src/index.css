@@ -254,6 +254,11 @@ body, header, footer, nav, aside, button, input, textarea, select, .bg-white, .d
   to { transform: translateX(130%); }
 }
 
+/* Los encabezados fijos se pegan debajo de la barra de estado del teléfono, no detrás (en la web vale 0) */
+.sticky.top-0 {
+  top: env(safe-area-inset-top);
+}
+
 /* Toques como en una app: sin el destello gris del navegador al tocar */
 html {
   -webkit-tap-highlight-color: transparent;
