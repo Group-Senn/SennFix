@@ -59,7 +59,8 @@ function BottomNav() {
               >
                 {({ isActive }) => (
                   <>
-                    <span className="relative transition-transform duration-150 group-active:scale-90">
+                    {/* Activa: el ícono se asienta sobre una sombra de verde más oscuro que la barra */}
+                    <span className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${isActive ? 'bg-black/35 shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)]' : 'bg-transparent'}`}>
                       <span
                         className={`material-symbols-rounded block text-[28px] transition-colors ${isActive ? 'text-white animate-nav-pop' : 'text-white/55'}`}
                         aria-hidden="true"
@@ -68,7 +69,7 @@ function BottomNav() {
                         {tab.icon}
                       </span>
                       {badge > 0 && (
-                        <span className="absolute -right-2.5 -top-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-xs font-bold leading-[18px] text-center ring-2 ring-[#022724] dark:ring-[#071311]">
+                        <span className="absolute right-1.5 -top-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-xs font-bold leading-[18px] text-center ring-2 ring-[#022724] dark:ring-[#071311]">
                           {badge > 9 ? '9+' : badge}
                         </span>
                       )}

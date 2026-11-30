@@ -32,6 +32,7 @@ import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import JobCompletionPage from './pages/JobCompletionPage';
 import CookieConsent from './components/CookieConsent';
+import OfflineScreen from './components/OfflineScreen';
 import { Analytics } from '@vercel/analytics/react';
 
 // En la app de Android: sin landing, aviso de cookies ni analítica web (eso es para quien entra por el navegador)
@@ -144,6 +145,7 @@ function App() {
       {showNav && <BottomNav />}
       {showNav && !isMap && <DesktopFooter />}
       {!isNative && <CookieConsent />}
+      <OfflineScreen />
       {!isNative && <Analytics />}
     </div>
   )
