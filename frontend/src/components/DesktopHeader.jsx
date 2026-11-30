@@ -72,7 +72,8 @@ function DesktopHeader() {
       return;
     }
 
-    navigator.geolocation.getCurrentPosition(
+    // Este encabezado también se monta en celular (oculto): nunca pide permiso, solo usa la ubicación si ya está autorizada
+    const locate = () => navigator.geolocation.getCurrentPosition(
       async (position) => {
         const { latitude, longitude } = position.coords;
         try {
@@ -94,6 +95,9 @@ function DesktopHeader() {
       },
       { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
     );
+    navigator.permissions?.query({ name: 'geolocation' })
+      .then(status => { if (status.state === 'granted') locate(); })
+      .catch(() => {});
   }, [isAuthenticated]);
 
   const navItems = [

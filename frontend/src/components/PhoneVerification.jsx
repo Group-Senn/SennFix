@@ -3,6 +3,13 @@ import React, { useState, useEffect, useRef } from 'react';
 // Verificación del celular con un código de 6 dígitos enviado por WhatsApp (validado en el backend).
 // Al verificarse, llama a onVerified(phoneVerificationToken); el backend exige ese token para registrar.
 function PhoneVerificationModal({ phoneNumber, onVerified, onClose }) {
+  // Escape (y el botón atrás de Android, que lo simula) cierra la ventana
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [codeSent, setCodeSent] = useState(false);
   const [loading, setLoading] = useState(false);

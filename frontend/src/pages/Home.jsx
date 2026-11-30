@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { Geolocation } from '@capacitor/geolocation';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useFeedback } from '../context/feedbackContext';
@@ -46,6 +48,9 @@ function Home() {
     }
   };
 
+  // Cada vez que se toca "Usar mi ubicación" se vuelve a pedir (y recién ahí aparece el permiso)
+  const [locateRequest, setLocateRequest] = useState(0);
+
   useEffect(() => {
     // 1. Intentar cargar desde el localStorage
     const cachedLat = localStorage.getItem('senn_latitude');
@@ -72,8 +77,21 @@ function Home() {
       fetchNearby(parseFloat(cachedLat), parseFloat(cachedLon));
     }
 
-    // 2. Ejecutar la geolocalización en segundo plano (o si no hay caché)
-    navigator.geolocation.getCurrentPosition(
+    // 2. Geolocalización: sin preguntar al abrir; solo si ya hay permiso o si la persona tocó "Usar mi ubicación"
+    const onGeoError = (error) => {
+      console.error("Error de geolocalización:", error);
+      if (locateRequest > 0) showToast('No pudimos obtener tu ubicación. Revisa el permiso de ubicación.');
+      if (!cachedName) {
+        setLocationName('Santa Cruz, Bolivia');
+        setHasLocation(false);
+        fetch(`${window.API_URL}/api/professionals`)
+          .then(res => (res.ok ? res.json() : []))
+          .then(setNearbyProfessionals)
+          .catch(() => setNearbyProfessionals([]))
+          .finally(() => setLoading(false));
+      }
+    };
+    const askPosition = () => navigator.geolocation.getCurrentPosition(
       async (position) => {
         const { latitude, longitude } = position.coords;
 
@@ -111,25 +129,29 @@ function Home() {
         // Obtener profesionales cercanos con las nuevas coordenadas
         fetchNearby(latitude, longitude);
       },
-      (error) => {
-        console.error("Error de geolocalización:", error);
-        if (!cachedName) {
-          setLocationName('Santa Cruz, Bolivia');
-          setHasLocation(false);
-          fetch(`${window.API_URL}/api/professionals`)
-            .then(res => (res.ok ? res.json() : []))
-            .then(setNearbyProfessionals)
-            .catch(() => setNearbyProfessionals([]))
-            .finally(() => setLoading(false));
-        }
-      },
+      onGeoError,
       {
         enableHighAccuracy: false,
-        timeout: 5000,
+        timeout: locateRequest > 0 ? 15000 : 5000,
         maximumAge: 300000
       }
     );
-  }, []);
+
+    // En la app de Android el permiso que vale es el del sistema (el del WebView siempre dice "prompt")
+    const alreadyAllowed = Capacitor.isNativePlatform()
+      ? Geolocation.checkPermissions().then(p => p.location === 'granted')
+      : navigator.permissions?.query
+        ? navigator.permissions.query({ name: 'geolocation' }).then(status => status.state === 'granted')
+        : Promise.resolve(true);
+    if (locateRequest > 0) {
+      askPosition();
+    } else {
+      alreadyAllowed
+        .then(allowed => (allowed ? askPosition() : onGeoError(new Error('Sin permiso de ubicación todavía'))))
+        .catch(askPosition);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- showToast es estable; solo se repite al pedir la ubicación
+  }, [locateRequest]);
 
   // Los disponibles ahora van en su propia fila; "Cerca de ti" muestra al resto, sin repetir
   const onlineNow = nearbyProfessionals.filter(p => p.is_online);
@@ -344,9 +366,14 @@ function Home() {
               </div>
             )}
             {!hasLocation && (
-              <p className="mt-3 text-sm text-muted dark:text-slate-400">
-                Activa tu ubicación en el navegador para ver primero a quienes están más cerca.
-              </p>
+              <button
+                type="button"
+                onClick={() => setLocateRequest(n => n + 1)}
+                className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-bold text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-teal-400"
+              >
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">my_location</span>
+                Usar mi ubicación para ver a los más cercanos
+              </button>
             )}
           </section>
           )}

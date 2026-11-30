@@ -1,8 +1,10 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Geolocation } from '@capacitor/geolocation';
-import { PushNotifications } from '@capacitor/push-notifications';
+import { App as CapApp } from '@capacitor/app';
+import { StatusBar, Style } from '@capacitor/status-bar';
+import { useTheme } from './context/ThemeContext';
+import { useFeedback } from './context/feedbackContext';
 import Home from './pages/Home';
 import Profile from './pages/Profile';
 import Landing from './pages/Landing';
@@ -32,6 +34,9 @@ import JobCompletionPage from './pages/JobCompletionPage';
 import CookieConsent from './components/CookieConsent';
 import { Analytics } from '@vercel/analytics/react';
 
+// En la app de Android: sin landing, aviso de cookies ni analítica web (eso es para quien entra por el navegador)
+const isNative = Capacitor.isNativePlatform();
+
 function App() {
   const location = useLocation();
   const { isAuthenticated } = useAuth();
@@ -47,32 +52,41 @@ function App() {
     link.href = `https://sennfix.com${location.pathname}`;
   }, [location.pathname]);
 
-  useEffect(() => {
-    const requestPermissions = async () => {
-      if (Capacitor.isNativePlatform()) {
-        try {
-          // 1. Solicitar Permisos de Geolocalización
-          const locStatus = await Geolocation.requestPermissions();
-          console.log('Permiso de ubicación:', locStatus.location);
+  const navigate = useNavigate();
+  const { theme } = useTheme();
+  const { showToast } = useFeedback();
 
-          // 2. Solicitar Permiso de Notificaciones
-          let pushStatus = await PushNotifications.checkPermissions();
-          if (pushStatus.receive === 'prompt') {
-            pushStatus = await PushNotifications.requestPermissions();
-          }
-          if (pushStatus.receive === 'granted') {
-            // Comentado para evitar crasheo si no tienes google-services.json de Firebase configurado.
-            // Activa esta línea solo después de agregar tu archivo google-services.json a android/app/
-            // await PushNotifications.register();
-          }
-          console.log('Permiso de notificaciones:', pushStatus.receive);
-        } catch (err) {
-          console.error('Error al solicitar permisos en móvil:', err);
-        }
+  // Barra de estado del teléfono con el color de la app (íconos oscuros en tema claro y viceversa)
+  useEffect(() => {
+    if (!isNative) return;
+    StatusBar.setStyle({ style: theme === 'dark' ? Style.Dark : Style.Light }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: theme === 'dark' ? '#0F1614' : '#F4F6F3' }).catch(() => {});
+  }, [theme]);
+
+  // Botón "atrás" de Android: primero cierra la ventana abierta; en Inicio pide confirmar con un segundo toque
+  useEffect(() => {
+    if (!isNative) return;
+    let lastBackAt = 0;
+    const listener = CapApp.addListener('backButton', ({ canGoBack }) => {
+      // Las ventanas (foto, confirmación, código de WhatsApp) ya se cierran con Escape: se reutiliza eso
+      if (document.querySelector('[role="dialog"][aria-modal="true"], [role="alertdialog"]')) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        return;
       }
-    };
-    requestPermissions();
-  }, []);
+      if (location.pathname === '/home') {
+        if (Date.now() - lastBackAt < 2000) {
+          CapApp.exitApp();
+          return;
+        }
+        lastBackAt = Date.now();
+        showToast('Pulsa atrás otra vez para salir', 'success');
+        return;
+      }
+      if (canGoBack) navigate(-1);
+      else navigate('/home', { replace: true });
+    });
+    return () => { listener.then(handle => handle.remove()); };
+  }, [location.pathname, navigate, showToast]);
 
   // Ocultamos la barra de navegación en ciertas páginas
   const isChatRoom = location.pathname.startsWith('/chats/');
@@ -85,7 +99,7 @@ function App() {
       {showNav && <DesktopHeader />}
       <div className={`flex-1 w-full flex flex-col ${showNav ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={isNative ? <Navigate to="/home" replace /> : <Landing />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/register-professional" element={<RegisterProfessionalPage />} />
@@ -130,8 +144,8 @@ function App() {
       </div>
       {showNav && <BottomNav />}
       {showNav && !isMap && <DesktopFooter />}
-      <CookieConsent />
-      <Analytics />
+      {!isNative && <CookieConsent />}
+      {!isNative && <Analytics />}
     </div>
   )
 }
