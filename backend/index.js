@@ -1602,6 +1602,10 @@ app.put('/api/admin/profile', adminMiddleware, upload.single('adminAvatar'), asy
     }
 
     if (password) {
+      const passwordError = validatePassword(password);
+      if (passwordError) {
+        return res.status(400).json({ message: passwordError });
+      }
       const passwordHash = await bcrypt.hash(password, 10);
       if (imageUrl) {
         await db.query(

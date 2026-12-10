@@ -7,6 +7,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getAbsoluteImageUrl, handleImageError, handleGalleryError } from '../utils/imageHelper';
 import AdminStats from '../components/AdminStats';
+import EmptyState from '../components/EmptyState';
 
 // Configuración de iconos personalizados para Leaflet en Panel Admin
 const greenIcon = new L.Icon({
@@ -525,6 +526,9 @@ function AdminDashboardPage() {
     }));
   };
 
+  const STATUS_LABEL = { pending: 'Pendiente', active: 'Activa', suspended: 'Suspendida', approved: 'Aprobado', valid: 'Válido', rejected: 'Rechazado' };
+  const statusLabel = (value) => STATUS_LABEL[value] || value || '';
+
   const getDocState = (itemId, docKey) => {
     return docValidations[itemId]?.[docKey] || 'pending';
   };
@@ -677,23 +681,7 @@ function AdminDashboardPage() {
             <span>Panel de administración</span>
             <span className="mx-2">/</span>
             <span className="text-primary dark:text-teal-400 font-bold">
-              {activeTab === 'stats' 
-                ? 'Estadísticas' 
-                : activeTab === 'verifications' 
-                ? 'Aprobación de cuentas' 
-                : activeTab === 'portfolio-verifications'
-                ? 'Aprobación de fotos de trabajos'
-                : activeTab === 'explore-verifications'
-                ? 'Aprobación de publicaciones'
-                : activeTab === 'complaints' 
-                ? 'Reclamos de soporte' 
-                : activeTab === 'security-alerts'
-                ? 'Alertas de seguridad'
-                : activeTab === 'chat' 
-                ? 'Mensajería central' 
-                : activeTab === 'profile'
-                ? 'Mi perfil de administrador'
-                : 'Registro de trabajos'}
+              {adminSectionGroups.flatMap(group => group.items).find(item => item.tab === activeTab)?.label}
             </span>
           </div>
         </header>
@@ -766,10 +754,10 @@ function AdminDashboardPage() {
 
           {/* 2. TAB ACEPTAR CUENTAS (Verifications Split Layout) */}
           {activeTab === 'verifications' && (
-            <div className="h-full flex overflow-hidden">
+            <div className="h-full flex gap-4 overflow-hidden bg-slate-100/70 p-4 dark:bg-slate-950">
               
               {/* Left Column queue list */}
-              <section className="w-full md:w-80 lg:w-96 border-r border-outline-variant/10 dark:border-slate-800 flex flex-col h-full shrink-0">
+              <section className="w-full md:w-80 lg:w-96 flex flex-col h-full shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
                 <div className="p-4 border-b border-outline-variant/10 dark:border-slate-800 space-y-3">
                   
                   {/* Internal Subtabs for verifications */}
@@ -778,13 +766,13 @@ function AdminDashboardPage() {
                       onClick={() => { setVerificationSubTab('pending-pros'); setSelectedVerificationItemId(null); }}
                       className={`flex-1 py-1.5 rounded transition-all ${verificationSubTab === 'pending-pros' ? 'bg-white dark:bg-slate-700 shadow-sm text-primary dark:text-slate-100 font-bold' : 'text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200'}`}
                     >
-                      Pros Pend. ({pendingProfessionals.length})
+                      Profesionales ({pendingProfessionals.length})
                     </button>
                     <button
                       onClick={() => { setVerificationSubTab('pending-clients'); setSelectedVerificationItemId(null); }}
                       className={`flex-1 py-1.5 rounded transition-all ${verificationSubTab === 'pending-clients' ? 'bg-white dark:bg-slate-700 shadow-sm text-primary dark:text-slate-100 font-bold' : 'text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200'}`}
                     >
-                      Menores Pend. ({pendingClients.length})
+                      Menores ({pendingClients.length})
                     </button>
                   </div>
                   <div className="flex bg-surface-container dark:bg-slate-800 p-1 rounded-lg text-xs font-bold gap-1">
@@ -798,7 +786,7 @@ function AdminDashboardPage() {
                       onClick={() => { setVerificationSubTab('active-clients'); setSelectedVerificationItemId(null); }}
                       className={`flex-1 py-1.5 rounded transition-all ${verificationSubTab === 'active-clients' ? 'bg-white dark:bg-slate-700 shadow-sm text-primary dark:text-slate-100 font-bold' : 'text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200'}`}
                     >
-                      Clientes Act. ({activeClients.length})
+                      Clientes ({activeClients.length})
                     </button>
                     <button
                       onClick={() => { setVerificationSubTab('suspended-users'); setSelectedVerificationItemId(null); }}
@@ -846,13 +834,12 @@ function AdminDashboardPage() {
                                 ? 'bg-green-500/10 text-green-600 dark:text-green-400'
                                 : 'bg-red-500/10 text-red-600 dark:text-red-400'
                             }`}>
-                              {item.account_status.toUpperCase()}
+                              {statusLabel(item.account_status)}
                             </span>
-                            <span className="text-xs text-on-surface-variant dark:text-slate-400 font-semibold">ID: {item.id}</span>
                           </div>
                           <h3 className="font-bold text-primary dark:text-slate-100 text-sm">{item.name}</h3>
                           <p className="text-xs text-on-surface-variant dark:text-slate-400 mt-1">
-                            {item.specialty || (item.user_type === 'client' ? 'Cliente Menor de Edad' : 'Usuario')}
+                            {item.specialty || (item.user_type === 'client' ? 'Cliente menor de edad' : 'Usuario')}
                           </p>
                         </div>
                       );
@@ -862,7 +849,7 @@ function AdminDashboardPage() {
               </section>
 
               {/* Right Column detail view */}
-              <section className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6 bg-surface-container-lowest dark:bg-slate-950">
+              <section className="hidden md:block flex-1 overflow-y-auto p-6 md:p-8 space-y-6 rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
                 {selectedVerificationItem ? (
                   <div className="max-w-3xl space-y-6">
                     
@@ -884,12 +871,12 @@ function AdminDashboardPage() {
                               ? 'bg-green-500/10 text-green-600 dark:text-green-400'
                               : 'bg-red-500/10 text-red-600 dark:text-red-400'
                           }`}>
-                            {selectedVerificationItem.account_status.toUpperCase()}
+                            {statusLabel(selectedVerificationItem.account_status)}
                           </span>
                         </div>
                         
                         <p className="text-sm font-semibold text-on-surface-variant dark:text-slate-350">
-                          {selectedVerificationItem.specialty || (selectedVerificationItem.user_type === 'client' ? 'Cliente Menor de Edad' : 'Solicitud')}
+                          {selectedVerificationItem.specialty || (selectedVerificationItem.user_type === 'client' ? 'Cliente menor de edad' : 'Solicitud')}
                         </p>
                         
                         <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-on-surface-variant dark:text-slate-400">
@@ -903,7 +890,7 @@ function AdminDashboardPage() {
                     {/* Verification documents grid */}
                     {selectedVerificationItem.user_type === 'professional' && (
                       <div className="space-y-4">
-                        <h3 className="font-headline-md text-lg font-bold text-primary dark:text-slate-100">Documentación Requerida</h3>
+                        <h3 className="font-headline-md text-lg font-bold text-primary dark:text-slate-100">Documentación requerida</h3>
                         
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           
@@ -920,7 +907,7 @@ function AdminDashboardPage() {
                                   ? 'bg-red-500/10 text-red-600'
                                   : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                               }`}>
-                                {getDocState(selectedVerificationItem.id, 'ciFront').toUpperCase()}
+                                {statusLabel(getDocState(selectedVerificationItem.id, 'ciFront'))}
                               </span>
                             </div>
                             
@@ -966,7 +953,7 @@ function AdminDashboardPage() {
                                   ? 'bg-red-500/10 text-red-600'
                                   : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                               }`}>
-                                {getDocState(selectedVerificationItem.id, 'ciBack').toUpperCase()}
+                                {statusLabel(getDocState(selectedVerificationItem.id, 'ciBack'))}
                               </span>
                             </div>
                             
@@ -1012,7 +999,7 @@ function AdminDashboardPage() {
                                   ? 'bg-red-500/10 text-red-600'
                                   : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                               }`}>
-                                {getDocState(selectedVerificationItem.id, 'felcc').toUpperCase()}
+                                {statusLabel(getDocState(selectedVerificationItem.id, 'felcc'))}
                               </span>
                             </div>
 
@@ -1058,18 +1045,18 @@ function AdminDashboardPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-primary/80 dark:text-slate-350">
                           <div className="space-y-2">
                             <p><strong>Especialidad:</strong> {selectedVerificationItem.specialty || 'No especificada'}</p>
-                            <p><strong>Servicios Ofrecidos:</strong> {selectedVerificationItem.services_offered || 'No especificados'}</p>
+                            <p><strong>Servicios ofrecidos:</strong> {selectedVerificationItem.services_offered || 'No especificados'}</p>
                             <p><strong>Biografía:</strong> {selectedVerificationItem.bio || 'No especificada'}</p>
                           </div>
                           <div className="space-y-2">
-                            <p><strong>¿Tiene Tienda Física?:</strong> {selectedVerificationItem.has_store ? 'Sí' : 'No'}</p>
+                            <p><strong>¿Tiene local físico?</strong> {selectedVerificationItem.has_store ? 'Sí' : 'No'}</p>
                             {selectedVerificationItem.has_store && (
                               <>
-                                <p><strong>Dirección de la Tienda:</strong> {selectedVerificationItem.store_address || 'No especificada'}</p>
+                                <p><strong>Dirección del local:</strong> {selectedVerificationItem.store_address || 'No especificada'}</p>
                                 <p><strong>Coordenadas:</strong> {selectedVerificationItem.latitude && selectedVerificationItem.longitude ? `${selectedVerificationItem.latitude}, ${selectedVerificationItem.longitude}` : 'No especificadas'}</p>
                               </>
                             )}
-                            <p><strong>Radio de Acción:</strong> {selectedVerificationItem.action_radius ? `${selectedVerificationItem.action_radius} km` : 'No especificado'}</p>
+                            <p><strong>Radio de acción:</strong> {selectedVerificationItem.action_radius ? `${selectedVerificationItem.action_radius} km` : 'No especificado'}</p>
                           </div>
                         </div>
                       </div>
@@ -1085,8 +1072,8 @@ function AdminDashboardPage() {
                           Este profesional menor de edad requiere la tutoría y el permiso de la defensoría según la Ley 548 de Bolivia.
                         </p>
                         <div className="text-xs space-y-1 text-slate-700 dark:text-slate-300">
-                          <p><strong>Nombre del Tutor:</strong> {selectedVerificationItem.tutor_name || 'No especificado'}</p>
-                          <p><strong>Teléfono del Tutor:</strong> {selectedVerificationItem.tutor_phone || 'No especificado'}</p>
+                          <p><strong>Nombre del tutor:</strong> {selectedVerificationItem.tutor_name || 'No especificado'}</p>
+                          <p><strong>Teléfono del tutor:</strong> {selectedVerificationItem.tutor_phone || 'No especificado'}</p>
                         </div>
                         {selectedVerificationItem.defensoria_permit_url ? (
                           <a
@@ -1114,8 +1101,8 @@ function AdminDashboardPage() {
                           Este usuario menor de edad requiere la verificación de identidad según la Ley 548 de Bolivia.
                         </p>
                         <div className="text-xs space-y-1 text-slate-700 dark:text-slate-300">
-                          <p><strong>C.I. Registrado:</strong> {selectedVerificationItem.identity_card || 'No especificado'}</p>
-                          <p><strong>Rango de Edad:</strong> Menor de 18 años</p>
+                          <p><strong>C.I. registrado:</strong> {selectedVerificationItem.identity_card || 'No especificado'}</p>
+                          <p><strong>Rango de edad:</strong> Menor de 18 años</p>
                         </div>
                       </div>
                     )}
@@ -1185,29 +1172,23 @@ function AdminDashboardPage() {
 
           {/* 3. TAB APROBACIÓN DE FOTOS DE PORTAFOLIO */}
           {activeTab === 'portfolio-verifications' && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-6 animate-feedback">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
               <div className="max-w-5xl mx-auto space-y-4">
                 <div>
-                  <h2 className="text-2xl font-bold font-display text-primary dark:text-slate-100 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary dark:text-teal-400">photo_library</span>
-                    Cola de Aprobación de Fotos de Portafolio
-                  </h2>
-                  <p className="text-sm text-primary/70 dark:text-slate-400 mt-1">Revisa y valida las fotos de trabajos cargadas por los profesionales antes de que sean visibles para el público.</p>
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Fotos de trabajos</h2>
+                  <p className="text-sm text-muted dark:text-slate-400 mt-1">Las fotos que suben los profesionales a su galería se ven en su perfil recién cuando las apruebas.</p>
                 </div>
 
                 {pendingPortfolio.length === 0 ? (
-                  <div className="text-center p-12 bg-white/40 dark:bg-slate-800/40 rounded-xl border border-primary/5 dark:border-slate-800 text-muted dark:text-slate-400 animate-page-entry">
-                    <span className="material-symbols-outlined text-5xl mb-2 block text-slate-350 dark:text-slate-650">done_all</span>
-                    No hay fotos pendientes de aprobación. ¡Todo al día!
-                  </div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="done_all" title="Todo al día" text="No hay fotos de trabajos esperando aprobación." /></div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-page-entry">
                     {pendingPortfolio.map(photo => (
-                      <div key={photo.id} className="bg-white dark:bg-slate-900 border border-primary/5 dark:border-slate-850 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between hover-interactive">
+                      <div key={photo.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
                         <div className="p-4 border-b border-primary/5 dark:border-slate-850">
                           <p className="font-bold text-sm text-primary dark:text-slate-100">{photo.professional_name}</p>
                           <p className="text-xs text-muted dark:text-slate-450">{photo.professional_email}</p>
-                          <p className="text-xs text-muted dark:text-slate-500 mt-1">Subido el: {new Date(photo.created_at).toLocaleDateString('es-ES')}</p>
+                          <p className="text-xs text-muted dark:text-slate-500 mt-1">Subida el {new Date(photo.created_at).toLocaleDateString('es-BO')}</p>
                         </div>
                         
                         <div className="relative aspect-video bg-slate-50 dark:bg-slate-950 overflow-hidden flex items-center justify-center">
@@ -1223,7 +1204,7 @@ function AdminDashboardPage() {
                         <div className="p-4 bg-slate-50 dark:bg-slate-900/60 flex items-center gap-2">
                           <button
                             onClick={() => handleVerifyPortfolioPhoto(photo.id, 'approved')}
-                            className="flex-1 bg-green-500 hover:bg-green-600 text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95"
+                            className="flex-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-primary text-white hover:opacity-90 dark:bg-teal-400 dark:text-slate-900"
                           >
                             <span className="material-symbols-outlined text-sm">check</span>
                             Aprobar
@@ -1231,7 +1212,7 @@ function AdminDashboardPage() {
                           
                           <button
                             onClick={() => handleVerifyPortfolioPhoto(photo.id, 'rejected')}
-                            className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all border border-red-500/20 active:scale-95"
+                            className="flex-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-500/10 dark:text-red-300"
                           >
                             <span className="material-symbols-outlined text-sm">close</span>
                             Rechazar
@@ -1247,25 +1228,19 @@ function AdminDashboardPage() {
 
           {/* 3b. TAB APROBACIÓN DE PUBLICACIONES EN EXPLORAR */}
           {activeTab === 'explore-verifications' && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-6 animate-feedback">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
               <div className="max-w-5xl mx-auto space-y-4">
                 <div>
-                  <h2 className="text-2xl font-bold font-display text-primary dark:text-slate-100 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary dark:text-teal-400">explore</span>
-                    Cola de Aprobación de Publicaciones de Promoción (Explorar)
-                  </h2>
-                  <p className="text-sm text-primary/70 dark:text-slate-400 mt-1">Revisa y aprueba las fotos de portafolio/promoción subidas por los profesionales para la pestaña Explorar.</p>
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Publicaciones</h2>
+                  <p className="text-sm text-muted dark:text-slate-400 mt-1">Los trabajos que los profesionales publican en Explorar aparecen recién cuando los apruebas.</p>
                 </div>
 
                 {pendingExplorePosts.length === 0 ? (
-                  <div className="text-center p-12 bg-white/40 dark:bg-slate-800/40 rounded-xl border border-primary/5 dark:border-slate-800 text-muted dark:text-slate-400 animate-page-entry">
-                    <span className="material-symbols-outlined text-5xl mb-2 block text-slate-350 dark:text-slate-650">done_all</span>
-                    No hay publicaciones pendientes de aprobación en Explorar.
-                  </div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="done_all" title="Todo al día" text="No hay publicaciones esperando aprobación." /></div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-page-entry">
                     {pendingExplorePosts.map(post => (
-                      <div key={post.id} className="bg-white dark:bg-slate-900 border border-primary/5 dark:border-slate-850 rounded-2xl overflow-hidden shadow-sm flex flex-col justify-between hover-interactive">
+                      <div key={post.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
                         <div className="p-4 border-b border-primary/5 dark:border-slate-850">
                           <p className="font-bold text-sm text-primary dark:text-slate-100">{post.professional_name}</p>
                           <p className="text-xs text-muted dark:text-slate-455">{post.professional_email}</p>
@@ -1291,7 +1266,7 @@ function AdminDashboardPage() {
                          <div className="p-4 bg-slate-50 dark:bg-slate-900/60 flex items-center gap-2 border-t border-primary/5">
                            <button
                              onClick={() => handleVerifyExplorePost(post.id, 'approved')}
-                             className="flex-1 bg-green-500 hover:bg-green-600 text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-95"
+                             className="flex-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-primary text-white hover:opacity-90 dark:bg-teal-400 dark:text-slate-900"
                            >
                              <span className="material-symbols-outlined text-sm">check</span>
                              Aprobar
@@ -1299,7 +1274,7 @@ function AdminDashboardPage() {
                            
                            <button
                              onClick={() => handleVerifyExplorePost(post.id, 'rejected')}
-                             className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-650 text-xs font-bold py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-all border border-red-500/20 active:scale-95"
+                             className="flex-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-red-50 text-red-700 hover:bg-red-100 dark:bg-red-500/10 dark:text-red-300"
                            >
                              <span className="material-symbols-outlined text-sm">close</span>
                              Rechazar
@@ -1315,27 +1290,27 @@ function AdminDashboardPage() {
 
           {/* 4. TAB BUZÓN DE RECLAMOS (Complaints Inbox) */}
           {activeTab === 'complaints' && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-6 animate-feedback">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
               <div className="max-w-5xl mx-auto space-y-4">
-                <h2 className="text-2xl font-bold font-display text-primary dark:text-slate-100">Buzón de Reclamos y Disputas</h2>
+                <div>
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Reclamos</h2>
+                  <p className="text-sm text-muted dark:text-slate-400 mt-1">Lo que reportan clientes y profesionales. Habla con las dos partes antes de resolver.</p>
+                </div>
                 
                 {complaints.length === 0 ? (
-                  <div className="text-center p-12 bg-white/40 dark:bg-slate-800/40 rounded-xl border border-primary/5 dark:border-slate-800 text-muted dark:text-slate-400">
-                    <span className="material-symbols-outlined text-5xl mb-2 block">sentiment_satisfied</span>
-                    No se han registrado reportes ni reclamos de soporte.
-                  </div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="sentiment_satisfied" title="Sin reclamos" text="Nadie reportó problemas todavía." /></div>
                 ) : (
                   <div className="space-y-4">
                     {complaints.map(ticket => (
-                      <div key={ticket.id} className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 rounded-2xl shadow-sm space-y-4">
+                      <div key={ticket.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 p-6 space-y-4">
                         <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
-                            <span className={`text-xs font-bold px-2 py-0.5 rounded ${ticket.status === 'open' ? 'bg-red-500/10 text-red-600 dark:text-red-400' : 'bg-green-500/10 text-green-600 dark:text-green-400'}`}>
-                              {ticket.status.toUpperCase()}
+                            <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${ticket.status === 'open' ? 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300'}`}>
+                              {ticket.status === 'open' ? 'Abierto' : 'Resuelto'}
                             </span>
-                            <h4 className="text-lg font-bold text-primary dark:text-slate-100 mt-2">Motivo: {ticket.reason}</h4>
+                            <h3 className="mt-2 text-lg font-bold text-ink dark:text-slate-100">{ticket.reason}</h3>
                           </div>
-                          <span className="text-xs text-muted dark:text-slate-400">{new Date(ticket.created_at).toLocaleDateString('es-ES')}</span>
+                          <span className="text-xs text-muted dark:text-slate-400">{new Date(ticket.created_at).toLocaleDateString('es-BO')}</span>
                         </div>
 
                         <p className="text-sm text-primary/80 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl italic">
@@ -1344,18 +1319,18 @@ function AdminDashboardPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-primary/70 dark:text-slate-400">
                           <div>
-                            <p className="font-bold text-primary dark:text-slate-200">Denunciante (Reporter):</p>
-                            <p>{ticket.reporter_name} ({ticket.reporter_email}) - <span className="capitalize">{ticket.reporter_type}</span></p>
+                            <p className="font-bold text-ink dark:text-slate-200">Quien reporta</p>
+                            <p>{ticket.reporter_name} ({ticket.reporter_email}) - <span>{ticket.reporter_type === 'professional' ? 'Profesional' : ticket.reporter_type === 'admin' ? 'Administrador' : 'Cliente'}</span></p>
                           </div>
                           <div>
-                            <p className="font-bold text-primary dark:text-slate-200">Denunciado (Reported User):</p>
-                            <p>{ticket.reported_name} ({ticket.reported_email}) - <span className="capitalize">{ticket.reported_type}</span></p>
+                            <p className="font-bold text-ink dark:text-slate-200">Reportado</p>
+                            <p>{ticket.reported_name} ({ticket.reported_email}) - <span>{ticket.reported_type === 'professional' ? 'Profesional' : ticket.reported_type === 'admin' ? 'Administrador' : 'Cliente'}</span></p>
                           </div>
                         </div>
 
                         {ticket.job_title && (
                           <div className="text-xs text-muted dark:text-slate-450 border-t border-primary/5 dark:border-slate-800 pt-2">
-                            <strong>Trabajo Relacionado:</strong> {ticket.job_title}
+                            <strong>Trabajo relacionado:</strong> {ticket.job_title}
                           </div>
                         )}
 
@@ -1363,25 +1338,25 @@ function AdminDashboardPage() {
                           {ticket.status === 'open' && (
                             <button
                               onClick={() => handleResolveComplaint(ticket.id)}
-                              className="bg-green-500 hover:bg-green-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg flex items-center gap-1 shadow-sm transition-all"
+                              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-primary text-white hover:opacity-90 dark:bg-teal-400 dark:text-slate-900"
                             >
                               <span className="material-symbols-outlined text-sm">done</span>
-                              Marcar como Resuelto
+                              Marcar como resuelto
                             </button>
                           )}
                           <button
                             onClick={() => handleStartChatWithUser(ticket.reported_id)}
-                            className="bg-primary hover:bg-primary/95 text-white font-bold text-xs py-2.5 px-4 rounded-lg flex items-center gap-1 transition-all"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-white text-ink ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600"
                           >
                             <span className="material-symbols-outlined text-sm">chat</span>
-                            Chatear con Denunciado
+                            Escribir a quien fue reportado
                           </button>
                           <button
                             onClick={() => handleStartChatWithUser(ticket.reporter_id)}
-                            className="bg-white dark:bg-slate-800 text-primary dark:text-slate-200 border border-primary/20 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-bold text-xs py-2.5 px-4 rounded-lg flex items-center gap-1 transition-all"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-white text-ink ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600"
                           >
                             <span className="material-symbols-outlined text-sm">chat</span>
-                            Chatear con Denunciante
+                            Escribir a quien reportó
                           </button>
                         </div>
                       </div>
@@ -1394,35 +1369,29 @@ function AdminDashboardPage() {
 
           {/* 4b. TAB ALERTAS DE SEGURIDAD (Security Alerts) */}
           {activeTab === 'security-alerts' && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-6 animate-feedback">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
               <div className="max-w-5xl mx-auto space-y-4">
-                <h2 className="text-2xl font-bold font-display text-primary dark:text-slate-100 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-red-500">gpp_bad</span>
-                  Buzón de Alertas de Seguridad Automáticas
-                </h2>
-                <p className="text-sm text-muted dark:text-slate-400">
-                  Control y auditoría de suspensiones automáticas del sistema (Filtro de Seguridad: usuarios con 3+ denuncias o promedio &lt; 3 estrellas).
-                </p>
+                <div>
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Alertas de seguridad</h2>
+                  <p className="text-sm text-muted dark:text-slate-400 mt-1">Cuentas suspendidas automáticamente por acumular 3 o más denuncias o una calificación menor a 3 estrellas.</p>
+                </div>
                 
                 {securityAlerts.length === 0 ? (
-                  <div className="text-center p-12 bg-white/40 dark:bg-slate-800/40 rounded-xl border border-primary/5 dark:border-slate-800 text-muted dark:text-slate-400">
-                    <span className="material-symbols-outlined text-5xl mb-2 block">verified</span>
-                    No se han registrado alertas de seguridad.
-                  </div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="verified_user" title="Sin alertas" text="Ninguna cuenta fue suspendida automáticamente." /></div>
                 ) : (
                   <div className="space-y-4">
                     {securityAlerts.map(alertItem => (
-                      <div key={alertItem.id} className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 rounded-2xl shadow-sm space-y-4">
+                      <div key={alertItem.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 p-6 space-y-4">
                         <div className="flex justify-between items-start flex-wrap gap-2">
                           <div className="flex items-center gap-2">
-                            <span className={`text-xs font-bold px-2 py-0.5 rounded ${alertItem.status === 'open' ? 'bg-red-500/10 text-red-650 dark:text-red-400' : 'bg-green-500/10 text-green-600 dark:text-green-400'}`}>
-                              {alertItem.status.toUpperCase()}
+                            <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${alertItem.status === 'open' ? 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300'}`}>
+                              {alertItem.status === 'open' ? 'Abierto' : 'Resuelto'}
                             </span>
-                            <span className="text-xs bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 px-2 py-0.5 rounded font-semibold capitalize">
-                              {alertItem.alert_type === 'three_complaints' ? 'Acumulación de Denuncias (3+)' : 'Bajo Promedio de Estrellas (<3.0)'}
+                            <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
+                              {alertItem.alert_type === 'three_complaints' ? '3 o más denuncias' : 'Calificación menor a 3,0'}
                             </span>
                           </div>
-                          <span className="text-xs text-muted dark:text-slate-400">{new Date(alertItem.created_at).toLocaleString('es-ES')}</span>
+                          <span className="text-xs text-muted dark:text-slate-400">{new Date(alertItem.created_at).toLocaleString('es-BO')}</span>
                         </div>
 
                         <p className="text-sm text-primary/80 dark:text-slate-350 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl font-medium border-l-4 border-red-500">
@@ -1431,7 +1400,7 @@ function AdminDashboardPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-primary/70 dark:text-slate-400 border-t border-primary/5 dark:border-slate-800 pt-3">
                            <div>
-                             <p className="font-bold text-primary dark:text-slate-200">Usuario Afectado (Suspendido):</p>
+                             <p className="font-bold text-ink dark:text-slate-200">Cuenta suspendida</p>
                              <p>{alertItem.user_name} ({alertItem.user_email}) - <span className="capitalize">{alertItem.user_type === 'professional' ? 'Profesional' : 'Cliente'}</span></p>
                            </div>
                         </div>
@@ -1440,18 +1409,18 @@ function AdminDashboardPage() {
                           {alertItem.status === 'open' && (
                             <button
                               onClick={() => handleResolveAlert(alertItem.id)}
-                              className="bg-green-500 hover:bg-green-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg flex items-center gap-1 shadow-sm transition-all"
+                              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-primary text-white hover:opacity-90 dark:bg-teal-400 dark:text-slate-900"
                             >
                               <span className="material-symbols-outlined text-sm">done</span>
-                              Marcar como Resuelto / Archivar
+                              Marcar como resuelta
                             </button>
                           )}
                           <button
                             onClick={() => handleStartChatWithUser(alertItem.user_id)}
-                            className="bg-primary hover:bg-primary/95 text-white font-bold text-xs py-2.5 px-4 rounded-lg flex items-center gap-1 transition-all"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-white text-ink ring-1 ring-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600"
                           >
                             <span className="material-symbols-outlined text-sm">chat</span>
-                            Chatear con Usuario
+                            Escribir al usuario
                           </button>
                         </div>
                       </div>
@@ -1464,12 +1433,12 @@ function AdminDashboardPage() {
 
           {/* 4. TAB MENSAJERÍA CENTRAL (Direct Chats console) */}
           {activeTab === 'chat' && (
-            <div className="h-full flex overflow-hidden animate-feedback">
+            <div className="h-full flex gap-4 overflow-hidden bg-slate-100/70 p-4 dark:bg-slate-950 animate-feedback">
               
               {/* Chat Sidebar */}
-              <section className="w-full md:w-80 lg:w-96 border-r border-outline-variant/10 dark:border-slate-800 flex flex-col h-full shrink-0">
+              <section className="w-full md:w-80 lg:w-96 flex flex-col h-full shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
                 <div className="p-4 border-b border-outline-variant/10 dark:border-slate-800 space-y-3">
-                  <h2 className="font-headline-md text-base font-bold text-primary dark:text-slate-100">Mensajería Central</h2>
+                  <h2 className="font-headline-md text-base font-bold text-primary dark:text-slate-100">Mensajería</h2>
                   
                   {/* Chat Search Box */}
                   <div className="relative bg-white/70 dark:bg-slate-800/70 border border-outline-variant/20 dark:border-slate-700 rounded-lg px-3 py-1.5 flex items-center shadow-sm">
@@ -1487,7 +1456,7 @@ function AdminDashboardPage() {
                   {/* Search Results list (if searching) */}
                   {searchChatQuery.trim().length > 0 ? (
                     <div className="space-y-2">
-                      <p className="text-xs text-muted dark:text-slate-400 uppercase font-bold tracking-widest px-1">Resultados de Búsqueda</p>
+                      <p className="text-xs text-muted dark:text-slate-400 uppercase font-bold tracking-widest px-1">Resultados de búsqueda</p>
                       {filteredChatProsList.length === 0 ? (
                         <p className="text-xs italic text-slate-450 p-1">No se encontraron profesionales.</p>
                       ) : (
@@ -1512,7 +1481,7 @@ function AdminDashboardPage() {
                   ) : (
                     /* Open Conversations list */
                     <div className="space-y-2">
-                      <p className="text-xs text-muted dark:text-slate-400 uppercase font-bold tracking-widest px-1">Chats Abiertos</p>
+                      <p className="text-xs text-muted dark:text-slate-400 uppercase font-bold tracking-widest px-1">Chats abiertos</p>
                       {adminChats.length === 0 ? (
                         <p className="text-xs italic text-slate-450 p-1">No hay conversaciones activas.</p>
                       ) : (
@@ -1553,7 +1522,7 @@ function AdminDashboardPage() {
               </section>
 
               {/* Chat Conversation Pane */}
-              <section className="flex-1 flex flex-col h-full bg-white dark:bg-slate-950">
+              <section className="flex-1 flex flex-col h-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
                 {activeConversationId && activeConversationData ? (
                   <>
                     {/* Chat Header */}
@@ -1567,7 +1536,7 @@ function AdminDashboardPage() {
                         />
                         <div>
                           <p className="text-sm font-bold text-primary dark:text-slate-100">{activeConversationData.otherUser?.name}</p>
-                          <p className="text-xs text-muted dark:text-slate-400">Canal de Soporte / Mediación</p>
+                          <p className="text-xs text-muted dark:text-slate-400">Soporte y mediación</p>
                         </div>
                       </div>
                       
@@ -1637,20 +1606,20 @@ function AdminDashboardPage() {
 
           {/* 5. TAB HISTORIAL DE TRABAJOS (Jobs Table) */}
           {activeTab === 'jobs' && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-6 animate-feedback">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
               <div className="max-w-6xl mx-auto space-y-4">
-                <h2 className="text-2xl font-bold font-display text-primary dark:text-slate-100">Registro de Trabajos</h2>
+                <div>
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Historial de trabajos</h2>
+                  <p className="text-sm text-muted dark:text-slate-400 mt-1">Todos los trabajos pedidos en la plataforma y en qué estado están.</p>
+                </div>
                 
                 {jobs.length === 0 ? (
-                  <div className="text-center p-12 bg-white/40 dark:bg-slate-800/40 rounded-xl border border-primary/5 dark:border-slate-800 text-muted dark:text-slate-400">
-                    <span className="material-symbols-outlined text-5xl mb-2 block">work_off</span>
-                    Aún no se han registrado trabajos en la plataforma.
-                  </div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="work_history" title="Aún no hay trabajos" text="Cuando un cliente pida un trabajo, aparecerá aquí." /></div>
                 ) : (
-                  <div className="overflow-x-auto bg-white dark:bg-slate-900 rounded-xl border border-primary/10 dark:border-slate-850 shadow-md">
+                  <div className="overflow-x-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="bg-primary/5 dark:bg-slate-800/80 text-primary dark:text-slate-100 font-bold text-xs uppercase border-b border-primary/10 dark:border-slate-800">
+                        <tr className="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-muted dark:border-slate-800 dark:text-slate-400">
                           <th className="p-4">Trabajo</th>
                           <th className="p-4">Cliente</th>
                           <th className="p-4">Profesional</th>
@@ -1660,11 +1629,15 @@ function AdminDashboardPage() {
                       </thead>
                       <tbody className="divide-y divide-primary/5 dark:divide-slate-800 text-sm text-primary/90 dark:text-slate-200">
                         {jobs.map(job => {
-                          let statusClass = 'bg-slate-100 text-slate-700';
-                          if (job.status === 'completed') statusClass = 'bg-green-500/10 text-green-600 dark:text-green-400';
-                          if (job.status === 'pending') statusClass = 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400';
-                          if (job.status === 'accepted' || job.status === 'active') statusClass = 'bg-blue-500/10 text-blue-600 dark:text-blue-400';
-                          if (job.status === 'cancelled') statusClass = 'bg-red-500/10 text-red-600 dark:text-red-400';
+                          // Los estados reales de un trabajo, en español y con su color
+                          const JOB_STATUS = {
+                            requested: ['Pedido', 'bg-sky-100 text-sky-800 dark:bg-sky-400/15 dark:text-sky-300'],
+                            in_progress: ['En curso', 'bg-indigo-100 text-indigo-800 dark:bg-indigo-400/15 dark:text-indigo-300'],
+                            waiting_confirmation: ['Por confirmar', 'bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300'],
+                            completed: ['Terminado', 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300'],
+                            dispute: ['En mediación', 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300'],
+                          };
+                          const [statusLabel, statusClass] = JOB_STATUS[job.status] || [job.status, 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'];
 
                           return (
                             <tr key={job.id} className="hover:bg-primary/5 dark:hover:bg-slate-800/30 transition-colors">
@@ -1687,12 +1660,12 @@ function AdminDashboardPage() {
                                 )}
                               </td>
                               <td className="p-4">
-                                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${statusClass}`}>
-                                  {job.status}
+                                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusClass}`}>
+                                  {statusLabel}
                                 </span>
                               </td>
                               <td className="p-4 text-xs text-muted dark:text-slate-400">
-                                {new Date(job.created_at).toLocaleDateString('es-ES')}
+                                {new Date(job.created_at).toLocaleDateString('es-BO')}
                               </td>
                             </tr>
                           );
@@ -1707,14 +1680,11 @@ function AdminDashboardPage() {
 
           {/* 6. TAB AJUSTES DE PERFIL ADMIN */}
           {activeTab === 'profile' && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-6 animate-feedback">
-              <div className="max-w-md mx-auto bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 md:p-8 rounded-2xl shadow-sm space-y-6">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
+              <div className="max-w-md mx-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 p-6 md:p-8 space-y-6">
                 <div>
-                  <h2 className="text-xl font-bold font-display text-primary dark:text-slate-100 flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary dark:text-teal-400">manage_accounts</span>
-                    Mi perfil Admin
-                  </h2>
-                  <p className="text-xs text-primary/70 dark:text-slate-400 mt-1">Actualiza tus credenciales exclusivas de administración del sistema.</p>
+                  <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Mi perfil</h2>
+                  <p className="text-sm text-muted dark:text-slate-400 mt-1">Tus datos y tu contraseña de administrador.</p>
                 </div>
 
                 {adminProfileFeedback && (
@@ -1725,7 +1695,7 @@ function AdminDashboardPage() {
 
                 <form onSubmit={handleUpdateAdminProfile} className="space-y-4">
                   <div>
-                    <label className="text-xs font-bold text-primary/85 dark:text-slate-300 block mb-2">Foto de Perfil</label>
+                    <label htmlFor="admin-photo" className="text-sm font-bold text-ink dark:text-slate-200 block mb-2">Foto de perfil</label>
                     <div className="flex items-center gap-4">
                       {user?.imageUrl && (
                         <img 
@@ -1735,7 +1705,7 @@ function AdminDashboardPage() {
                           className="size-16 rounded-full object-cover border-2 border-primary" 
                         />
                       )}
-                      <input
+                      <input id="admin-photo"
                         type="file"
                         accept="image/*"
                         onChange={e => setAdminProfileFile(e.target.files[0])}
@@ -1745,8 +1715,8 @@ function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-primary/85 dark:text-slate-300 block mb-2">Nombre del Administrador</label>
-                    <input
+                    <label htmlFor="admin-name" className="text-sm font-bold text-ink dark:text-slate-200 block mb-2">Nombre</label>
+                    <input id="admin-name"
                       type="text"
                       value={adminProfileName}
                       onChange={e => setAdminProfileName(e.target.value)}
@@ -1756,8 +1726,8 @@ function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-primary/85 dark:text-slate-300 block mb-2">Correo de Soporte</label>
-                    <input
+                    <label htmlFor="admin-email" className="text-sm font-bold text-ink dark:text-slate-200 block mb-2">Correo</label>
+                    <input id="admin-email"
                       type="email"
                       value={adminProfileEmail}
                       onChange={e => setAdminProfileEmail(e.target.value)}
@@ -1767,8 +1737,8 @@ function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-primary/85 dark:text-slate-300 block mb-2">Teléfono Celular</label>
-                    <input inputMode="numeric"
+                    <label htmlFor="admin-phone" className="text-sm font-bold text-ink dark:text-slate-200 block mb-2">Celular</label>
+                    <input id="admin-phone" inputMode="numeric"
                       type="text"
                       value={adminProfilePhone}
                       onChange={e => setAdminProfilePhone(e.target.value)}
@@ -1778,12 +1748,12 @@ function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-primary/85 dark:text-slate-300 block mb-2">Cambiar Contraseña (Dejar vacío para mantener actual)</label>
-                    <input
+                    <label htmlFor="admin-password" className="text-sm font-bold text-ink dark:text-slate-200 block mb-2">Contraseña nueva (déjala vacía para no cambiarla)</label>
+                    <input id="admin-password"
                       type="password"
                       value={adminProfilePassword}
                       onChange={e => setAdminProfilePassword(e.target.value)}
-                      placeholder="Mínimo 8 caracteres, 1 especial, 1 número"
+                      placeholder="8 o más, con mayúscula, número y símbolo"
                       className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-outline-variant/20 dark:border-slate-700 text-xs focus:ring-2 focus:ring-primary focus:outline-none text-primary dark:text-slate-100"
                     />
                   </div>
@@ -1793,7 +1763,7 @@ function AdminDashboardPage() {
                     className="w-full bg-primary hover:bg-primary/95 dark:bg-teal-600 dark:hover:bg-teal-750 text-white py-3.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-md flex items-center justify-center gap-2"
                   >
                     <span className="material-symbols-outlined text-sm">save</span>
-                    Guardar Ajustes Admin
+                    Guardar cambios
                   </button>
                 </form>
               </div>
