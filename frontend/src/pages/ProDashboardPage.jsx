@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useCountUp } from '../utils/useCountUp';
 import EmptyState from '../components/EmptyState';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -6,27 +7,6 @@ import ColdStartNote from '../components/ColdStartNote';
 
 const formatRating = (n) => Number(n || 0).toFixed(1).replace('.', ',');
 const formatDate = (iso) => new Date(iso).toLocaleDateString('es-BO', { day: 'numeric', month: 'short' });
-
-// Cuenta desde 0 hasta el valor al aparecer (0,7 s, frenando al final); sin animación con "reducir movimiento"
-function useCountUp(target) {
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const id = requestAnimationFrame(() => setShown(target));
-      return () => cancelAnimationFrame(id);
-    }
-    let frame;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / 700);
-      setShown(target * (1 - (1 - t) ** 3));
-      if (t < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [target]);
-  return shown;
-}
 
 // "format" convierte el número animado en texto (por defecto, entero)
 function Stat({ icon, value, label, hint, format = (n) => Math.round(n) }) {

@@ -6,6 +6,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getAbsoluteImageUrl, handleImageError, handleGalleryError } from '../utils/imageHelper';
+import AdminStats from '../components/AdminStats';
 
 // Configuración de iconos personalizados para Leaflet en Panel Admin
 const greenIcon = new L.Icon({
@@ -319,11 +320,12 @@ function AdminDashboardPage() {
     }
   }, [activeConversationData?.messages]);
 
-  // Selección automática del primer elemento en la pestaña de verificaciones
+  // Selección automática del primer elemento en la pestaña de verificaciones; si la persona elegida sigue
+  // en la lista se conserva (antes el refresco periódico cambiaba de persona mientras se revisaba)
   useEffect(() => {
     const list = getActiveVerificationList();
     if (list && list.length > 0) {
-      setSelectedVerificationItemId(list[0].id);
+      setSelectedVerificationItemId(prev => (list.some(item => item.id === prev) ? prev : list[0].id));
     } else {
       setSelectedVerificationItemId(null);
     }
@@ -795,132 +797,27 @@ function AdminDashboardPage() {
         {/* --- RENDERIZADO DINÁMICO DE PESTAÑAS --- */}
         <div className="flex-1 overflow-hidden relative">
 
-          {/* 1. TAB ESTADÍSTICAS (Analytics & Geodensity) */}
+          {/* 1. ESTADÍSTICAS: pantalla de inicio del panel (components/AdminStats.jsx) */}
           {activeTab === 'stats' && stats && (
-            <div className="h-full overflow-y-auto p-6 md:p-8 space-y-8 animate-feedback">
-              <div className="max-w-6xl mx-auto space-y-6">
-                <div>
-                  <h2 className="text-3xl font-display font-bold text-primary dark:text-slate-100">Panel de Estadísticas</h2>
-                  <p className="text-sm text-primary/70 dark:text-slate-400">Métricas en tiempo real y densidad geográfica de la plataforma.</p>
-                </div>
-
-                {/* Totalizers Bento Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
-                    <span className="material-symbols-outlined text-primary dark:text-teal-400 text-3xl mb-2">engineering</span>
-                    <p className="text-xs font-semibold text-muted dark:text-slate-400 uppercase tracking-wider">Profesionales</p>
-                    <p className="text-2xl font-bold font-display text-primary dark:text-slate-100 mt-1">{stats.userCounts?.professionals}</p>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
-                    <span className="material-symbols-outlined text-primary dark:text-teal-400 text-3xl mb-2">group</span>
-                    <p className="text-xs font-semibold text-muted dark:text-slate-400 uppercase tracking-wider">Clientes</p>
-                    <p className="text-2xl font-bold font-display text-primary dark:text-slate-100 mt-1">{stats.userCounts?.clients}</p>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
-                    <span className="material-symbols-outlined text-red-500 text-3xl mb-2">report</span>
-                    <p className="text-xs font-semibold text-red-500/80 uppercase tracking-wider">Reclamos Abiertos</p>
-                    <p className="text-2xl font-bold font-display text-red-600 dark:text-red-400 mt-1">{complaints.filter(c => c.status === 'open').length}</p>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
-                    <span className="material-symbols-outlined text-primary dark:text-teal-400 text-3xl mb-2">work_history</span>
-                    <p className="text-xs font-semibold text-muted dark:text-slate-400 uppercase tracking-wider">Trabajos Registrados</p>
-                    <p className="text-2xl font-bold font-display text-primary dark:text-slate-100 mt-1">{jobs.length}</p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  
-                  {/* Category Distribution list */}
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 rounded-2xl space-y-4">
-                    <h3 className="font-display font-bold text-lg text-primary dark:text-slate-100 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary dark:text-teal-400">category</span>
-                      Distribución por Especialidades
-                    </h3>
-                    <div className="space-y-3 max-h-[320px] overflow-y-auto pr-1">
-                      {stats.specialtyStats?.length === 0 ? (
-                        <p className="text-sm text-slate-450 italic">No hay profesionales registrados todavía.</p>
-                      ) : (
-                        stats.specialtyStats?.map(spec => (
-                          <div key={spec.specialty} className="space-y-1">
-                            <div className="flex justify-between text-sm font-semibold">
-                              <span className="text-primary dark:text-slate-200">{spec.specialty || 'Sin especialidad'}</span>
-                              <span className="text-primary/70 dark:text-slate-400">{spec.count}</span>
-                            </div>
-                            <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
-                              <div 
-                                className="bg-primary dark:bg-teal-500 h-full rounded-full" 
-                                style={{ width: `${Math.min(100, (parseInt(spec.count) / (stats.userCounts?.professionals || 1)) * 100)}%` }}
-                              ></div>
-                            </div>
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Hot Search Zones */}
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 rounded-2xl space-y-4">
-                    <h3 className="font-display font-bold text-lg text-primary dark:text-slate-100 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary dark:text-teal-400">map</span>
-                      Zonas de Mayor Búsqueda
-                    </h3>
-                    <div className="space-y-4">
-                      {stats.zoneSearchStats && stats.zoneSearchStats.length > 0 ? (
-                        stats.zoneSearchStats.map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-3">
-                            <span className="w-8 h-8 rounded-full bg-primary/5 dark:bg-slate-800 text-primary dark:text-teal-400 flex items-center justify-center font-bold text-xs">
-                              {idx + 1}
-                            </span>
-                            <div className="flex-1">
-                              <p className="text-sm font-semibold text-primary dark:text-slate-200">{item.zone}</p>
-                              <p className="text-xs text-muted dark:text-slate-400">{item.count} búsquedas</p>
-                            </div>
-                            <span className="text-sm font-bold text-primary dark:text-teal-400">{item.percentage}%</span>
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-xs text-muted dark:text-slate-400 text-center py-4">
-                          No hay suficientes datos de zonas de búsqueda.
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Client Density Zones */}
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 rounded-2xl space-y-4 lg:col-span-2">
-                    <h3 className="font-display font-bold text-lg text-primary dark:text-slate-100 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary dark:text-teal-400">holiday_village</span>
-                      Zonas con Mayor Cantidad de Profesionales Activos
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-                      {stats.clientZoneStats && stats.clientZoneStats.length > 0 ? (
-                        stats.clientZoneStats.map((item, idx) => (
-                          <div key={idx} className="p-4 bg-background-light dark:bg-slate-800/50 border border-primary/5 dark:border-slate-800 rounded-xl text-center space-y-1 shadow-sm">
-                            <span className="material-symbols-outlined text-primary dark:text-teal-400">pin_drop</span>
-                            <p className="text-xs font-bold text-primary/80 dark:text-slate-300 line-clamp-1">{item.zone.split(' ')[0]}</p>
-                            <p className="text-lg font-bold font-display text-primary dark:text-slate-100">{item.count}</p>
-                            <p className="text-xs text-muted dark:text-slate-400 uppercase tracking-widest font-semibold">Profesionales</p>
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-xs text-muted dark:text-slate-400 text-center py-4 col-span-full">
-                          No hay suficientes datos de zonas registrados.
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Mapa Geográfico de Profesionales */}
-                  <div className="bg-white dark:bg-slate-900 border border-primary/10 dark:border-slate-800 p-6 rounded-2xl space-y-4 lg:col-span-2 shadow-sm">
-                    <h3 className="font-display font-bold text-lg text-primary dark:text-slate-100 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary dark:text-teal-400">map</span>
-                      Ubicación de Profesionales
-                    </h3>
-                    <p className="text-xs text-primary/70 dark:text-slate-400">
-                      Marcadores verdes representan profesionales en línea. Marcadores azules representan tiendas o ubicaciones fijas. Marcadores dorados representan profesionales con sello de oro.
-                    </p>
-                    <div className="w-full h-[400px] rounded-xl overflow-hidden border border-primary/10 dark:border-slate-800 z-10 relative">
-                      <MapContainer center={[-17.7833, -63.1821]} zoom={12} style={{ height: '100%', width: '100%' }}>
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 animate-feedback dark:bg-slate-950 md:p-8">
+              <AdminStats
+                userName={user?.name}
+                stats={stats}
+                pendingProfessionals={pendingProfessionals}
+                pendingClients={pendingClients}
+                complaints={complaints}
+                securityAlerts={securityAlerts}
+                jobs={jobs}
+                pendingPortfolio={pendingPortfolio}
+                pendingExplorePosts={pendingExplorePosts}
+                onNavigate={setActiveTab}
+                onReview={(id) => {
+                  setVerificationSubTab('pending-pros');
+                  setSelectedVerificationItemId(id);
+                  setActiveTab('verifications');
+                }}
+              >
+                <MapContainer center={[-17.7833, -63.1821]} zoom={12} style={{ height: '100%', width: '100%' }}>
                         <TileLayer
                           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -959,11 +856,7 @@ function AdminDashboardPage() {
                           );
                         })}
                       </MapContainer>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
+              </AdminStats>
             </div>
           )}
 
