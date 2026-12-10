@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import MapButton from '../components/MapButton';
 import PullToRefresh from '../components/PullToRefresh';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
@@ -266,13 +267,9 @@ function Home() {
           <div>
             <SearchBar />
             {/* Siempre visible: antes vivía dentro de "Cerca de ti" y desaparecía si todos estaban en línea */}
-            <Link
-              to="/map"
-              className="mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-sm font-bold text-primary dark:text-teal-400 hover:border-primary dark:hover:border-teal-400 transition-colors"
-            >
-              <span className="material-symbols-outlined text-xl" aria-hidden="true">map</span>
-              {hasLocation ? 'Ver mapa cerca de ti' : 'Ver mapa de Santa Cruz'}
-            </Link>
+            <div className="mt-3">
+              <MapButton>{hasLocation ? 'Ver mapa cerca de ti' : 'Ver mapa de Santa Cruz'}</MapButton>
+            </div>
           </div>
 
           <section aria-labelledby="oficios-titulo">

@@ -609,6 +609,113 @@ html.native [role="button"] {
 .dark .like-b[aria-pressed="true"] svg,
 .dark .like-b[aria-pressed="true"] .like-b__count { fill: #fc4e4e; color: #fc4e4e; }
 
+/* ---- Botón "Ver mapa" con mapa plegable ----
+   From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/ancient-duck-34
+   MIT License, Copyright (c) dexter-st
+   Adaptado a SENN Fix: colores de la marca (y modo oscuro), clases y filtro renombrados, y el mapa
+   también se despliega al presionar con el dedo (el original solo reaccionaba al mouse). */
+.mapbtn-wrap {
+  --btn-color: #043F3B;
+  --text-color: #fff;
+  --land-color: #f3e2b3;
+  --veg-color: rgba(26, 127, 75, 0.6);
+  --water-color: #b9e4dd;
+  --transition-dur: 0.3s;
+  position: relative;
+  display: inline-flex;
+  font-size: 0.9375rem;
+  user-select: none;
+  overflow: hidden;
+  border-radius: 50ch;
+  box-shadow: 0 -1px 2px rgba(3, 7, 18, 0.005), 0 -5px 6px rgba(3, 7, 18, 0.009), 0 -12px 12px rgba(3, 7, 18, 0.015),
+    0 -20px 22px rgba(3, 7, 18, 0.02), 0 -32px 32px rgba(3, 7, 18, 0.06);
+  transition: transform var(--transition-dur) ease;
+}
+.dark .mapbtn-wrap { --btn-color: #2dd4bf; --text-color: #0F1614; }
+.mapbtn {
+  cursor: pointer;
+  padding: 0.85em 1.4em 0.85em 3.2em;
+  border-radius: 50ch;
+  background-color: var(--btn-color);
+  font-weight: 700;
+  color: var(--text-color);
+  transition: color var(--transition-dur) ease-in-out, background-color var(--transition-dur) ease-in-out;
+}
+.mapbtn:focus-visible { outline: 2px solid var(--btn-color); outline-offset: 3px; }
+.mapbtn-pin {
+  pointer-events: none;
+  position: absolute;
+  height: 56%;
+  aspect-ratio: 1;
+  top: 22%;
+  left: 0.9em;
+  border-radius: 50%;
+  background-color: var(--text-color);
+  transform: rotateZ(45deg);
+  mask-image: radial-gradient(circle at center, #0000 0%, #0000 32%, #fff 36%);
+  filter: blur(0.25px);
+  transition: background-color var(--transition-dur) ease-in-out, transform var(--transition-dur) ease-in-out,
+    border-radius calc(var(--transition-dur) + 0.1s) ease;
+  z-index: 1;
+}
+.mapbtn-map {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 115px;
+  perspective: 120px;
+  transform: perspective(120px) rotateX(35deg) scaleX(0);
+  transform-origin: 3em 0.5em;
+  transition: transform var(--transition-dur) ease-in-out, opacity var(--transition-dur) ease-in-out;
+  opacity: 0;
+  z-index: 0;
+}
+.mapbtn-fold {
+  position: absolute;
+  bottom: 100px;
+  width: 120px;
+  height: 200px;
+  background-color: var(--water-color);
+  background-image: linear-gradient(to bottom, #fff2, 30%, #0000);
+  transform-origin: left bottom;
+  mask-image: linear-gradient(to top, #fff, 97%, #0000);
+  overflow: hidden;
+}
+.mapbtn-fold::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: 12px;
+  width: 100%;
+  height: 200%;
+  background-color: var(--land-color);
+  filter: url(#senn-map-land);
+  box-shadow: inset 0 0 48px 24px var(--veg-color);
+  z-index: 0;
+}
+.mapbtn-fold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 10px 16px 3px #0004;
+  z-index: 1;
+}
+.mapbtn-fold:nth-child(1) { left: -60px; transform: rotateY(10deg) translateZ(30px); }
+.mapbtn-fold:nth-child(2) { left: 60px; transform: rotateY(-10deg) translateZ(10px); }
+.mapbtn-fold:nth-child(3) { left: -169px; transform: rotateY(-15deg) translateZ(-1px); }
+.mapbtn-fold:nth-child(4) { left: 166px; transform: rotateY(15deg) translateZ(31px); }
+/* Mapa abierto: con el mouse encima (escritorio) o mientras se presiona (también con el dedo) */
+@media (hover: hover) {
+  .mapbtn-wrap:has(.mapbtn:hover) { transform: scale(1.06); }
+  .mapbtn:hover { background-color: var(--text-color); color: rgba(4, 63, 59, 0.3); }
+  .mapbtn:hover + .mapbtn-pin { background-color: var(--btn-color); border-radius: 50% 50% 0 50%; transform: rotateZ(45deg) translate(-0.3em, -0.3em); }
+  .mapbtn:hover ~ .mapbtn-map { transform: perspective(100px) rotateX(35deg) scaleX(0.85); opacity: 1; }
+}
+.mapbtn:active { background-color: var(--text-color); color: rgba(4, 63, 59, 0.3); }
+.mapbtn-wrap:has(.mapbtn:active) { transform: scale(1.02) translateY(0.2em); }
+.mapbtn:active + .mapbtn-pin { background-color: var(--btn-color); border-radius: 50% 50% 0 50%; transform: rotateZ(45deg); transition-duration: calc(var(--transition-dur) * 0.5); }
+.mapbtn:active ~ .mapbtn-map { transform: perspective(95px) rotateX(35deg) scaleX(0.85); opacity: 1; transition-duration: calc(var(--transition-dur) * 0.5); }
+
 /* Pestaña recién elegida: se encoge y rebota (respuesta exagerada y rápida al toque) */
 @keyframes navPop {
   0% { transform: scale(0.7); }
