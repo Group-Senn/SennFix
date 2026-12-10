@@ -564,179 +564,87 @@ function AdminDashboardPage() {
     );
   }
 
+  // Secciones del panel: una sola lista para la barra lateral y el selector de celular
+  const openComplaintsCount = complaints.filter(c => c.status === 'open').length;
+  const openAlertsCount = securityAlerts.filter(a => a.status === 'open').length;
+  const adminSectionGroups = [
+    { title: 'Gestión', items: [
+      { tab: 'stats', label: 'Estadísticas', icon: 'space_dashboard' },
+      { tab: 'verifications', label: 'Aprobar cuentas', icon: 'verified_user', count: pendingProfessionals.length + pendingClients.length },
+      { tab: 'portfolio-verifications', label: 'Fotos de trabajos', icon: 'photo_library', count: pendingPortfolio.length },
+      { tab: 'explore-verifications', label: 'Publicaciones', icon: 'explore', count: pendingExplorePosts.length },
+      { tab: 'complaints', label: 'Reclamos', icon: 'report', count: openComplaintsCount, urgent: true },
+      { tab: 'security-alerts', label: 'Alertas de seguridad', icon: 'gpp_maybe', count: openAlertsCount, urgent: true },
+      { tab: 'chat', label: 'Mensajería', icon: 'forum' },
+    ] },
+    { title: 'Seguimiento', items: [
+      { tab: 'jobs', label: 'Historial de trabajos', icon: 'work_history' },
+      { tab: 'profile', label: 'Mi perfil', icon: 'manage_accounts' },
+    ] },
+  ];
+
   return (
     <div className="bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 font-sans h-screen flex overflow-hidden w-full transition-colors duration-200">
       
-      {/* Sidebar de Navegación Principal del Admin */}
-      <aside className="w-64 bg-surface-container-low dark:bg-slate-900 border-r border-outline-variant/20 dark:border-slate-800 flex flex-col hidden md:flex h-full z-10 relative">
-        <div className="p-6">
-          <Link to="/home">
-            <h1 className="font-headline-xl text-3xl tracking-tight text-primary dark:text-teal-400 font-bold">
-              SENN <span className="text-secondary dark:text-teal-500 text-xl font-normal">Admin</span>
-            </h1>
+      {/* Barra lateral: tarjeta flotante con las secciones del panel (las mismas que el selector de celular) */}
+      <aside className="hidden h-full w-64 shrink-0 bg-slate-100/70 p-3 pr-0 dark:bg-slate-950 md:flex">
+        <div className="flex h-full w-full flex-col rounded-3xl bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+          <Link to="/home" className="flex items-center gap-2 px-2 pb-4 pt-2" aria-label="SENN Fix, ir al inicio">
+            <span className="flex size-9 items-center justify-center rounded-2xl bg-primary text-white dark:bg-teal-400 dark:text-slate-900">
+              <span className="material-symbols-outlined text-xl" aria-hidden="true">shield_person</span>
+            </span>
+            <span className="font-display text-lg font-extrabold text-ink dark:text-white">SENN Fix</span>
+            <span className="rounded-full bg-casco px-2 py-0.5 text-xs font-bold text-ink">Admin</span>
           </Link>
-        </div>
-        
-        <nav className="flex-1 px-4 py-4 space-y-2 overflow-y-auto">
-          <p className="text-xs text-on-surface-variant/70 dark:text-slate-400 uppercase mb-4 px-2 tracking-widest font-bold">Consola</p>
-          
-          <button
-            onClick={() => setActiveTab('stats')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'stats'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">analytics</span>
-            <span className="flex-1 text-left">Dashboard Estadísticas</span>
-          </button>
 
-          <button
-            onClick={() => setActiveTab('verifications')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'verifications'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">verified_user</span>
-            <span className="flex-1 text-left">Aceptar Cuentas</span>
-            {(pendingProfessionals.length + pendingClients.length) > 0 && (
-              <span className="bg-primary text-white dark:bg-teal-600 dark:text-white text-xs px-2 py-0.5 rounded-full">
-                {pendingProfessionals.length + pendingClients.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveTab('portfolio-verifications')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'portfolio-verifications'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">photo_library</span>
-            <span className="flex-1 text-left">Aprobar Galería</span>
-            {pendingPortfolio.length > 0 && (
-              <span className="bg-primary text-white dark:bg-teal-600 dark:text-white text-xs px-2 py-0.5 rounded-full font-bold">
-                {pendingPortfolio.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveTab('explore-verifications')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'explore-verifications'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">explore</span>
-            <span className="flex-1 text-left">Aprobar Publicaciones</span>
-            {pendingExplorePosts.length > 0 && (
-              <span className="bg-primary text-white dark:bg-teal-600 dark:text-white text-xs px-2 py-0.5 rounded-full font-bold">
-                {pendingExplorePosts.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveTab('complaints')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'complaints'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">report</span>
-            <span className="flex-1 text-left">Buzón de Reclamos</span>
-            {complaints.filter(c => c.status === 'open').length > 0 && (
-              <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
-                {complaints.filter(c => c.status === 'open').length}
-              </span>
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveTab('security-alerts')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'security-alerts'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">gpp_bad</span>
-            <span className="flex-1 text-left">Alertas de Seguridad</span>
-            {securityAlerts.filter(a => a.status === 'open').length > 0 && (
-              <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full font-bold animate-pulse">
-                {securityAlerts.filter(a => a.status === 'open').length}
-              </span>
-            )}
-          </button>
-
-          <button
-            onClick={() => setActiveTab('chat')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'chat'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">chat</span>
-            <span className="flex-1 text-left">Mensajería Central</span>
-          </button>
-
-          <div className="my-6 border-t border-outline-variant/20 dark:border-slate-800"></div>
-          <p className="text-xs text-on-surface-variant/70 dark:text-slate-400 uppercase mb-4 px-2 tracking-widest font-bold">Monitoreo</p>
-
-          <button
-            onClick={() => setActiveTab('jobs')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'jobs'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">work</span>
-            <span className="flex-1 text-left">Historial de Trabajos</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('profile')}
-            className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-colors font-semibold text-sm ${
-              activeTab === 'profile'
-                ? 'bg-primary/10 text-primary dark:bg-teal-500/10 dark:text-teal-400 font-bold'
-                : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container-high dark:hover:bg-slate-800'
-            }`}
-          >
-            <span className="material-symbols-outlined text-[20px]">manage_accounts</span>
-            <span className="flex-1 text-left">Mi perfil Admin</span>
-          </button>
-        </nav>
-
-        <div className="p-4 border-t border-outline-variant/20 dark:border-slate-800">
-          <div 
-            onClick={() => setActiveTab('profile')}
-            className="flex items-center justify-between cursor-pointer hover:bg-surface-container-high dark:hover:bg-slate-800 p-2 rounded-xl transition-all"
-          >
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-primary/10 dark:bg-slate-800 flex items-center justify-center text-primary dark:text-teal-400 font-bold">
-                <span className="material-symbols-outlined">shield_person</span>
+          <nav aria-label="Secciones del panel" className="flex-1 space-y-5 overflow-y-auto">
+            {adminSectionGroups.map(group => (
+              <div key={group.title}>
+                <p className="mb-1.5 px-3 text-xs font-bold uppercase tracking-wider text-muted dark:text-slate-500">{group.title}</p>
+                <ul className="space-y-1">
+                  {group.items.map(item => {
+                    const active = activeTab === item.tab;
+                    return (
+                      <li key={item.tab}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab(item.tab)}
+                          aria-current={active ? 'page' : undefined}
+                          className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl border-none px-3 py-2.5 text-left text-sm font-semibold transition-colors ${active
+                            ? 'bg-primary text-white shadow-sm dark:bg-teal-400 dark:text-slate-900'
+                            : 'bg-transparent text-ink/75 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}
+                        >
+                          <span className="material-symbols-outlined text-xl" aria-hidden="true" style={{ fontVariationSettings: `'FILL' ${active ? 1 : 0}` }}>{item.icon}</span>
+                          <span className="flex-1">{item.label}</span>
+                          {item.count > 0 && (
+                            <span className={`min-w-6 rounded-full px-2 py-0.5 text-center text-xs font-bold ${active
+                              ? 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900'
+                              : item.urgent ? 'bg-red-600 text-white' : 'bg-primary/10 text-primary dark:bg-teal-400/15 dark:text-teal-300'}`}
+                            >
+                              {item.count}
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-              <div>
-                <p className="text-sm font-bold text-primary dark:text-slate-100">{user?.name || 'Administrador'}</p>
-                <p className="text-xs text-on-surface-variant dark:text-slate-400">Ajustes Perfil</p>
-              </div>
-            </div>
-            <button 
-              onClick={(e) => { e.stopPropagation(); handleLogout(); }} 
-              className="p-1 text-red-500 hover:bg-red-500/10 rounded" 
-              title="Cerrar sesión"
-            >
-              <span className="material-symbols-outlined text-lg">logout</span>
+            ))}
+          </nav>
+
+          <div className="mt-3 flex items-center gap-2 rounded-2xl bg-slate-50 p-2 dark:bg-slate-800/60">
+            <button type="button" onClick={() => setActiveTab('profile')} className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl border-none bg-transparent p-1 text-left hover:bg-white dark:hover:bg-slate-800">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary dark:bg-teal-400/15 dark:text-teal-300">
+                {(user?.name || 'A').charAt(0).toUpperCase()}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-bold text-ink dark:text-slate-100">{user?.name || 'Administrador'}</span>
+                <span className="block text-xs text-muted dark:text-slate-400">Ver mi perfil</span>
+              </span>
+            </button>
+            <button type="button" onClick={handleLogout} aria-label="Cerrar sesión" title="Cerrar sesión" className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-none bg-transparent text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10">
+              <span className="material-symbols-outlined text-xl" aria-hidden="true">logout</span>
             </button>
           </div>
         </div>
@@ -758,13 +666,9 @@ function AdminDashboardPage() {
               }}
               className="bg-white dark:bg-slate-800 border border-outline-variant/20 dark:border-slate-700 text-xs rounded-lg px-2.5 py-1.5 font-bold text-primary dark:text-slate-100 focus:outline-none"
             >
-              <option value="stats">Estadísticas</option>
-              <option value="verifications">Aceptar Cuentas</option>
-              <option value="portfolio-verifications">Aprobar Galería</option>
-              <option value="complaints">Reclamos</option>
-              <option value="chat">Mensajería Central</option>
-              <option value="jobs">Trabajos</option>
-              <option value="profile">Mi perfil</option>
+              {adminSectionGroups.flatMap(group => group.items).map(item => (
+                <option key={item.tab} value={item.tab}>{item.label}{item.count ? ` (${item.count})` : ''}</option>
+              ))}
             </select>
           </div>
           
