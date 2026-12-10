@@ -2,6 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/red-stingray-4
+  MIT License, Copyright (c) mrhyddenn
+  Adaptado a SENN Fix: color de la marca (verde menta en modo oscuro), el relleno queda contenido
+  en el botón (isolation) y la ola solo aparece con mouse o teclado: en pantallas táctiles quedaba pintado.
+*/
+@layer components {
+  .btn-wave {
+    --wave-color: #043F3B;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--wave-color);
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--wave-color);
+    cursor: pointer;
+    transition: color 0.3s 0.1s ease-out;
+  }
+  .dark .btn-wave {
+    --wave-color: #2dd4bf;
+  }
+  .btn-wave::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: -5em;
+    margin: auto;
+    width: 20em;
+    height: 20em;
+    border-radius: 50%;
+    transition: box-shadow 0.5s ease-out;
+    z-index: -1;
+  }
+  @media (hover: hover) {
+    .btn-wave:hover {
+      color: #fff;
+    }
+    .btn-wave:hover::before {
+      box-shadow: inset 0 0 0 10em var(--wave-color);
+    }
+  }
+  .btn-wave:focus-visible {
+    color: #fff;
+  }
+  .btn-wave:focus-visible::before {
+    box-shadow: inset 0 0 0 10em var(--wave-color);
+  }
+  @media (hover: hover) {
+    .dark .btn-wave:hover {
+      color: #0F1614;
+    }
+  }
+  .dark .btn-wave:focus-visible {
+    color: #0F1614;
+  }
+}
+
 @layer base {
     /* Titulares en Archivo; el resto hereda Inter */
     h1, h2 {

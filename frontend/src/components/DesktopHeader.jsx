@@ -316,8 +316,9 @@ function DesktopHeader() {
         ) : (
           /* Iniciar sesión message in the navbar, shown ONLY when unauthenticated */
           <div className="flex items-center gap-2">
-            <Link to="/login" className="whitespace-nowrap rounded-full border border-slate-300 dark:border-slate-600 px-4 py-2 text-sm font-bold text-primary dark:text-teal-400 hover:bg-primary/5 dark:hover:bg-slate-800 transition-colors">
-              Iniciar sesión
+            <Link to="/login" className="btn-wave inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 text-sm font-bold">
+              <span className="material-symbols-outlined text-lg" aria-hidden="true">login</span>
+              <span>Iniciar sesión</span>
             </Link>
             <Link to="/register" className="hidden 2xl:inline-flex whitespace-nowrap rounded-full bg-primary dark:bg-teal-400 px-4 py-2 text-sm font-bold text-white dark:text-slate-900 hover:opacity-90 transition-opacity">
               Registrarme

@@ -125,8 +125,9 @@ function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, o
           </div>
 
           <div className="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
-            <Link to={`/profile/${post.professional_id}`} onClick={onClose} className="flex flex-1 items-center justify-center rounded-xl border border-slate-300 px-4 py-3 text-center font-bold text-primary dark:border-slate-600 dark:text-teal-400">
-              Ver perfil
+            <Link to={`/profile/${post.professional_id}`} onClick={onClose} className="btn-wave flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-3 text-center font-bold">
+              <span className="material-symbols-outlined" aria-hidden="true">person</span>
+              <span>Ver perfil</span>
             </Link>
             {!isOwn && (
               <button onClick={() => onChat(post.professional_id)} className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border-none bg-primary px-4 py-3 font-bold text-white cursor-pointer">
