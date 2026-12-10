@@ -189,43 +189,19 @@ body, header, footer, nav, aside, button, input, textarea, select, .bg-white, .d
     --color-background-dark: #0F1614;
     /* Texto secundario (clase text-muted): 6.0:1 en claro, 6.7:1 en oscuro */
     --color-muted: 82 97 92;
+    /* Texto principal (text-primary / text-secondary): verde Monte en claro, casi blanco en oscuro */
+    --text-primary: 4 63 59;
+    --text-secondary: 47 110 99;
 }
 .dark {
     --color-muted: 154 168 163;
+    --text-primary: 232 238 235;
+    --text-secondary: 232 238 235;
 }
 
 .dark body, body.dark, html.dark body {
     background-color: #0F1614 !important;
     color: #E8EEEB !important;
-}
-
-/* En modo oscuro el verde Monte no se lee: tres niveles de texto para conservar la jerarquía */
-.dark .text-primary,
-.dark .text-primary\/95,
-.dark .text-primary\/90,
-.dark .text-primary\/85,
-.dark .text-primary\/80,
-.dark .text-secondary,
-.dark .text-secondary\/90,
-.dark .text-secondary\/85,
-.dark .text-secondary\/80 {
-    color: #E8EEEB !important;
-}
-.dark .text-primary\/75,
-.dark .text-primary\/70,
-.dark .text-secondary\/70 {
-    color: #C3CFCA !important;
-}
-.dark .text-primary\/65,
-.dark .text-primary\/60,
-.dark .text-primary\/55,
-.dark .text-primary\/50,
-.dark .text-primary\/45,
-.dark .text-primary\/40,
-.dark .text-primary\/35,
-.dark .text-primary\/30,
-.dark .text-primary\/20 {
-    color: #9AA8A3 !important;
 }
 
 .material-symbols-outlined {

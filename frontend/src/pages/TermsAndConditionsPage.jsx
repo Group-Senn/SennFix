@@ -12,7 +12,7 @@ function TermsAndConditionsPage() {
 
   return (
     <div className="min-h-screen bg-background-light dark:bg-background-dark text-on-background dark:text-slate-100 font-sans transition-colors duration-200">
-      <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-6 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
+      <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-monte-noche/80 backdrop-blur-md px-6 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
         <button 
           onClick={handleBack} 
           className="text-primary dark:text-slate-200 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 dark:hover:bg-slate-700 transition-colors bg-transparent border-none cursor-pointer"

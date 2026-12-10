@@ -59,7 +59,7 @@ function CookieConsent() {
           </button>
           <button
             onClick={handleAccept}
-            className="px-5 py-2.5 bg-primary dark:bg-teal-600 hover:bg-primary/95 dark:hover:bg-teal-500 text-white text-xs font-bold rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
+            className="px-5 py-2.5 bg-primary dark:bg-teal-400 hover:bg-primary/95 dark:hover:bg-teal-350 text-white dark:text-slate-900 text-xs font-bold rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
           >
             Aceptar Cookies
           </button>

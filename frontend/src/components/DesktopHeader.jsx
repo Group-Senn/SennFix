@@ -75,7 +75,7 @@ function DesktopHeader() {
   const activeIndex = navItems.findIndex(i => location.pathname === i.to || location.pathname.startsWith(`${i.to}/`));
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-[2000] h-16 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm hidden md:flex items-center justify-between px-8">
+    <header className="sticky top-0 left-0 right-0 z-[2000] h-16 w-full bg-white/90 dark:bg-monte-noche/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm hidden md:flex items-center justify-between px-8">
       {/* Brand Identity / Logo */}
       <Link to="/" className="flex shrink-0 items-center gap-2.5 group">
         {/* Logo image responsive to dark mode */}

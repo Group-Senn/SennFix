@@ -205,7 +205,7 @@ function ChatRoomPage() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center gap-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-3 border-b border-primary/10 dark:border-slate-700 relative">
+      <header className="sticky top-0 z-40 flex items-center gap-4 bg-background-light/80 dark:bg-monte-noche/80 backdrop-blur-md px-4 py-3 border-b border-primary/10 dark:border-slate-700 relative">
         <Link to="/chats" className="text-primary dark:text-slate-200 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-primary/10 dark:hover:bg-slate-700 transition-colors">
           <span className="material-symbols-outlined">arrow_back</span>
         </Link>

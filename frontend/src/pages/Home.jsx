@@ -180,7 +180,7 @@ function Home() {
     <>
       <PullToRefresh onRefresh={() => { setRefreshKey(k => k + 1); return new Promise(resolve => setTimeout(resolve, 900)); }} />
       {/* Barra superior de celular, como en una app: marca a la izquierda y menú a la derecha */}
-      <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-primary/10 bg-background-light/90 px-4 py-2 backdrop-blur-md dark:border-slate-700 dark:bg-background-dark/90 md:hidden">
+      <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-primary/10 bg-background-light/90 px-4 py-2 backdrop-blur-md dark:border-slate-700 dark:bg-monte-noche/90 md:hidden">
         <Link to="/home" className="flex items-center gap-2" aria-label="SENN Fix, inicio">
           <img src={logoNav} alt="" className="h-8 w-auto dark:hidden" />
           <img src={logoNavDark} alt="" className="hidden h-8 w-auto dark:block" />
@@ -252,11 +252,11 @@ function Home() {
                    <span className="material-symbols-outlined text-lg">admin_panel_settings</span>
                    Consola de administración Activa
                  </h3>
-                 <p className="text-xs text-teal-900/70 dark:text-slate-350 mt-1">Gestiona solicitudes de profesionales, reportes, soporte y estadísticas.</p>
+                 <p className="text-xs text-teal-900 dark:text-slate-350 mt-1">Gestiona solicitudes de profesionales, reportes, soporte y estadísticas.</p>
                </div>
                <Link 
                  to="/admin/dashboard" 
-                 className="px-4 py-2 bg-teal-500 hover:bg-teal-600 text-white rounded-xl font-bold text-xs transition-colors cursor-pointer border-none no-underline flex items-center gap-1.5 shrink-0"
+                 className="px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl font-bold text-xs transition-colors cursor-pointer border-none no-underline flex items-center gap-1.5 shrink-0"
                >
                  Ir a la consola
                </Link>

@@ -660,7 +660,7 @@ function AdminDashboardPage() {
       <main className="flex-1 flex flex-col h-full bg-background dark:bg-background-dark relative overflow-hidden">
         
         {/* Cabecera Móvil y Selector de Pestaña */}
-        <header className="bg-surface/60 dark:bg-background-dark/60 backdrop-blur-xl border-b border-outline-variant/10 dark:border-slate-800 flex justify-between items-center px-6 h-16 w-full z-40 sticky top-0 shrink-0">
+        <header className="bg-surface/60 dark:bg-monte-noche/60 backdrop-blur-xl border-b border-outline-variant/10 dark:border-slate-800 flex justify-between items-center px-6 h-16 w-full z-40 sticky top-0 shrink-0">
           <div className="flex items-center md:hidden w-full justify-between gap-2">
             <h1 className="font-headline-lg-mobile text-lg font-bold text-primary dark:text-teal-400">SENN Admin</h1>
             <select
@@ -1564,7 +1564,7 @@ function AdminDashboardPage() {
                             <div key={msg.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                               <div className={`max-w-[70%] rounded-2xl px-4 py-2.5 shadow-sm text-xs ${
                                 isMe
-                                  ? 'bg-primary text-white dark:bg-teal-600 dark:text-white rounded-br-none'
+                                  ? 'bg-primary text-white dark:text-slate-900 dark:bg-teal-400 dark:text-white rounded-br-none'
                                   : 'bg-white dark:bg-background-dark border border-primary/5 dark:border-slate-800 text-primary dark:text-slate-100 rounded-bl-none'
                               }`}>
                                 <p>{msg.content}</p>
@@ -1590,7 +1590,7 @@ function AdminDashboardPage() {
                       />
                       <button
                         type="submit"
-                        className="bg-primary dark:bg-teal-600 hover:bg-primary/95 text-white size-10 flex items-center justify-center rounded-xl transition-all shrink-0 active:scale-95"
+                        className="bg-primary dark:bg-teal-400 hover:bg-primary/95 text-white dark:text-slate-900 size-10 flex items-center justify-center rounded-xl transition-all shrink-0 active:scale-95"
                       >
                         <span className="material-symbols-outlined text-sm">send</span>
                       </button>
@@ -1762,7 +1762,7 @@ function AdminDashboardPage() {
 
                   <button
                     type="submit"
-                    className="w-full bg-primary hover:bg-primary/95 dark:bg-teal-600 dark:hover:bg-teal-750 text-white py-3.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-md flex items-center justify-center gap-2"
+                    className="w-full bg-primary hover:bg-primary/95 dark:bg-teal-400 dark:hover:bg-teal-350 text-white dark:text-slate-900 py-3.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-md flex items-center justify-center gap-2"
                   >
                     <span className="material-symbols-outlined text-sm">save</span>
                     Guardar cambios

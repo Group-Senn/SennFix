@@ -240,7 +240,7 @@ function EditProfessionalPage() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
+      <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-monte-noche/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
         <button 
           type="button"
           onClick={handleBack} 
@@ -359,7 +359,7 @@ function EditProfessionalPage() {
               {formData.felcc_rejap_url && (
                 <p className="text-xs text-muted dark:text-slate-400 mt-2 flex items-center gap-2">
                   <span>Archivo actual:</span>
-                  <a href={formData.felcc_rejap_url} target="_blank" rel="noopener noreferrer" className="font-bold text-primary dark:text-teal-405 hover:underline">Ver certificado</a>
+                  <a href={formData.felcc_rejap_url} target="_blank" rel="noopener noreferrer" className="font-bold text-primary dark:text-teal-400 hover:underline">Ver certificado</a>
                   <button type="button" className="text-red-500 dark:text-red-400 hover:underline border-none bg-transparent cursor-pointer font-bold" onClick={() => setFormData(prev => ({ ...prev, felcc_rejap_url: null }))}>[Eliminar]</button>
                 </p>
               )}
@@ -413,7 +413,7 @@ function EditProfessionalPage() {
             <div className="text-center pt-4">
               <button 
                 type="submit" 
-                className="w-full py-3.5 px-4 bg-gradient-to-r from-primary to-teal-800 dark:from-teal-600 dark:to-teal-700 text-white rounded-2xl font-bold text-base transition-all duration-200 hover:opacity-95 hover:shadow-lg hover:shadow-primary/10 dark:hover:shadow-teal-500/10 active:scale-95 border-none cursor-pointer"
+                className="w-full py-3.5 px-4 bg-gradient-to-r from-primary to-teal-800 dark:from-teal-400 dark:to-teal-500 text-white dark:text-slate-900 rounded-2xl font-bold text-base transition-all duration-200 hover:opacity-95 hover:shadow-lg hover:shadow-primary/10 dark:hover:shadow-teal-500/10 active:scale-95 border-none cursor-pointer"
               >
                 Guardar cambios
               </button>

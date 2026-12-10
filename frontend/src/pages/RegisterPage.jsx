@@ -283,7 +283,7 @@ function RegisterPage() {
 
             <button
               type="submit"
-              disabled={submitting} className="w-full py-3.5 px-4 bg-gradient-to-r from-primary to-teal-800 dark:from-teal-600 dark:to-teal-700 text-white rounded-2xl font-bold text-base transition-all duration-200 hover:opacity-95 hover:shadow-lg hover:shadow-primary/10 dark:hover:shadow-teal-500/10 active:scale-95 border-none cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              disabled={submitting} className="w-full py-3.5 px-4 bg-gradient-to-r from-primary to-teal-800 dark:from-teal-400 dark:to-teal-500 text-white dark:text-slate-900 rounded-2xl font-bold text-base transition-all duration-200 hover:opacity-95 hover:shadow-lg hover:shadow-primary/10 dark:hover:shadow-teal-500/10 active:scale-95 border-none cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {submitting ? 'Creando tu cuenta…' : 'Registrarse'}
             </button>

@@ -188,7 +188,7 @@ function UserDashboard({ user, login, logout }) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
+      <header className="sticky top-0 z-40 flex items-center bg-background-light/80 dark:bg-monte-noche/80 backdrop-blur-md px-4 py-4 justify-between border-b border-primary/10 dark:border-slate-700">
         <p className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Mi perfil</p>
       </header>
 
@@ -289,7 +289,7 @@ function UserDashboard({ user, login, logout }) {
                 <button 
                   type="submit" 
                   disabled={uploading}
-                  className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-primary to-teal-800 dark:from-teal-600 dark:to-teal-700 text-white font-bold text-xs transition-colors border-none cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-primary to-teal-800 dark:from-teal-400 dark:to-teal-500 text-white dark:text-slate-900 font-bold text-xs transition-colors border-none cursor-pointer disabled:opacity-50"
                 >
                   {uploading ? 'Guardando...' : 'Guardar'}
                 </button>
@@ -487,7 +487,7 @@ function GuestPrompt() {
       <div className="w-full max-w-xs space-y-4">
         <Link
           to="/login"
-          className="w-full bg-primary dark:bg-teal-600 hover:bg-primary/90 text-white py-3 rounded-xl flex items-center justify-center gap-2 font-bold transition-all"
+          className="w-full bg-primary dark:bg-teal-400 hover:bg-primary/90 text-white dark:text-slate-900 py-3 rounded-xl flex items-center justify-center gap-2 font-bold transition-all"
         >
           Iniciar sesión
         </Link>

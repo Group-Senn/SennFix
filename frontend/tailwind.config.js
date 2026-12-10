@@ -32,47 +32,19 @@ export default {
       colors: {
         // Paleta SENN "credencial de oficio": Monte (marca), Superficie mineral, Casco (acento)
         "primary": "#043F3B",
-        "on-primary": "#ffffff",
-        "primary-container": "#2F6E63",
-        "on-primary-container": "#F4F6F3",
-        "inverse-primary": "#53A599",
-        
         "secondary": "#2F6E63",
-        "on-secondary": "#ffffff",
-        "secondary-container": "#53A599",
-        "on-secondary-container": "#043F3B",
-        
-        "tertiary": "#3c2300",
-        "on-tertiary": "#ffffff",
-        "tertiary-container": "#5a3700",
-        "on-tertiary-container": "#ec9700",
-        
         "background": "#F4F6F3",
         "on-background": "#17201D",
-        
         "surface": "#F4F6F3",
-        "surface-dim": "#97A29C",
-        "surface-bright": "#F4F6F3",
-        "surface-container-lowest": "#ffffff",
         "surface-container-low": "#EEF2EF",
         "surface-container": "#E8EDE9",
-        "surface-container-high": "#E1E7E3",
-        "surface-container-highest": "#DAE1DC",
         "on-surface": "#17201D",
         // Texto secundario sólido: 6.0:1 sobre la superficie (antes #97A29C, 2.6:1)
         "on-surface-variant": "#52615C",
-        "inverse-surface": "#1F2C26",
-        "inverse-on-surface": "#E8EEEB",
-        
         "outline": "#97A29C",
         "outline-variant": "#97A29C",
-        "surface-tint": "#53A599",
-        
         "error": "#ba1a1a",
         "on-error": "#ffffff",
-        "error-container": "#ffdad6",
-        "on-error-container": "#93000a",
-        
         // Legacy background colors mapped to the new SENN Design System colors
         "background-light": "#F4F6F3",
         "background-dark": "#0F1614",
@@ -82,7 +54,8 @@ export default {
         "muted": "rgb(var(--color-muted) / <alpha-value>)",
         // Amarillo casco: único acento, solo para "disponible ahora" y la acción principal (texto Monte encima: 6.4:1)
         "casco": "#F2B33D",
-        "available": "#1A7F4B",
+        // Encabezados en modo oscuro: Monte profundo, distinto del dock (bg-primary) que va encima
+        "monte-noche": "#082522",
 
         // Grises con matiz mineral (verdoso) en lugar del slate azulado: misma luminosidad, mismos contrastes.
         // Incluye 350/450/455/650/750/850, que el código ya usaba y antes no existían.
@@ -101,6 +74,12 @@ export default {
         "red": red, "rose": red,
         "amber": casco, "yellow": casco,
         "sky": teal, "blue": teal, "indigo": teal,
+      },
+      // Solo para texto: "primary" y "secondary" cambian con el tema (variables en index.css).
+      // Los fondos bg-primary siguen siendo verde Monte en los dos temas.
+      textColor: {
+        "primary": "rgb(var(--text-primary) / <alpha-value>)",
+        "secondary": "rgb(var(--text-secondary) / <alpha-value>)",
       },
       fontFamily: {
         // Archivo (sans de rótulo) solo para titulares; Inter para todo lo demás

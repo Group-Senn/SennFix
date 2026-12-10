@@ -8,7 +8,7 @@ const linkClass = 'text-sm text-white/80 hover:text-white hover:underline transi
 // Pie de página de escritorio: en celular no existe (ahí está la barra de pestañas)
 function DesktopFooter() {
   return (
-    <footer className="hidden md:block w-full bg-primary dark:bg-background-dark text-white/80 border-t border-white/10">
+    <footer className="hidden md:block w-full bg-primary text-white/80 border-t border-white/10">
       <div className="mx-auto grid max-w-6xl grid-cols-4 gap-8 px-8 py-10">
         <div>
           <Link to="/home" className="inline-flex items-center gap-2" aria-label="SENN Fix, inicio">
