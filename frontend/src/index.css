@@ -60,6 +60,107 @@
   .dark .btn-wave:focus-visible {
     color: #0F1614;
   }
+
+  /*
+    From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/popular-sheep-67
+    MIT License, Copyright (c) mrhyddenn
+    Adaptado a SENN Fix: color de la marca y modo oscuro; ancho según el texto en español (--btn-add-open);
+    foco visible con teclado (el original lo quitaba); en pantallas táctiles se muestra abierto, con el texto.
+  */
+  .btn-add {
+    --add-color: #043F3B;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border: 1px solid #cdcdcd;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--add-color);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: width 0.2s ease-in-out;
+  }
+  .dark .btn-add {
+    --add-color: #2dd4bf;
+    background: #1e293b;
+    border-color: #475569;
+  }
+  .btn-add::before,
+  .btn-add::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 2px);
+    height: 4px;
+    width: 10px;
+    background: var(--add-color);
+    transition: width 0.2s ease-in-out, border-radius 0.2s ease-in-out;
+  }
+  .btn-add::before {
+    left: 14px;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+  }
+  .btn-add::after {
+    right: 14px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+  }
+  .btn-add-icon::before,
+  .btn-add-icon::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 10px);
+    height: 20px;
+    width: 2px;
+    background: var(--add-color);
+    transition: all 0.2s ease-in-out;
+  }
+  .btn-add-icon::before {
+    left: 22px;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+  }
+  .btn-add-icon::after {
+    right: 22px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+  }
+  .btn-add-txt {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-add:focus-within {
+    outline: 2px solid var(--add-color);
+    outline-offset: 2px;
+  }
+  /* Abierto: con mouse encima, con foco de teclado, o siempre en pantallas táctiles */
+  @media (hover: hover) {
+    .btn-add:hover { width: var(--btn-add-open, 130px); }
+    .btn-add:hover::before, .btn-add:hover::after { width: 4px; border-radius: 2px; }
+    .btn-add:hover .btn-add-txt { opacity: 1; }
+    .btn-add:hover .btn-add-icon::before { left: 15px; height: 4px; top: calc(50% - 2px); }
+    .btn-add:hover .btn-add-icon::after { right: 15px; height: 4px; top: calc(50% - 2px); }
+  }
+  .btn-add:focus-within { width: var(--btn-add-open, 130px); }
+  .btn-add:focus-within::before, .btn-add:focus-within::after { width: 4px; border-radius: 2px; }
+  .btn-add:focus-within .btn-add-txt { opacity: 1; }
+  .btn-add:focus-within .btn-add-icon::before { left: 15px; height: 4px; top: calc(50% - 2px); }
+  .btn-add:focus-within .btn-add-icon::after { right: 15px; height: 4px; top: calc(50% - 2px); }
+  @media (hover: none) {
+    .btn-add { width: var(--btn-add-open, 130px); }
+    .btn-add::before, .btn-add::after { width: 4px; border-radius: 2px; }
+    .btn-add .btn-add-txt { opacity: 1; }
+    .btn-add .btn-add-icon::before { left: 15px; height: 4px; top: calc(50% - 2px); }
+    .btn-add .btn-add-icon::after { right: 15px; height: 4px; top: calc(50% - 2px); }
+  }
 }
 
 @layer base {

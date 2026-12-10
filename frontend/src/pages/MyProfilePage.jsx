@@ -368,10 +368,11 @@ function UserDashboard({ user, login, logout }) {
                     </div>
                     
                     {portfolio.length < 6 && (
-                      <label className={`cursor-pointer px-3.5 py-2 rounded-2xl bg-gradient-to-r from-primary to-teal-800 dark:from-teal-600 dark:to-teal-700 hover:shadow-lg hover:shadow-primary/10 text-white font-bold text-xs flex items-center gap-1.5 transition-all ${uploading ? 'opacity-50 pointer-events-none' : ''}`}>
-                        <span className="material-symbols-outlined text-xs">upload</span>
-                        Subir foto
-                        <input type="file" accept="image/*" onChange={handleUploadPhoto} className="hidden" />
+                      <label className={`btn-add ${uploading ? 'pointer-events-none opacity-50' : ''}`} style={{ '--btn-add-open': '132px' }}>
+                        <span className="btn-add-icon" aria-hidden="true" />
+                        <span className="btn-add-txt">{uploading ? 'Subiendo…' : 'Subir foto'}</span>
+                        {/* sr-only (no "hidden"): así también se puede elegir la foto con el teclado */}
+                        <input type="file" accept="image/*" onChange={handleUploadPhoto} className="sr-only" />
                       </label>
                     )}
                   </div>
