@@ -211,7 +211,7 @@ function ChatRoomPage() {
         </Link>
         <div className="flex-1">
           <h1 className="font-bold text-primary dark:text-slate-100">{otherUser?.name || 'Cargando...'}</h1>
-          <p className="text-xs text-muted dark:text-slate-450">En línea</p>
+          <p className="text-xs text-muted dark:text-slate-400">En línea</p>
         </div>
         
         {otherUser && (

@@ -208,7 +208,7 @@ function ExplorePage() {
                   {/* Si la foto no carga queda el recuadro neutro: una imagen de relleno haría pasar un trabajo falso por real */}
                   <img src={getAbsoluteImageUrl(post.image_url)} onError={(e) => { e.target.style.visibility = 'hidden'; }} alt="" loading="lazy" className="h-full w-full object-cover" />
                   {post.sponsorship_level > 0 && (
-                    <span className="absolute left-2 top-2 rounded-full bg-casco px-2 py-0.5 text-xs font-bold text-primary">Patrocinado</span>
+                    <span className="absolute left-2 top-2 rounded-full bg-casco px-2 py-0.5 text-xs font-bold text-slate-900">Patrocinado</span>
                   )}
                   {/* Siempre visible: en celular no existe el "pasar el mouse" */}
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2.5 pt-8 text-left">

@@ -346,7 +346,7 @@ function RegisterProfessionalPage() {
               </div>
             </label>
             <input id="profileImage" name="profileImage" type="file" accept="image/*" onChange={handleImageChange} className="sr-only" />
-            <p className="text-xs font-bold text-muted dark:text-slate-455 mt-2 uppercase tracking-wider">Añadir foto de perfil</p>
+            <p className="text-xs font-bold text-muted dark:text-slate-400 mt-2 uppercase tracking-wider">Añadir foto de perfil</p>
           </div>
           )}
 
@@ -445,8 +445,8 @@ function RegisterProfessionalPage() {
                   className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="••••••••"
                 />
-                <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-455 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
-                  <span aria-hidden="true" className="material-symbols-outlined text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
+                <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
+                  <span key={showPassword ? 'visibility_off' : 'visibility'} aria-hidden="true" className="material-symbols-outlined icon-swap text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
 
@@ -455,23 +455,23 @@ function RegisterProfessionalPage() {
                   <p className="font-semibold text-primary/80 dark:text-slate-350 mb-1">Requisitos de la contraseña:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                     <div className={`flex items-center gap-1.5 ${formData.password.length >= 8 ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{formData.password.length >= 8 ? 'check' : 'close'}</span>
+                      <span key={formData.password.length >= 8 ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{formData.password.length >= 8 ? 'check' : 'close'}</span>
                       <span>Mínimo 8 caracteres</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/[A-Z]/.test(formData.password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/[A-Z]/.test(formData.password) ? 'check' : 'close'}</span>
+                      <span key={/[A-Z]/.test(formData.password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/[A-Z]/.test(formData.password) ? 'check' : 'close'}</span>
                       <span>Una mayúscula (A-Z)</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/[a-z]/.test(formData.password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/[a-z]/.test(formData.password) ? 'check' : 'close'}</span>
+                      <span key={/[a-z]/.test(formData.password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/[a-z]/.test(formData.password) ? 'check' : 'close'}</span>
                       <span>Una minúscula (a-z)</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/\d/.test(formData.password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/\d/.test(formData.password) ? 'check' : 'close'}</span>
+                      <span key={/\d/.test(formData.password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/\d/.test(formData.password) ? 'check' : 'close'}</span>
                       <span>Un número (0-9)</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/[@$!%*?&._-]/.test(formData.password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/[@$!%*?&._-]/.test(formData.password) ? 'check' : 'close'}</span>
+                      <span key={/[@$!%*?&._-]/.test(formData.password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/[@$!%*?&._-]/.test(formData.password) ? 'check' : 'close'}</span>
                       <span>Carácter especial (@$!%*?&._-)</span>
                     </div>
                   </div>
@@ -553,7 +553,7 @@ function RegisterProfessionalPage() {
                         className="w-full px-4 py-3 bg-transparent text-primary dark:text-slate-100 border-none outline-none focus:ring-0 text-sm"
                       />
                     </div>
-                    <span className="text-xs text-muted dark:text-slate-450 block mt-1 leading-tight">
+                    <span className="text-xs text-muted dark:text-slate-400 block mt-1 leading-tight">
                       Escribe los 8 dígitos de tu celular, sin el +591.
                     </span>
                   </div>
@@ -652,7 +652,7 @@ function RegisterProfessionalPage() {
                       placeholder="ej: #carpinteriaFina #reparacionNeveras"
                     />
                   </div>
-                  <p className="text-xs text-muted dark:text-slate-450 mt-1 leading-tight">Añade palabras clave precedidas de # para destacar en servicios específicos.</p>
+                  <p className="text-xs text-muted dark:text-slate-400 mt-1 leading-tight">Añade palabras clave precedidas de # para destacar en servicios específicos.</p>
                 </div>
                 <div>
                   <label htmlFor="felcc_rejap" className="text-xs font-bold text-primary/85 dark:text-slate-350 block mb-1">Certificado FELCC/REJAP (Opcional)</label>
@@ -686,7 +686,7 @@ function RegisterProfessionalPage() {
                     max="50"
                     className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                   />
-                  <span className="text-xs text-muted dark:text-slate-450 block mt-1">Ej: 10 (km)</span>
+                  <span className="text-xs text-muted dark:text-slate-400 block mt-1">Ej: 10 (km)</span>
                 </div>
             <div className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-primary/5 dark:border-slate-750">
               <input type="checkbox" name="legal_accepted" id="legal_accepted" checked={formData.legal_accepted} onChange={handleChange} required className="size-5 rounded text-primary focus:ring-primary mt-0.5 shrink-0" />
@@ -743,7 +743,7 @@ function RegisterProfessionalPage() {
           </form>
           <div className="text-sm text-center space-y-3">
             <p className="text-muted dark:text-slate-400">¿Ya tienes una cuenta? <Link to="/login" className="font-bold text-primary dark:text-teal-400 hover:underline">Inicia sesión</Link></p>
-            <p className="text-xs text-muted dark:text-slate-455">¿Buscas ayuda o contratar un servicio? <Link to="/register" className="font-bold text-primary dark:text-teal-400 hover:underline">Regístrate como cliente aquí</Link></p>
+            <p className="text-xs text-muted dark:text-slate-400">¿Buscas ayuda o contratar un servicio? <Link to="/register" className="font-bold text-primary dark:text-teal-400 hover:underline">Regístrate como cliente aquí</Link></p>
           </div>
         </div>
       </div>
@@ -933,7 +933,7 @@ function RegisterProfessionalPage() {
               <h4 className="font-display font-semibold text-base text-primary dark:text-slate-100">
                 Términos y Condiciones de Uso
               </h4>
-              <p className="text-xs text-muted dark:text-slate-440">
+              <p className="text-xs text-muted dark:text-slate-400">
                 Última actualización: Julio 2026
               </p>
 

@@ -19,7 +19,7 @@ function FilterChips({ professionals, active, onToggle, className = 'flex flex-w
               : 'bg-white border-slate-300 text-ink hover:border-primary dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 dark:hover:border-teal-400'
             }`}
           >
-            <span className="material-symbols-outlined text-lg" aria-hidden="true">{on ? 'check' : filter.icon}</span>
+            <span key={on ? 'check' : filter.icon} className="material-symbols-outlined icon-swap text-lg" aria-hidden="true">{on ? 'check' : filter.icon}</span>
             {filter.label}
             <span className={on ? 'text-white/80 dark:text-slate-900/70' : 'text-muted dark:text-slate-400'}>({count})</span>
           </button>

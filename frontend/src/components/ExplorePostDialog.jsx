@@ -78,7 +78,7 @@ function ExplorePostDialog({ post, isOwn, chatError, onClose, onLike, onChat }) 
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {post.sponsorship_level > 0 && (
-              <span className="rounded-full bg-casco px-2.5 py-1 text-xs font-bold text-primary">Patrocinado</span>
+              <span className="rounded-full bg-casco px-2.5 py-1 text-xs font-bold text-slate-900">Patrocinado</span>
             )}
             {post.has_gold_seal && (
               <span className="inline-flex items-center gap-1 rounded-full border border-primary px-2.5 py-1 text-xs font-bold text-primary dark:border-teal-400 dark:text-teal-400">

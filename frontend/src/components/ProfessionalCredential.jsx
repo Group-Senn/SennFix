@@ -49,7 +49,7 @@ function ProfessionalCredential({ professional }) {
 
         {is_online && (
           <p className="mt-auto pt-3">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-casco text-primary text-xs font-bold px-2.5 py-1">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-casco text-slate-900 text-xs font-bold px-2.5 py-1">
               <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
               Disponible ahora
             </span>

@@ -243,11 +243,11 @@ function UserDashboard({ user, login, logout }) {
                   </div>
                   <input type="file" accept="image/*" onChange={handleEditFileChange} className="hidden" />
                 </label>
-                <span className="text-xs font-bold text-muted dark:text-slate-455 uppercase tracking-wider">Actualizar Foto de Perfil</span>
+                <span className="text-xs font-bold text-muted dark:text-slate-400 uppercase tracking-wider">Actualizar Foto de Perfil</span>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-muted dark:text-slate-450 uppercase tracking-wider block mb-1.5">Nombre Completo <span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-muted dark:text-slate-400 uppercase tracking-wider block mb-1.5">Nombre Completo <span className="text-red-500">*</span></label>
                 <input 
                   type="text" 
                   value={editName} 
@@ -258,7 +258,7 @@ function UserDashboard({ user, login, logout }) {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-muted dark:text-slate-450 uppercase tracking-wider block mb-1.5">Correo Electrónico <span className="text-red-500">*</span></label>
+                <label className="text-xs font-bold text-muted dark:text-slate-400 uppercase tracking-wider block mb-1.5">Correo Electrónico <span className="text-red-500">*</span></label>
                 <input 
                   type="email" 
                   value={editEmail} 
@@ -269,7 +269,7 @@ function UserDashboard({ user, login, logout }) {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-muted dark:text-slate-455 uppercase tracking-wider block mb-1.5">Número de Celular</label>
+                <label className="text-xs font-bold text-muted dark:text-slate-400 uppercase tracking-wider block mb-1.5">Número de Celular</label>
                 <input inputMode="numeric" 
                   type="tel" 
                   value={editPhone} 

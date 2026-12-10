@@ -26,7 +26,7 @@ function PrivacyPolicyPage() {
         <h1 className="font-display text-3xl font-bold text-primary dark:text-slate-100">
           Política de Privacidad y Protección de Datos Personales
         </h1>
-        <p className="text-sm text-muted dark:text-slate-450">
+        <p className="text-sm text-muted dark:text-slate-400">
           Última actualización: Julio 2026
         </p>
 

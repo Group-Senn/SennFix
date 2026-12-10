@@ -215,8 +215,8 @@ function RegisterPage() {
                   className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="••••••••"
                 />
-                <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-455 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
-                  <span aria-hidden="true" className="material-symbols-outlined text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
+                <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
+                  <span key={showPassword ? 'visibility_off' : 'visibility'} aria-hidden="true" className="material-symbols-outlined icon-swap text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
               
@@ -225,23 +225,23 @@ function RegisterPage() {
                   <p className="font-semibold text-primary/80 dark:text-slate-300 mb-1">Requisitos de la contraseña:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                     <div className={`flex items-center gap-1.5 ${password.length >= 8 ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{password.length >= 8 ? 'check' : 'close'}</span>
+                      <span key={password.length >= 8 ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{password.length >= 8 ? 'check' : 'close'}</span>
                       <span>Mínimo 8 caracteres</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/[A-Z]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/[A-Z]/.test(password) ? 'check' : 'close'}</span>
+                      <span key={/[A-Z]/.test(password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/[A-Z]/.test(password) ? 'check' : 'close'}</span>
                       <span>Una mayúscula (A-Z)</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/[a-z]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/[a-z]/.test(password) ? 'check' : 'close'}</span>
+                      <span key={/[a-z]/.test(password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/[a-z]/.test(password) ? 'check' : 'close'}</span>
                       <span>Una minúscula (a-z)</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/\d/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/\d/.test(password) ? 'check' : 'close'}</span>
+                      <span key={/\d/.test(password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/\d/.test(password) ? 'check' : 'close'}</span>
                       <span>Un número (0-9)</span>
                     </div>
                     <div className={`flex items-center gap-1.5 ${/[@$!%*?&._-]/.test(password) ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px] font-bold">{/[@$!%*?&._-]/.test(password) ? 'check' : 'close'}</span>
+                      <span key={/[@$!%*?&._-]/.test(password) ? 'check' : 'close'} aria-hidden="true" className="material-symbols-outlined icon-swap text-[14px] font-bold">{/[@$!%*?&._-]/.test(password) ? 'check' : 'close'}</span>
                       <span>Carácter especial (@$!%*?&._-)</span>
                     </div>
                   </div>
@@ -291,7 +291,7 @@ function RegisterPage() {
 
           <div className="text-sm text-center space-y-3">
             <p className="text-muted dark:text-slate-400">¿Ya tienes una cuenta? <Link to="/login" className="font-bold text-primary dark:text-teal-400 hover:underline">Inicia sesión</Link></p>
-            <p className="text-xs text-muted dark:text-slate-455">¿Eres un profesional? <Link to="/register-professional" className="font-bold text-primary dark:text-teal-400 hover:underline">Regístrate como profesional aquí</Link></p>
+            <p className="text-xs text-muted dark:text-slate-400">¿Eres un profesional? <Link to="/register-professional" className="font-bold text-primary dark:text-teal-400 hover:underline">Regístrate como profesional aquí</Link></p>
           </div>
         </div>
       </div>
@@ -400,7 +400,7 @@ function RegisterPage() {
               <h4 className="font-display font-semibold text-base text-primary dark:text-slate-100">
                 Términos y Condiciones de Uso
               </h4>
-              <p className="text-xs text-muted dark:text-slate-440">
+              <p className="text-xs text-muted dark:text-slate-400">
                 Última actualización: Julio 2026
               </p>
               

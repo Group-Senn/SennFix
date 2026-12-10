@@ -192,7 +192,7 @@ function Profile() {
                   </span>
                 )}
                 {professional.has_gold_seal && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-casco px-2.5 py-1 text-xs font-bold text-primary">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-casco px-2.5 py-1 text-xs font-bold text-slate-900">
                     <span className="material-symbols-outlined text-sm" aria-hidden="true">workspace_premium</span>
                     Sello de Oro
                   </span>
@@ -210,7 +210,7 @@ function Profile() {
 
               {professional.is_online && (
                 <p className="mt-3">
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-casco text-primary text-xs font-bold px-2.5 py-1">
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-casco text-slate-900 text-xs font-bold px-2.5 py-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true" />
                     Disponible ahora
                   </span>

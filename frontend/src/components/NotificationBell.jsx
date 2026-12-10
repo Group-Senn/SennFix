@@ -136,7 +136,7 @@ function NotificationBell() {
                     <div className="flex-1 space-y-0.5">
                       <div className="flex justify-between items-start gap-1">
                         <h4 className="text-xs text-primary dark:text-slate-100 font-bold leading-tight">{notif.title}</h4>
-                        <span className="text-xs text-muted dark:text-slate-450 whitespace-nowrap shrink-0">{formatTime(notif.created_at)}</span>
+                        <span className="text-xs text-muted dark:text-slate-400 whitespace-nowrap shrink-0">{formatTime(notif.created_at)}</span>
                       </div>
                       <p className="text-xs text-primary/70 dark:text-slate-350 leading-tight pr-2">{notif.content}</p>
                     </div>

@@ -150,7 +150,7 @@ function Landing() {
               <p className="mt-3 text-white/80 max-w-md">Crea tu credencial gratis y recibe clientes de tu zona.</p>
               <Link
                 to="/register-professional"
-                className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-casco text-primary font-bold hover:brightness-95 transition"
+                className="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-casco text-slate-900 font-bold hover:brightness-95 transition"
               >
                 Registrarme como profesional
                 <span className="material-symbols-outlined text-xl" aria-hidden="true">arrow_forward</span>

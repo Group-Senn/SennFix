@@ -82,7 +82,7 @@ function ProDashboardPage() {
           {/* Posición en su oficio: lo más motivador va primero y en grande */}
           {data.ranking && (
             <section className="mt-6 flex items-center gap-5 rounded-2xl bg-primary p-5 text-white md:p-6" aria-label="Tu posición">
-              <div className="flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-casco text-primary">
+              <div className="flex size-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-casco text-slate-900">
                 <span className="text-xs font-bold uppercase">Puesto</span>
                 <span className="font-display text-3xl font-extrabold leading-none tabular-nums">{data.ranking.position}</span>
               </div>

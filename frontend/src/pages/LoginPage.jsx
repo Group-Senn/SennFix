@@ -106,8 +106,8 @@ function LoginPage() {
                   className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="••••••••"
                 />
-                <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-450 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
-                  <span aria-hidden="true" className="material-symbols-outlined text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
+                <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
+                  <span key={showPassword ? 'visibility_off' : 'visibility'} aria-hidden="true" className="material-symbols-outlined icon-swap text-lg">{showPassword ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
             </div>
@@ -135,7 +135,7 @@ function LoginPage() {
           </form>
 
           <div className="text-sm text-center space-y-3">
-            <p className="text-xs font-semibold text-muted dark:text-slate-450 uppercase tracking-wider">¿No tienes una cuenta?</p>
+            <p className="text-xs font-semibold text-muted dark:text-slate-400 uppercase tracking-wider">¿No tienes una cuenta?</p>
             <div className="grid grid-cols-2 gap-3 mt-2">
               <Link 
                 to="/register" 

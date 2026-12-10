@@ -1,42 +1,52 @@
 import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { isNative } from './utils/native';
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { useTheme } from './context/ThemeContext';
 import { useFeedback } from './context/feedbackContext';
 import Home from './pages/Home';
-import Profile from './pages/Profile';
+const Profile = lazy(() => import('./pages/Profile'));
 import Landing from './pages/Landing';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import ExplorePage from './pages/ExplorePage';
-import NotFoundPage from './pages/NotFoundPage';
-import RegisterProfessionalPage from './pages/RegisterProfessionalPage';
-import NearbyPage from './pages/NearbyPage';
-import EditProfessionalPage from './pages/EditProfessionalPage';
-import ProfessionalsByCategoryPage from './pages/ProfessionalsByCategoryPage';
-import MyProfilePage from './pages/MyProfilePage';
-import ChatsPage from './pages/ChatsPage';
-import ChatRoomPage from './pages/ChatRoomPage';
-import AdminDashboardPage from './pages/AdminDashboardPage';
-import ProDashboardPage from './pages/ProDashboardPage';
-import SearchResults from './pages/SearchResults';
-import AllServices from './pages/AllServices';
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const ExplorePage = lazy(() => import('./pages/ExplorePage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const RegisterProfessionalPage = lazy(() => import('./pages/RegisterProfessionalPage'));
+const NearbyPage = lazy(() => import('./pages/NearbyPage'));
+const EditProfessionalPage = lazy(() => import('./pages/EditProfessionalPage'));
+const ProfessionalsByCategoryPage = lazy(() => import('./pages/ProfessionalsByCategoryPage'));
+const MyProfilePage = lazy(() => import('./pages/MyProfilePage'));
+const ChatsPage = lazy(() => import('./pages/ChatsPage'));
+const ChatRoomPage = lazy(() => import('./pages/ChatRoomPage'));
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const ProDashboardPage = lazy(() => import('./pages/ProDashboardPage'));
+const SearchResults = lazy(() => import('./pages/SearchResults'));
+const AllServices = lazy(() => import('./pages/AllServices'));
 import ProtectedRoute from './components/ProtectedRoute';
 import BottomNav from './components/BottomNav';
 import DesktopFooter from './components/DesktopFooter';
 import DesktopHeader from './components/DesktopHeader';
 import { useAuth } from './context/AuthContext';
-import NoLaborRelationshipPage from './pages/NoLaborRelationshipPage';
-import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import JobCompletionPage from './pages/JobCompletionPage';
+const NoLaborRelationshipPage = lazy(() => import('./pages/NoLaborRelationshipPage'));
+const TermsAndConditionsPage = lazy(() => import('./pages/TermsAndConditionsPage'));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
+const JobCompletionPage = lazy(() => import('./pages/JobCompletionPage'));
 import CookieConsent from './components/CookieConsent';
 import OfflineScreen from './components/OfflineScreen';
 import { Analytics } from '@vercel/analytics/react';
 
 // En la app de Android: sin landing, aviso de cookies ni analítica web (eso es para quien entra por el navegador)
+
+// Mientras se descarga una pantalla que no viene en la carga inicial
+function PageLoading() {
+  return (
+    <div role="status" className="flex flex-1 items-center justify-center py-24">
+      <span className="size-9 animate-spin rounded-full border-4 border-primary/20 border-t-primary dark:border-teal-400/20 dark:border-t-teal-400" aria-hidden="true" />
+      <span className="sr-only">Cargando…</span>
+    </div>
+  );
+}
 
 function App() {
   const location = useLocation();
@@ -102,6 +112,7 @@ function App() {
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[1150] h-[env(safe-area-inset-top)] bg-background-light dark:bg-background-dark" />
       {showNav && <DesktopHeader />}
       <div className={`flex-1 w-full flex flex-col ${showNav ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
+        <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={isNative ? <Navigate to="/home" replace /> : <Landing />} />
           <Route path="/login" element={<LoginPage />} />
@@ -146,6 +157,7 @@ function App() {
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </div>
       {showNav && <BottomNav />}
       {showNav && !isMap && <DesktopFooter />}

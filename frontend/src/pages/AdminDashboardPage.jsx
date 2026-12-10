@@ -1189,7 +1189,7 @@ function AdminDashboardPage() {
                       <div key={photo.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
                         <div className="p-4 border-b border-primary/5 dark:border-slate-850">
                           <p className="font-bold text-sm text-primary dark:text-slate-100">{photo.professional_name}</p>
-                          <p className="text-xs text-muted dark:text-slate-450">{photo.professional_email}</p>
+                          <p className="text-xs text-muted dark:text-slate-400">{photo.professional_email}</p>
                           <p className="text-xs text-muted dark:text-slate-500 mt-1">Subida el {new Date(photo.created_at).toLocaleDateString('es-BO')}</p>
                         </div>
                         
@@ -1245,7 +1245,7 @@ function AdminDashboardPage() {
                       <div key={post.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
                         <div className="p-4 border-b border-primary/5 dark:border-slate-850">
                           <p className="font-bold text-sm text-primary dark:text-slate-100">{post.professional_name}</p>
-                          <p className="text-xs text-muted dark:text-slate-455">{post.professional_email}</p>
+                          <p className="text-xs text-muted dark:text-slate-400">{post.professional_email}</p>
                           <p className="text-xs text-muted dark:text-slate-500 font-bold uppercase tracking-wide mt-1">{post.specialty}</p>
                         </div>
                          
@@ -1331,7 +1331,7 @@ function AdminDashboardPage() {
                         </div>
 
                         {ticket.job_title && (
-                          <div className="text-xs text-muted dark:text-slate-450 border-t border-primary/5 dark:border-slate-800 pt-2">
+                          <div className="text-xs text-muted dark:text-slate-400 border-t border-primary/5 dark:border-slate-800 pt-2">
                             <strong>Trabajo relacionado:</strong> {ticket.job_title}
                           </div>
                         )}
@@ -1568,7 +1568,7 @@ function AdminDashboardPage() {
                                   : 'bg-white dark:bg-slate-900 border border-primary/5 dark:border-slate-800 text-primary dark:text-slate-100 rounded-bl-none'
                               }`}>
                                 <p>{msg.content}</p>
-                                <p className={`text-xs mt-1 text-right ${isMe ? 'text-white/60' : 'text-muted dark:text-slate-450'}`}>
+                                <p className={`text-xs mt-1 text-right ${isMe ? 'text-white/60' : 'text-muted dark:text-slate-400'}`}>
                                   {new Date(msg.created_at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
                                 </p>
                               </div>

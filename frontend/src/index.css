@@ -755,6 +755,14 @@ html.native [role="button"] {
 .bell-btn:hover .bell-btn__icon,
 .bell-btn__icon--ring { animation: bellRing 0.9s both; transform-origin: top; }
 
+/* Ícono que cambia por otro (ojo de la contraseña, ✓/✗, filtros): el nuevo aparece desde borroso.
+   La clave del elemento cambia con el ícono, así la animación se repite en cada cambio. */
+@keyframes iconSwapIn {
+  from { opacity: 0; filter: blur(4px); transform: scale(0.6); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+.icon-swap { display: inline-block; animation: iconSwapIn 0.25s cubic-bezier(0.2, 0, 0, 1); }
+
 /* Pestaña recién elegida: se encoge y rebota (respuesta exagerada y rápida al toque) */
 @keyframes navPop {
   0% { transform: scale(0.7); }
