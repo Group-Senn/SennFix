@@ -53,6 +53,7 @@ function BottomNav() {
             <li key={tab.to} className="list-none">
               <NavLink
                 to={tab.to}
+                viewTransition
                 aria-label={badge > 0 ? `${tab.text}, ${badge} sin leer` : tab.text}
                 onClick={tapFeedback}
                 className="group flex h-full flex-col items-center justify-center gap-1"

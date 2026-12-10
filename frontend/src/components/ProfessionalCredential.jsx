@@ -67,7 +67,7 @@ export function CredentialRow({ professionals, loading, label }) {
       <>
         <div className="flex gap-3 overflow-hidden lg:grid lg:grid-cols-4 lg:gap-4" aria-busy="true" aria-label={`Cargando ${label}`}>
           {[0, 1, 2, 3].map(i => (
-            <div key={i} className="h-56 w-64 shrink-0 lg:w-auto rounded-2xl bg-slate-200/70 dark:bg-slate-800 animate-pulse" />
+            <div key={i} className="h-56 w-64 shrink-0 lg:w-auto rounded-2xl bg-slate-200/70 dark:bg-slate-800 skeleton" />
           ))}
         </div>
         <ColdStartNote />

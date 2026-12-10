@@ -4,7 +4,7 @@ import logoNav from '../assets/logoNav.svg';
 import logoNavDark from '../assets/logoNavDark.svg';
 import letra from '../assets/letra.svg';
 import letraDark from '../assets/letraDark.svg';
-import ThemeSwitcher from '../components/ThemeSwitcher';
+import ThemeToggle from '../components/ThemeToggle';
 import SearchBar from '../components/SearchBar';
 import { CredentialRow } from '../components/ProfessionalCredential';
 import { POPULAR_TRADES } from '../utils/trades';
@@ -41,7 +41,7 @@ function Landing() {
           <img src={letraDark} alt="" className="h-5 w-auto hidden dark:block" />
         </Link>
         <div className="flex shrink-0 items-center gap-2 md:gap-3">
-          <ThemeSwitcher />
+          <ThemeToggle />
           <Link
             to="/login"
             className="whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold text-primary dark:text-teal-400 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 transition-colors"

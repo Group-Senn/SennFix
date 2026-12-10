@@ -10,7 +10,7 @@ import { CredentialRow } from '../components/ProfessionalCredential';
 import { POPULAR_TRADES } from '../utils/trades';
 import AdBanner from '../components/AdBanner';
 import RecentWork from '../components/RecentWork';
-import { useTheme } from '../context/ThemeContext';
+import ThemeToggle from '../components/ThemeToggle';
 import logoNav from '../assets/logoNav.svg';
 import logoNavDark from '../assets/logoNavDark.svg';
 import letra from '../assets/letra.svg';
@@ -18,7 +18,6 @@ import letraDark from '../assets/letraDark.svg';
 
 function Home() {
   const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const { showToast } = useFeedback();
   const navigate = useNavigate();
   const [locationName, setLocationName] = useState('Buscando ubicación...');
@@ -197,10 +196,11 @@ function Home() {
 
           {isMenuOpen && (
             <div className="animate-feedback absolute right-0 z-50 mt-2 flex w-64 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-800">
-              <button onClick={() => { toggleTheme(); setIsMenuOpen(false); }} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer">
-                <span className="material-symbols-outlined text-xl text-primary dark:text-teal-400" aria-hidden="true">{theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
-                {theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
-              </button>
+              {/* El interruptor cambia el tema sin cerrar el menú, para que se vea la transición */}
+              <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink dark:text-slate-100">
+                <span>Modo oscuro</span>
+                <ThemeToggle />
+              </div>
               <button onClick={handleContactSupport} className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-semibold text-ink dark:text-slate-100 hover:bg-primary/5 dark:hover:bg-slate-700 transition-colors border-none bg-transparent cursor-pointer">
                 <span className="material-symbols-outlined text-xl text-primary dark:text-teal-400" aria-hidden="true">help</span>
                 Soporte técnico

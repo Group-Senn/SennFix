@@ -224,7 +224,7 @@ function NearbyPage() {
           {waiting ? (
             <div aria-busy="true">
               <div className="space-y-3">
-                {[0, 1, 2].map(i => <div key={i} className="h-56 rounded-2xl bg-slate-200/70 dark:bg-slate-800 animate-pulse" />)}
+                {[0, 1, 2].map(i => <div key={i} className="h-56 rounded-2xl bg-slate-200/70 dark:bg-slate-800 skeleton" />)}
               </div>
               <ColdStartNote />
             </div>

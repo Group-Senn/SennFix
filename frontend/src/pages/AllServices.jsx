@@ -91,7 +91,7 @@ function AllServices() {
         <>
           <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Cargando oficios">
             {Array.from({ length: 9 }, (_, i) => (
-              <div key={i} className="h-[72px] rounded-xl bg-slate-200/70 dark:bg-slate-800 animate-pulse" />
+              <div key={i} className="h-[72px] rounded-xl bg-slate-200/70 dark:bg-slate-800 skeleton" />
             ))}
           </div>
           <ColdStartNote />

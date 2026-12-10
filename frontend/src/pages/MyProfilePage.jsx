@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import EmptyState from '../components/EmptyState';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useFeedback } from '../context/feedbackContext';
@@ -384,7 +385,7 @@ function UserDashboard({ user, login, logout }) {
                   )}
 
                   {portfolio.length === 0 ? (
-                    <p className="text-xs text-muted dark:text-slate-450 italic text-center py-6">Aún no has subido fotos de tus trabajos.</p>
+                    <EmptyState icon="add_photo_alternate" title="Aún no subiste fotos de tus trabajos" text="Los clientes confían más en quien muestra lo que hizo." />
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                       {portfolio.map(photo => {

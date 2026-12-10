@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import EmptyState from '../components/EmptyState';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import ColdStartNote from '../components/ColdStartNote';
@@ -6,11 +7,36 @@ import ColdStartNote from '../components/ColdStartNote';
 const formatRating = (n) => Number(n || 0).toFixed(1).replace('.', ',');
 const formatDate = (iso) => new Date(iso).toLocaleDateString('es-BO', { day: 'numeric', month: 'short' });
 
-function Stat({ icon, value, label, hint }) {
+// Cuenta desde 0 hasta el valor al aparecer (0,7 s, frenando al final); sin animación con "reducir movimiento"
+function useCountUp(target) {
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const id = requestAnimationFrame(() => setShown(target));
+      return () => cancelAnimationFrame(id);
+    }
+    let frame;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 700);
+      setShown(target * (1 - (1 - t) ** 3));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
+  return shown;
+}
+
+// "format" convierte el número animado en texto (por defecto, entero)
+function Stat({ icon, value, label, hint, format = (n) => Math.round(n) }) {
+  const shown = useCountUp(Number(value) || 0);
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800">
       <span className="material-symbols-outlined text-2xl text-primary dark:text-teal-400" aria-hidden="true">{icon}</span>
-      <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-ink dark:text-white">{value}</p>
+      {/* El lector de pantalla oye el valor final, no la cuenta */}
+      <p className="mt-2 font-display text-3xl font-extrabold tabular-nums text-ink dark:text-white" aria-hidden="true">{format(shown)}</p>
+      <p className="sr-only">{format(Number(value) || 0)}</p>
       <p className="text-sm font-semibold text-ink dark:text-slate-200">{label}</p>
       {hint && <p className="mt-0.5 text-xs text-muted dark:text-slate-400">{hint}</p>}
     </div>
@@ -58,7 +84,7 @@ function ProDashboardPage() {
       ) : !data ? (
         <>
           <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-busy="true" aria-label="Cargando tu panel">
-            {Array.from({ length: 4 }, (_, i) => <div key={i} className="h-36 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-slate-800" />)}
+            {Array.from({ length: 4 }, (_, i) => <div key={i} className="h-36 skeleton rounded-2xl bg-slate-200/70 dark:bg-slate-800" />)}
           </div>
           <ColdStartNote />
         </>
@@ -93,7 +119,7 @@ function ProDashboardPage() {
             <Stat icon="group" value={data.clients} label={data.clients === 1 ? 'Cliente' : 'Clientes'} hint="Te contrataron o te escribieron" />
             <Stat icon="task_alt" value={data.jobs.completed} label="Trabajos terminados" hint="Confirmados por el cliente" />
             <Stat icon="pending_actions" value={data.jobs.waiting_confirmation} label="Esperando confirmación" hint="Ya los marcaste como terminados" />
-            <Stat icon="star" value={formatRating(data.rating)} label="Calificación" hint={`${data.reviewCount} ${data.reviewCount === 1 ? 'reseña' : 'reseñas'}`} />
+            <Stat icon="star" value={data.rating} format={formatRating} label="Calificación" hint={`${data.reviewCount} ${data.reviewCount === 1 ? 'reseña' : 'reseñas'}`} />
           </section>
 
           {(data.jobs.in_progress > 0 || data.jobs.dispute > 0 || data.likes > 0) && (
@@ -112,9 +138,7 @@ function ProDashboardPage() {
               {user?.id && <Link to={`/profile/${user.id}`} className="text-sm font-bold text-primary hover:underline dark:text-teal-400">Ver todas</Link>}
             </div>
             {data.latestReviews.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-sm text-muted dark:border-slate-700 dark:text-slate-400">
-                Aún no tienes reseñas. Llegan cuando un cliente confirma un trabajo terminado.
-              </p>
+              <EmptyState icon="reviews" title="Aún no tienes reseñas" text="Llegan cuando un cliente confirma un trabajo terminado." />
             ) : (
               <ul className="space-y-2">
                 {data.latestReviews.map((review) => (

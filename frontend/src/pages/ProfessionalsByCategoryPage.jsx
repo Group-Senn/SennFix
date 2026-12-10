@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import EmptyState from '../components/EmptyState';
 import { Link, useParams } from 'react-router-dom';
 import CredentialResults from '../components/CredentialResults';
 
@@ -51,16 +52,14 @@ function ProfessionalsByCategoryPage() {
             professionals={professionals}
             loading={loading}
             empty={
-              <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center">
-                <p className="font-semibold text-ink dark:text-slate-100">Aún no hay profesionales en este oficio.</p>
-                <p className="mt-1 text-sm text-muted dark:text-slate-400">Prueba con un oficio parecido o vuelve pronto.</p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <EmptyState icon="engineering" title="Aún no hay profesionales en este oficio" text="Prueba con un oficio parecido o vuelve pronto.">
+                <div className="flex flex-wrap justify-center gap-2">
                   <Link to="/services" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white">Ver todos los oficios</Link>
                   <Link to="/register-professional" className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-sm font-bold text-primary dark:text-teal-400">
                     ¿Trabajas en esto? Regístrate
                   </Link>
                 </div>
-              </div>
+              </EmptyState>
             }
           />
         )}

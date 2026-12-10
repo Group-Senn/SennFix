@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSheetDrag } from '../utils/useSheetDrag';
 import { FeedbackContext } from './feedbackContext';
 
 // Avisos y confirmaciones propios, en lugar de las ventanas alert()/confirm() del navegador
@@ -25,6 +26,8 @@ export function FeedbackProvider({ children }) {
     dialog?.resolve(value);
     setDialog(null);
   }, [dialog]);
+  // En celular la confirmación es una hoja que se cierra (como 'Cancelar') al deslizarla hacia abajo
+  const { panelRef: sheetRef, dragProps: sheetDrag } = useSheetDrag(() => answer(false));
 
   useEffect(() => {
     if (!dialog) return;
@@ -54,14 +57,16 @@ export function FeedbackProvider({ children }) {
       )}
 
       {dialog && (
-        <div role="presentation" onClick={() => answer(false)} className="fixed inset-0 z-[3100] flex items-center justify-center bg-black/70 p-4">
+        <div role="presentation" onClick={() => answer(false)} className="fixed inset-0 z-[3100] flex items-end justify-center bg-black/70 md:items-center md:p-4">
           <div
             role="alertdialog"
             aria-modal="true"
             aria-describedby="feedback-confirm-message"
+            ref={sheetRef}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-2xl bg-white p-6 dark:bg-slate-800"
+            className="sheet w-full max-w-sm rounded-t-3xl bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] dark:bg-slate-800 md:rounded-2xl md:pb-6"
           >
+            <div {...sheetDrag} className="-mx-6 -mt-3 px-6 pt-3 md:hidden"><div aria-hidden="true" className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-600 md:hidden" /></div>
             <p id="feedback-confirm-message" className="text-base leading-relaxed text-ink dark:text-slate-100">{dialog.message}</p>
             <div className="mt-6 flex justify-end gap-2">
               <button ref={cancelRef} onClick={() => answer(false)} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-bold text-ink cursor-pointer dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">

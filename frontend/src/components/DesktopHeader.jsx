@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useFeedback } from '../context/feedbackContext';
-import ThemeSwitcher from './ThemeSwitcher';
+import ThemeToggle from './ThemeToggle';
 import NotificationBell from './NotificationBell';
 import { useNotifications } from '../context/NotificationContext';
 import SearchBar from './SearchBar';
@@ -152,6 +152,7 @@ function DesktopHeader() {
           <NavLink
             key={item.to}
             to={item.to}
+            viewTransition
             title={item.text}
             aria-label={item.badge > 0 ? `${item.text}, ${item.badge} sin leer` : item.text}
             className={({ isActive }) =>
@@ -200,7 +201,7 @@ function DesktopHeader() {
           </>
         ) : null}
         
-        <ThemeSwitcher />
+        <ThemeToggle />
 
         {/* Menu Dropdown next to ThemeSwitcher */}
         <div className="relative z-50" ref={menuRef}>

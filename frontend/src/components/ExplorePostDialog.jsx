@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSheetDrag } from '../utils/useSheetDrag';
 import { tapFeedback } from '../utils/native';
 import { Link } from 'react-router-dom';
 import { getAbsoluteImageUrl, handleImageError } from '../utils/imageHelper';
@@ -16,6 +17,7 @@ function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, o
   const closeRef = useRef(null);
   // Cada me gusta nuevo lanza un "+1" (la clave distinta reinicia la animación)
   const [plusOnes, setPlusOnes] = useState(0);
+  const { panelRef, dragProps } = useSheetDrag(onClose);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -32,13 +34,15 @@ function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, o
       aria-modal="true"
       aria-labelledby="explore-post-title"
       onClick={onClose}
-      className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/70 md:items-center md:p-4"
     >
       <div
+        ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-800 md:max-h-[560px] md:flex-row"
+        className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom)] dark:bg-slate-800 md:max-h-[560px] md:flex-row md:rounded-2xl md:pb-0"
       >
-        <div className="relative h-64 w-full shrink-0 bg-slate-200 dark:bg-slate-700 md:h-auto md:min-h-[360px] md:w-1/2">
+        {/* En celular, la foto y la barrita sirven para arrastrar la hoja hacia abajo y cerrarla */}
+        <div {...dragProps} className="relative h-64 w-full shrink-0 bg-slate-200 dark:bg-slate-700 md:h-auto md:min-h-[360px] md:w-1/2">
           <img
             src={getAbsoluteImageUrl(post.image_url)}
             onError={(e) => { e.target.style.visibility = 'hidden'; }}
@@ -46,6 +50,7 @@ function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, o
             className="absolute inset-0 h-full w-full object-cover"
             style={{ viewTransitionName: 'explore-photo' }}
           />
+          <span aria-hidden="true" className="absolute left-1/2 top-2 h-1.5 w-10 -translate-x-1/2 rounded-full bg-white/80 shadow md:hidden" />
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-5 md:p-6">

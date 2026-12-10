@@ -437,6 +437,130 @@ html.native [role="button"] {
   -webkit-touch-callout: none;
 }
 
+/* Interruptor de tema día/noche (idea de "silent-robin-40" de Galahhad en Uiverse, reescrito sin el personaje):
+   de día cielo celeste con nubes y sol; de noche cielo oscuro, estrellas y el sol se vuelve luna */
+.theme-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 1.875rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(180deg, #7cc4f2, #c8e8fb);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: background 0.4s ease;
+}
+.theme-switch[aria-checked="true"] {
+  background: linear-gradient(180deg, #0b1a3a, #1f3b63);
+}
+.theme-switch:focus-visible {
+  outline: 2px solid #043F3B;
+  outline-offset: 2px;
+}
+.dark .theme-switch:focus-visible {
+  outline-color: #2dd4bf;
+}
+.theme-switch__cloud {
+  position: absolute;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+.theme-switch__cloud--a { width: 1rem; top: 0.45rem; right: 0.55rem; }
+.theme-switch__cloud--b { width: 0.75rem; top: 1.05rem; right: 1.4rem; opacity: 0.8; }
+.theme-switch[aria-checked="true"] .theme-switch__cloud {
+  transform: translateX(2.5rem);
+  opacity: 0;
+}
+.theme-switch__stars {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.55rem;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: #fff;
+  color: #fff;
+  box-shadow: 0.55rem 0.55rem, 0.25rem 0.95rem, 0.95rem 0.15rem, 1.25rem 0.7rem;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 0.4s ease 0.1s, transform 0.5s ease;
+}
+.theme-switch[aria-checked="true"] .theme-switch__stars {
+  opacity: 1;
+  transform: translateY(0);
+}
+.theme-switch__knob {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: #F2B33D;
+  box-shadow: 0 0 0.6rem rgba(242, 179, 61, 0.8);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.4s ease, box-shadow 0.4s ease;
+}
+/* De noche el sol se corre a la derecha y se vuelve luna: gris claro con cráteres */
+.theme-switch[aria-checked="true"] .theme-switch__knob {
+  transform: translateX(1.625rem);
+  background: #e2e8f0;
+  box-shadow: inset -0.2rem -0.15rem 0 rgba(148, 163, 184, 0.55), 0 0 0.5rem rgba(226, 232, 240, 0.5);
+}
+.theme-switch__knob::before,
+.theme-switch__knob::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.6);
+  opacity: 0;
+  transition: opacity 0.3s ease 0.15s;
+}
+.theme-switch__knob::before { width: 0.35rem; height: 0.35rem; top: 0.35rem; left: 0.45rem; }
+.theme-switch__knob::after { width: 0.22rem; height: 0.22rem; top: 0.85rem; left: 0.9rem; }
+.theme-switch[aria-checked="true"] .theme-switch__knob::before,
+.theme-switch[aria-checked="true"] .theme-switch__knob::after {
+  opacity: 1;
+}
+
+/* Carga con brillo: una franja de luz recorre el bloque gris (reemplaza al parpadeo) */
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.skeleton {
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.dark .skeleton {
+  background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+}
+
+/* Ventanas como hoja que sube desde abajo, solo en celular */
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@media (max-width: 767px) {
+  .sheet {
+    animation: sheetUp 0.32s cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+/* Cambio de pestaña: fundido corto. Con "reducir movimiento", sin animación */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Pestaña recién elegida: se encoge y rebota (respuesta exagerada y rápida al toque) */
 @keyframes navPop {
   0% { transform: scale(0.7); }

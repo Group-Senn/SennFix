@@ -13,7 +13,7 @@ function CredentialResults({ professionals, loading, empty }) {
       <>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Cargando profesionales">
           {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="h-56 rounded-2xl bg-slate-200/70 dark:bg-slate-800 animate-pulse" />
+            <div key={i} className="h-56 rounded-2xl bg-slate-200/70 dark:bg-slate-800 skeleton" />
           ))}
         </div>
         <ColdStartNote />

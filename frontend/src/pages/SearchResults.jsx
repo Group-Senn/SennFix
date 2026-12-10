@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import EmptyState from '../components/EmptyState';
 import { Link, useSearchParams } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
 import CredentialResults from '../components/CredentialResults';
@@ -71,14 +72,12 @@ function SearchResults() {
           </button>
         </div>
       ) : nothingFound ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6">
-          <p className="font-semibold text-ink dark:text-slate-100">No encontramos nada para «{query}».</p>
-          <p className="mt-1 text-sm text-muted dark:text-slate-400">Prueba con otra palabra o elige uno de los oficios más pedidos:</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+        <EmptyState icon="search_off" title={`No encontramos nada para «${query}»`} text="Prueba con otra palabra o elige uno de los oficios más pedidos:">
+          <div className="flex flex-wrap justify-center gap-2">
             {POPULAR_TRADES.map(trade => <TradeLink key={trade.name} {...trade} />)}
           </div>
           <Link to="/services" className="mt-4 inline-block text-sm font-bold text-primary dark:text-teal-400 underline">Ver todos los oficios</Link>
-        </div>
+        </EmptyState>
       ) : (
         <>
           {results.services.length > 0 && (

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSheetDrag } from '../utils/useSheetDrag';
 import { compressImage } from '../utils/imageCompressor';
 
 // Formulario para que un profesional publique una foto de un trabajo (la aprueba un administrador)
@@ -9,6 +10,7 @@ function ExploreUploadDialog({ onClose, onPublished }) {
   const [zone, setZone] = useState('');
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState(null);
+  const { panelRef, dragProps } = useSheetDrag(() => !uploading && onClose());
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && !uploading && onClose();
@@ -58,8 +60,9 @@ function ExploreUploadDialog({ onClose, onPublished }) {
   const field = 'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-base text-ink dark:text-slate-100 placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-primary/30';
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="upload-title" onClick={() => !uploading && onClose()} className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/70 p-4">
-      <form onSubmit={handleSubmit} onClick={(e) => e.stopPropagation()} className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 dark:bg-slate-800">
+    <div role="dialog" aria-modal="true" aria-labelledby="upload-title" onClick={() => !uploading && onClose()} className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/70 md:items-center md:p-4">
+      <form ref={panelRef} onSubmit={handleSubmit} onClick={(e) => e.stopPropagation()} className="sheet max-h-[92vh] w-full max-w-md space-y-4 overflow-y-auto rounded-t-3xl bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] dark:bg-slate-800 md:rounded-2xl md:pb-6">
+        <div {...dragProps} className="-mx-6 -mt-3 px-6 pt-3 md:hidden"><div aria-hidden="true" className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-600 md:hidden" /></div>
         <div className="flex items-center justify-between">
           <h2 id="upload-title" className="font-display text-xl font-extrabold text-primary dark:text-white">Publicar un trabajo</h2>
           <button type="button" onClick={onClose} disabled={uploading} aria-label="Cerrar" className="flex size-10 items-center justify-center rounded-full border-none bg-transparent text-muted cursor-pointer dark:text-slate-300">

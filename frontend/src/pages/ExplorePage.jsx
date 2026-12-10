@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import EmptyState from '../components/EmptyState';
 import PullToRefresh from '../components/PullToRefresh';
 import { flushSync } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -169,7 +170,7 @@ function ExplorePage() {
         {loading ? (
           <>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" aria-busy="true" aria-label="Cargando trabajos">
-              {Array.from({ length: 8 }, (_, i) => <div key={i} className="aspect-square animate-pulse rounded-xl bg-slate-200/70 dark:bg-slate-800" />)}
+              {Array.from({ length: 8 }, (_, i) => <div key={i} className="aspect-square skeleton rounded-xl bg-slate-200/70 dark:bg-slate-800" />)}
             </div>
             <ColdStartNote />
           </>
@@ -180,13 +181,11 @@ function ExplorePage() {
             <button onClick={fetchPosts} className="mt-4 rounded-xl border-none bg-primary px-4 py-2.5 text-sm font-bold text-white cursor-pointer">Reintentar</button>
           </div>
         ) : posts.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center dark:border-slate-700">
-            <span className="material-symbols-outlined text-5xl text-muted dark:text-slate-500" aria-hidden="true">photo_library</span>
-            <p className="mt-2 font-semibold text-ink dark:text-slate-100">Aún no hay trabajos publicados.</p>
-            <p className="mt-1 text-sm text-muted dark:text-slate-400">
-              {user?.user_type === 'professional' ? 'Sé el primero: sube una foto de un trabajo que hayas hecho.' : 'Los profesionales irán subiendo fotos de sus trabajos.'}
-            </p>
-          </div>
+          <EmptyState
+            icon="photo_library"
+            title="Aún no hay trabajos publicados"
+            text={user?.user_type === 'professional' ? 'Sé el primero: sube una foto de un trabajo que hayas hecho.' : 'Los profesionales irán subiendo fotos de sus trabajos.'}
+          />
         ) : (
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {posts.map(post => (
