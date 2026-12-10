@@ -92,7 +92,7 @@ function NotificationBell() {
 
       {/* Notifications Dropdown Panel */}
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-80 max-h-[450px] bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-outline-variant/10 dark:border-slate-700 overflow-hidden z-50 flex flex-col animate-feedback">
+        <div className="absolute right-0 mt-3 w-80 max-md:fixed max-md:inset-x-4 max-md:top-[calc(3.75rem+env(safe-area-inset-top))] max-md:mt-0 max-md:w-auto max-h-[450px] bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-outline-variant/10 dark:border-slate-700 overflow-hidden z-50 flex flex-col animate-feedback">
           {/* Header */}
           <div className="p-4 border-b border-outline-variant/10 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800/80">
             <h3 className="font-bold text-sm text-primary dark:text-slate-100 flex items-center gap-1.5">

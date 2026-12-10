@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import NotificationBell from '../components/NotificationBell';
 import MapButton from '../components/MapButton';
 import PullToRefresh from '../components/PullToRefresh';
 import { Capacitor } from '@capacitor/core';
@@ -185,6 +186,8 @@ function Home() {
           <img src={letraDark} alt="" className="hidden h-5 w-auto dark:block" />
         </Link>
 
+        <div className="flex items-center gap-1">
+        {user && <NotificationBell />}
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -233,6 +236,7 @@ function Home() {
               )}
             </div>
           )}
+        </div>
         </div>
       </header>
 
