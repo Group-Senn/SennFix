@@ -63,7 +63,7 @@ function DocumentUploadCard({
           {label} {required && <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>}
         </span>
         {file && (
-          <span className="text-xs text-teal-600 dark:text-teal-400 font-semibold flex items-center gap-1">
+          <span className="text-xs text-teal-700 dark:text-teal-400 font-semibold flex items-center gap-1">
             <span aria-hidden="true" className="material-symbols-outlined text-[13px]">check_circle</span>
             Cargado ({(file.size / 1024).toFixed(0)} KB)
           </span>
@@ -80,7 +80,7 @@ function DocumentUploadCard({
       />
 
       {file && previewUrl ? (
-        <div className="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-primary/10 dark:border-slate-700 space-y-2.5 animate-feedback">
+        <div className="p-3 bg-slate-50 dark:bg-background-dark/60 rounded-2xl border border-primary/10 dark:border-slate-700 space-y-2.5 animate-feedback">
           {/* Vista previa de la imagen */}
           <div className="relative w-full h-36 sm:h-44 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200/60 dark:border-slate-700/60">
             <img
@@ -137,7 +137,7 @@ function DocumentUploadCard({
           type="button"
           onClick={handleTriggerUpload}
           aria-describedby={labelId}
-          className="w-full py-4 px-4 rounded-2xl border-2 border-dashed border-primary/20 dark:border-slate-700 hover:border-primary/50 dark:hover:border-teal-400/60 bg-slate-50/50 dark:bg-slate-900/30 hover:bg-primary/5 dark:hover:bg-slate-800/40 transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer group text-left"
+          className="w-full py-4 px-4 rounded-2xl border-2 border-dashed border-primary/20 dark:border-slate-700 hover:border-primary/50 dark:hover:border-teal-400/60 bg-slate-50/50 dark:bg-background-dark/30 hover:bg-primary/5 dark:hover:bg-slate-800/40 transition-all flex flex-col items-center justify-center gap-1.5 cursor-pointer group text-left"
         >
           <div className="size-9 rounded-full bg-primary/10 dark:bg-teal-400/10 text-primary dark:text-teal-400 flex items-center justify-center transition-transform">
             <span aria-hidden="true" className="material-symbols-outlined text-xl">{icon}</span>

@@ -229,7 +229,7 @@ function UserDashboard({ user, login, logout }) {
             <form onSubmit={handleUpdateProfile} className="space-y-4">
               <div className="flex flex-col items-center gap-2">
                 <label className="relative cursor-pointer group">
-                  <div className="w-24 h-24 rounded-full bg-slate-100 dark:bg-slate-900 border-2 border-primary/20 overflow-hidden flex items-center justify-center">
+                  <div className="w-24 h-24 rounded-full bg-slate-100 dark:bg-background-dark border-2 border-primary/20 overflow-hidden flex items-center justify-center">
                     {editPreview ? (
                       <img src={editPreview} alt="Preview" className="w-full h-full object-cover" />
                     ) : user.imageUrl ? (
@@ -253,7 +253,7 @@ function UserDashboard({ user, login, logout }) {
                   value={editName} 
                   onChange={(e) => setEditName(e.target.value)} 
                   required 
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-sm focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-primary dark:text-slate-100 font-medium" 
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-sm focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-primary dark:text-slate-100 font-medium" 
                 />
               </div>
 
@@ -264,7 +264,7 @@ function UserDashboard({ user, login, logout }) {
                   value={editEmail} 
                   onChange={(e) => setEditEmail(e.target.value)} 
                   required 
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-sm focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-primary dark:text-slate-100 font-medium" 
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-sm focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-primary dark:text-slate-100 font-medium" 
                 />
               </div>
 
@@ -274,7 +274,7 @@ function UserDashboard({ user, login, logout }) {
                   type="tel" 
                   value={editPhone} 
                   onChange={(e) => setEditPhone(e.target.value)} 
-                  className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-sm focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-primary dark:text-slate-100 font-medium" 
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-sm focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-primary dark:text-slate-100 font-medium" 
                 />
               </div>
 
@@ -401,7 +401,7 @@ function UserDashboard({ user, login, logout }) {
                         }
 
                         return (
-                          <div key={photo.id} className="relative aspect-square rounded-2xl overflow-hidden border border-primary/10 group bg-slate-50 dark:bg-slate-900">
+                          <div key={photo.id} className="relative aspect-square rounded-2xl overflow-hidden border border-primary/10 group bg-slate-50 dark:bg-background-dark">
                             <img src={getAbsoluteImageUrl(photo.image_url)} onError={handleGalleryError} alt="Trabajo" className="w-full h-full object-cover" />
                             
                             {/* Badge de Estado */}
@@ -445,7 +445,7 @@ function UserDashboard({ user, login, logout }) {
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
           <button
             onClick={handleLogout}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-primary/10 dark:border-slate-750 bg-slate-50/50 dark:bg-slate-900/50 hover:bg-primary/5 dark:hover:bg-slate-850 text-primary dark:text-slate-350 px-6 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-primary/10 dark:border-slate-750 bg-slate-50/50 dark:bg-background-dark/50 hover:bg-primary/5 dark:hover:bg-slate-800 text-primary dark:text-slate-350 px-6 py-2.5 rounded-2xl font-bold text-xs transition-all cursor-pointer"
           >
             <span className="material-symbols-outlined text-sm">logout</span>
             Cerrar sesión

@@ -251,11 +251,11 @@ function EditProfessionalPage() {
         <h1 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Editar Perfil Profesional</h1>
       </header>
       <div className="flex flex-col items-center justify-start min-h-screen pt-4 px-4 pb-32 bg-background-light dark:bg-background-dark">
-        <div className="w-full max-w-md lg:max-w-3xl p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
+        <div className="w-full max-w-md lg:max-w-3xl p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
 
           <div className="flex flex-col items-center pt-2">
             <label htmlFor="profileImage" className="cursor-pointer group">
-              <div className="w-24 h-24 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-muted dark:text-slate-400 ring-4 ring-primary/10 dark:ring-slate-700 overflow-hidden relative">
+              <div className="w-24 h-24 rounded-full bg-slate-50 dark:bg-background-dark flex items-center justify-center text-muted dark:text-slate-400 ring-4 ring-primary/10 dark:ring-slate-700 overflow-hidden relative">
                 {imagePreview ? (
                   <img src={imagePreview} alt="Vista previa" className="w-full h-full object-cover" />
                 ) : (
@@ -282,7 +282,7 @@ function EditProfessionalPage() {
                     value={formData.name} 
                     onChange={handleChange} 
                     required 
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
                   />
                 </div>
               </div>
@@ -297,7 +297,7 @@ function EditProfessionalPage() {
                     value={formData.phone_number} 
                     onChange={handleChange} 
                     required 
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
                   />
                 </div>
               </div>
@@ -313,7 +313,7 @@ function EditProfessionalPage() {
                   value={formData.specialty} 
                   onChange={handleChange} 
                   required 
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
                 />
               </div>
             </div>
@@ -325,7 +325,7 @@ function EditProfessionalPage() {
                 onChange={handleChange} 
                 required 
                 rows="4" 
-                className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
+                className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
               ></textarea>
             </div>
             <div>
@@ -335,7 +335,7 @@ function EditProfessionalPage() {
                 value={formData.services_offered} 
                 onChange={handleChange} 
                 rows="3" 
-                className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
+                className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
               ></textarea>
             </div>
             <div>
@@ -348,7 +348,7 @@ function EditProfessionalPage() {
                   value={formData.hashtags} 
                   onChange={handleChange} 
                   placeholder="ej: #carpinteriaFina #reparacionNeveras" 
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm" 
                 />
               </div>
               <p className="text-xs text-muted dark:text-slate-400 mt-1 leading-tight">Añade palabras clave precedidas de # para destacar en servicios específicos.</p>
@@ -364,7 +364,7 @@ function EditProfessionalPage() {
                 </p>
               )}
             </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-primary/5 dark:border-slate-750">
+            <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-background-dark/40 rounded-2xl border border-primary/5 dark:border-slate-750">
               <input type="checkbox" name="has_store" id="has_store" checked={formData.has_store} onChange={handleChange} className="size-5 rounded text-primary focus:ring-primary" />
               <label htmlFor="has_store" className="text-sm font-bold text-primary/80 dark:text-slate-250">Tengo una tienda o local físico</label>
             </div>
@@ -378,7 +378,7 @@ function EditProfessionalPage() {
                 />
               </div>
             )}
-            <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-primary/5 dark:border-slate-750">
+            <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-background-dark/40 rounded-2xl border border-primary/5 dark:border-slate-750">
               <input type="checkbox" name="is_online" id="is_online" checked={formData.is_online} onChange={handleOnlineStatusChange} className="size-5 rounded text-primary focus:ring-primary" />
               <label htmlFor="is_online" className="text-sm font-bold text-primary/80 dark:text-slate-250">Estoy disponible y online</label>
               {formData.is_online && <span className="text-xs text-muted dark:text-slate-400 leading-tight">(Tu ubicación se actualizará cada 30s)</span>}
@@ -394,7 +394,7 @@ function EditProfessionalPage() {
                 onChange={handleChange}
                 min="1"
                 max="50"
-                className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
+                className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200 text-sm"
               />
             </div>
 

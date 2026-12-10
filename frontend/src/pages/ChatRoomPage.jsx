@@ -236,7 +236,7 @@ function ChatRoomPage() {
         {isMenuOpen && (
           <>
             <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setIsMenuOpen(false)} />
-            <div className="absolute right-4 top-14 z-50 w-48 bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-primary/10 dark:border-slate-700 py-1 overflow-hidden animate-feedback">
+            <div className="absolute right-4 top-14 z-50 w-48 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-xl shadow-lg border border-primary/10 dark:border-slate-700 py-1 overflow-hidden animate-feedback">
               {otherUser?.user_type === 'professional' && (
                 <button
                   onClick={() => {
@@ -287,7 +287,7 @@ function ChatRoomPage() {
         ))}
       </main>
 
-      <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md lg:max-w-6xl p-4 bg-white dark:bg-slate-900 border-t border-primary/10 dark:border-slate-800">
+      <footer className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md lg:max-w-6xl p-4 bg-white dark:bg-background-dark border-t border-primary/10 dark:border-slate-800">
         <form onSubmit={handleSend} className="flex items-center gap-2">
           <input 
             type="text" 
@@ -309,7 +309,7 @@ function ChatRoomPage() {
           onClick={() => setShowReviewModal(false)}
         >
           <div 
-            className="relative w-full max-w-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4 border border-outline-variant/10 dark:border-slate-700 animate-feedback"
+            className="relative w-full max-w-md bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4 border border-outline-variant/10 dark:border-slate-700 animate-feedback"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
@@ -339,7 +339,7 @@ function ChatRoomPage() {
               </div>
               
               {reviewError && <p className="text-error text-sm text-center font-semibold">{reviewError}</p>}
-              {reviewSuccess && <p className="text-teal-600 dark:text-teal-400 text-sm text-center font-semibold">{reviewSuccess}</p>}
+              {reviewSuccess && <p className="text-green-600 dark:text-green-400 text-sm text-center font-semibold">{reviewSuccess}</p>}
               
               <button type="submit" className="w-full bg-primary hover:bg-primary/95 text-white py-3 rounded-lg font-bold text-lg transition-all active:scale-95 border-none cursor-pointer shadow-md hover:shadow-lg">
                 Publicar Reseña
@@ -356,7 +356,7 @@ function ChatRoomPage() {
           onClick={() => setShowReportModal(false)}
         >
           <div 
-            className="relative w-full max-w-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4 border border-outline-variant/10 dark:border-slate-700 animate-feedback"
+            className="relative w-full max-w-md bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4 border border-outline-variant/10 dark:border-slate-700 animate-feedback"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
@@ -389,7 +389,7 @@ function ChatRoomPage() {
                   {isReasonDropdownOpen && (
                     <>
                       <div className="fixed inset-0 z-40 bg-transparent" onClick={() => setIsReasonDropdownOpen(false)} />
-                      <div className="absolute left-0 right-0 mt-1 z-50 bg-white dark:bg-slate-800 border border-outline-variant/20 dark:border-slate-700 rounded-lg shadow-xl py-1 overflow-hidden animate-feedback">
+                      <div className="absolute left-0 right-0 mt-1 z-50 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] border border-outline-variant/20 dark:border-slate-700 rounded-lg shadow-xl py-1 overflow-hidden animate-feedback">
                         {[
                           "Inasistencia o abandono",
                           "Trabajo mal realizado o incompleto",
@@ -437,7 +437,7 @@ function ChatRoomPage() {
               </div>
 
               {reportError && <p className="text-error text-sm text-center font-semibold">{reportError}</p>}
-              {reportSuccess && <p className="text-teal-600 dark:text-teal-455 text-sm text-center font-semibold">{reportSuccess}</p>}
+              {reportSuccess && <p className="text-green-600 dark:text-green-400 text-sm text-center font-semibold">{reportSuccess}</p>}
 
               <button type="submit" className="w-full bg-error hover:bg-error/90 text-on-error py-3 rounded-lg font-bold text-lg transition-all active:scale-95 border-none cursor-pointer shadow-md hover:shadow-lg">
                 Enviar Reporte

@@ -75,7 +75,7 @@ function DesktopHeader() {
   const activeIndex = navItems.findIndex(i => location.pathname === i.to || location.pathname.startsWith(`${i.to}/`));
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-[2000] h-16 w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm hidden md:flex items-center justify-between px-8">
+    <header className="sticky top-0 left-0 right-0 z-[2000] h-16 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm hidden md:flex items-center justify-between px-8">
       {/* Brand Identity / Logo */}
       <Link to="/" className="flex shrink-0 items-center gap-2.5 group">
         {/* Logo image responsive to dark mode */}
@@ -172,7 +172,7 @@ function DesktopHeader() {
           </button>
 
           {isMenuOpen && (
-            <div className="absolute right-0 mt-3 w-56 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-outline-variant/10 dark:border-slate-700 overflow-hidden z-[60] flex flex-col py-1 animate-scale-up">
+            <div className="absolute right-0 mt-3 w-56 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-2xl shadow-xl border border-outline-variant/10 dark:border-slate-700 overflow-hidden z-[60] flex flex-col py-1 animate-scale-up">
               <Link
                 to="/legal/terms-and-conditions"
                 onClick={() => setIsMenuOpen(false)}
@@ -212,7 +212,7 @@ function DesktopHeader() {
                 <Link
                   to="/admin/dashboard"
                   onClick={() => setIsMenuOpen(false)}
-                  className="px-4 py-2.5 text-xs font-bold text-teal-600 dark:text-teal-400 hover:bg-teal-500/5 flex items-center gap-2.5 transition-colors"
+                  className="px-4 py-2.5 text-xs font-bold text-teal-700 dark:text-teal-400 hover:bg-teal-500/5 flex items-center gap-2.5 transition-colors"
                 >
                   <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
                   Consola de administración

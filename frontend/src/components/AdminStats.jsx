@@ -4,7 +4,7 @@ import { getAbsoluteImageUrl, handleImageError } from '../utils/imageHelper';
 
 // Pantalla de inicio del panel de administración: tarjetas suaves con lo importante primero
 // (qué revisar y qué atender) y las métricas debajo. El mapa llega armado desde la página (children).
-const card = 'rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800';
+const card = 'rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800';
 const pill = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer border-none';
 
 function Kpi({ icon, tone, value, label, hint }) {
@@ -69,7 +69,7 @@ function AdminStats({
           </h2>
           <p className="text-sm text-muted dark:text-slate-400">Así está SENN Fix hoy.</p>
         </div>
-        <span className={`${pill} cursor-default bg-white text-ink ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:ring-slate-800`}>
+        <span className={`${pill} cursor-default bg-white text-ink ring-1 ring-slate-200 dark:bg-background-dark dark:text-slate-200 dark:ring-slate-800`}>
           <span className="material-symbols-outlined text-base" aria-hidden="true">calendar_today</span>
           <span className="first-letter:uppercase">{today}</span>
         </span>

@@ -590,11 +590,11 @@ function AdminDashboardPage() {
   ];
 
   return (
-    <div className="bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 font-sans h-screen flex overflow-hidden w-full transition-colors duration-200">
+    <div className="bg-surface dark:bg-background-dark text-on-surface dark:text-slate-100 font-sans h-screen flex overflow-hidden w-full transition-colors duration-200">
       
       {/* Barra lateral: tarjeta flotante con las secciones del panel (las mismas que el selector de celular) */}
-      <aside className="hidden h-full w-64 shrink-0 bg-slate-100/70 p-3 pr-0 dark:bg-slate-950 md:flex">
-        <div className="flex h-full w-full flex-col rounded-3xl bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+      <aside className="hidden h-full w-64 shrink-0 bg-slate-100/70 p-3 pr-0 dark:bg-background-dark md:flex">
+        <div className="flex h-full w-full flex-col rounded-3xl bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800">
           <Link to="/home" className="flex items-center gap-2 px-2 pb-4 pt-2" aria-label="SENN Fix, ir al inicio">
             <span className="flex size-9 items-center justify-center rounded-2xl bg-primary text-white dark:bg-teal-400 dark:text-slate-900">
               <span className="material-symbols-outlined text-xl" aria-hidden="true">shield_person</span>
@@ -624,7 +624,7 @@ function AdminDashboardPage() {
                           <span className="flex-1">{item.label}</span>
                           {item.count > 0 && (
                             <span className={`min-w-6 rounded-full px-2 py-0.5 text-center text-xs font-bold ${active
-                              ? 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-900'
+                              ? 'bg-white/20 text-white dark:bg-background-dark/20 dark:text-slate-900'
                               : item.urgent ? 'bg-red-600 text-white' : 'bg-primary/10 text-primary dark:bg-teal-400/15 dark:text-teal-300'}`}
                             >
                               {item.count}
@@ -657,10 +657,10 @@ function AdminDashboardPage() {
       </aside>
 
       {/* Area Central de Contenido */}
-      <main className="flex-1 flex flex-col h-full bg-background dark:bg-slate-950 relative overflow-hidden">
+      <main className="flex-1 flex flex-col h-full bg-background dark:bg-background-dark relative overflow-hidden">
         
         {/* Cabecera Móvil y Selector de Pestaña */}
-        <header className="bg-surface/60 dark:bg-slate-900/60 backdrop-blur-xl border-b border-outline-variant/10 dark:border-slate-800 flex justify-between items-center px-6 h-16 w-full z-40 sticky top-0 shrink-0">
+        <header className="bg-surface/60 dark:bg-background-dark/60 backdrop-blur-xl border-b border-outline-variant/10 dark:border-slate-800 flex justify-between items-center px-6 h-16 w-full z-40 sticky top-0 shrink-0">
           <div className="flex items-center md:hidden w-full justify-between gap-2">
             <h1 className="font-headline-lg-mobile text-lg font-bold text-primary dark:text-teal-400">SENN Admin</h1>
             <select
@@ -693,7 +693,7 @@ function AdminDashboardPage() {
 
           {/* 1. ESTADÍSTICAS: pantalla de inicio del panel (components/AdminStats.jsx) */}
           {activeTab === 'stats' && stats && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 animate-feedback dark:bg-slate-950 md:p-8">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 animate-feedback dark:bg-background-dark md:p-8">
               <AdminStats
                 userName={user?.name}
                 stats={stats}
@@ -756,10 +756,10 @@ function AdminDashboardPage() {
 
           {/* 2. TAB ACEPTAR CUENTAS (Verifications Split Layout) */}
           {activeTab === 'verifications' && (
-            <div className="h-full flex gap-4 overflow-hidden bg-slate-100/70 p-4 dark:bg-slate-950">
+            <div className="h-full flex gap-4 overflow-hidden bg-slate-100/70 p-4 dark:bg-background-dark">
               
               {/* Left Column queue list */}
-              <section className="w-full md:w-80 lg:w-96 flex flex-col h-full shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+              <section className="w-full md:w-80 lg:w-96 flex flex-col h-full shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800">
                 <div className="p-4 border-b border-outline-variant/10 dark:border-slate-800 space-y-3">
                   
                   {/* Internal Subtabs for verifications */}
@@ -823,8 +823,8 @@ function AdminDashboardPage() {
                           onClick={() => setSelectedVerificationItemId(item.id)}
                           className={`p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden ${
                             isActive
-                              ? 'border-primary/30 bg-surface-container dark:bg-slate-850 dark:border-teal-500/50 shadow-sm'
-                              : 'border-outline-variant/30 bg-white dark:bg-slate-900 hover:bg-surface-container-low dark:hover:bg-slate-800'
+                              ? 'border-primary/30 bg-surface-container dark:bg-slate-800 dark:border-teal-500/50 shadow-sm'
+                              : 'border-outline-variant/30 bg-white dark:bg-background-dark hover:bg-surface-container-low dark:hover:bg-slate-800'
                           }`}
                         >
                           {isActive && <div className="absolute left-0 top-0 bottom-0 w-1 bg-primary dark:bg-teal-500"></div>}
@@ -851,12 +851,12 @@ function AdminDashboardPage() {
               </section>
 
               {/* Right Column detail view */}
-              <section className="hidden md:block flex-1 overflow-y-auto p-6 md:p-8 space-y-6 rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+              <section className="hidden md:block flex-1 overflow-y-auto p-6 md:p-8 space-y-6 rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800">
                 {selectedVerificationItem ? (
                   <div className="max-w-3xl space-y-6">
                     
                     {/* Profile Panel Header */}
-                    <div className="glass-panel p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start md:items-center relative overflow-hidden shadow-sm dark:bg-slate-900 dark:border-slate-800 animate-feedback">
+                    <div className="glass-panel p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start md:items-center relative overflow-hidden shadow-sm dark:bg-background-dark dark:border-slate-800 animate-feedback">
                       <img
                         className="w-20 h-20 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm flex-shrink-0"
                         src={getAbsoluteImageUrl(selectedVerificationItem.imageUrl)}
@@ -897,7 +897,7 @@ function AdminDashboardPage() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           
                           {/* Anverso CI */}
-                          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                          <div className="bg-white dark:bg-background-dark rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4">
                             <div className="flex justify-between items-center">
                               <span className="font-bold text-sm text-primary dark:text-teal-400 flex items-center gap-1">
                                 <span className="material-symbols-outlined text-sm">badge</span> Anverso C.I.
@@ -943,7 +943,7 @@ function AdminDashboardPage() {
                           </div>
 
                           {/* Reverso CI */}
-                          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                          <div className="bg-white dark:bg-background-dark rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4">
                             <div className="flex justify-between items-center">
                               <span className="font-bold text-sm text-primary dark:text-teal-400 flex items-center gap-1">
                                 <span className="material-symbols-outlined text-sm">credit_card</span> Reverso C.I.
@@ -989,7 +989,7 @@ function AdminDashboardPage() {
                           </div>
 
                           {/* FELCC / Background check */}
-                          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4 md:col-span-2">
+                          <div className="bg-white dark:bg-background-dark rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4 md:col-span-2">
                             <div className="flex justify-between items-center">
                               <span className="font-bold text-sm text-primary dark:text-teal-400 flex items-center gap-1">
                                 <span className="material-symbols-outlined text-sm">gavel</span> Certificado FELCC / REJAP
@@ -1040,7 +1040,7 @@ function AdminDashboardPage() {
                     )}
 
                     {selectedVerificationItem.user_type === 'professional' && (
-                      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                      <div className="bg-white dark:bg-background-dark rounded-2xl border border-outline-variant/20 dark:border-slate-800 p-5 shadow-sm space-y-4">
                         <h3 className="font-bold text-sm text-primary dark:text-teal-400 flex items-center gap-1.5">
                           <span className="material-symbols-outlined text-sm">work</span> Información Profesional
                         </h3>
@@ -1114,7 +1114,7 @@ function AdminDashboardPage() {
                       <div className="pt-6 border-t border-outline-variant/10 dark:border-slate-800 flex gap-4">
                         <button
                           onClick={() => handleSuspendUser(selectedVerificationItem.id)}
-                          className="flex-1 bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-red-600 border border-red-500/30 py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:scale-[0.98] active:scale-95 text-sm"
+                          className="flex-1 bg-white hover:bg-slate-50 dark:bg-background-dark dark:hover:bg-slate-800 text-red-600 border border-red-500/30 py-3.5 rounded-xl font-bold transition-all flex items-center justify-center gap-2 hover:scale-[0.98] active:scale-95 text-sm"
                         >
                           <span className="material-symbols-outlined text-lg">block</span> Rechazar / Suspender
                         </button>
@@ -1174,7 +1174,7 @@ function AdminDashboardPage() {
 
           {/* 3. TAB APROBACIÓN DE FOTOS DE PORTAFOLIO */}
           {activeTab === 'portfolio-verifications' && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-background-dark">
               <div className="max-w-5xl mx-auto space-y-4">
                 <div>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Fotos de trabajos</h2>
@@ -1182,18 +1182,18 @@ function AdminDashboardPage() {
                 </div>
 
                 {pendingPortfolio.length === 0 ? (
-                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="done_all" title="Todo al día" text="No hay fotos de trabajos esperando aprobación." /></div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800"><EmptyState icon="done_all" title="Todo al día" text="No hay fotos de trabajos esperando aprobación." /></div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-page-entry">
                     {pendingPortfolio.map(photo => (
-                      <div key={photo.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
+                      <div key={photo.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
                         <div className="p-4 border-b border-primary/5 dark:border-slate-850">
                           <p className="font-bold text-sm text-primary dark:text-slate-100">{photo.professional_name}</p>
                           <p className="text-xs text-muted dark:text-slate-400">{photo.professional_email}</p>
                           <p className="text-xs text-muted dark:text-slate-500 mt-1">Subida el {new Date(photo.created_at).toLocaleDateString('es-BO')}</p>
                         </div>
                         
-                        <div className="relative aspect-video bg-slate-50 dark:bg-slate-950 overflow-hidden flex items-center justify-center">
+                        <div className="relative aspect-video bg-slate-50 dark:bg-background-dark overflow-hidden flex items-center justify-center">
                           <img 
                             src={getAbsoluteImageUrl(photo.image_url)} 
                             onError={handleGalleryError}
@@ -1203,7 +1203,7 @@ function AdminDashboardPage() {
                           />
                         </div>
 
-                        <div className="p-4 bg-slate-50 dark:bg-slate-900/60 flex items-center gap-2">
+                        <div className="p-4 bg-slate-50 dark:bg-background-dark/60 flex items-center gap-2">
                           <button
                             onClick={() => handleVerifyPortfolioPhoto(photo.id, 'approved')}
                             className="flex-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-primary text-white hover:opacity-90 dark:bg-teal-400 dark:text-slate-900"
@@ -1230,7 +1230,7 @@ function AdminDashboardPage() {
 
           {/* 3b. TAB APROBACIÓN DE PUBLICACIONES EN EXPLORAR */}
           {activeTab === 'explore-verifications' && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-background-dark">
               <div className="max-w-5xl mx-auto space-y-4">
                 <div>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Publicaciones</h2>
@@ -1238,18 +1238,18 @@ function AdminDashboardPage() {
                 </div>
 
                 {pendingExplorePosts.length === 0 ? (
-                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="done_all" title="Todo al día" text="No hay publicaciones esperando aprobación." /></div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800"><EmptyState icon="done_all" title="Todo al día" text="No hay publicaciones esperando aprobación." /></div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-page-entry">
                     {pendingExplorePosts.map(post => (
-                      <div key={post.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
+                      <div key={post.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800 overflow-hidden flex flex-col justify-between">
                         <div className="p-4 border-b border-primary/5 dark:border-slate-850">
                           <p className="font-bold text-sm text-primary dark:text-slate-100">{post.professional_name}</p>
                           <p className="text-xs text-muted dark:text-slate-400">{post.professional_email}</p>
                           <p className="text-xs text-muted dark:text-slate-500 font-bold uppercase tracking-wide mt-1">{post.specialty}</p>
                         </div>
                          
-                         <div className="relative aspect-square bg-slate-50 dark:bg-slate-950 overflow-hidden flex items-center justify-center">
+                         <div className="relative aspect-square bg-slate-50 dark:bg-background-dark overflow-hidden flex items-center justify-center">
                            <img 
                              src={getAbsoluteImageUrl(post.image_url)} 
                              onError={handleGalleryError}
@@ -1260,12 +1260,12 @@ function AdminDashboardPage() {
                          </div>
 
                          {post.description && (
-                           <div className="p-3 bg-slate-50/50 dark:bg-slate-850/50 text-xs text-primary/80 dark:text-slate-300 border-t border-primary/5 line-clamp-3">
+                           <div className="p-3 bg-slate-50/50 dark:bg-slate-800/50 text-xs text-primary/80 dark:text-slate-300 border-t border-primary/5 line-clamp-3">
                              {post.description}
                            </div>
                          )}
 
-                         <div className="p-4 bg-slate-50 dark:bg-slate-900/60 flex items-center gap-2 border-t border-primary/5">
+                         <div className="p-4 bg-slate-50 dark:bg-background-dark/60 flex items-center gap-2 border-t border-primary/5">
                            <button
                              onClick={() => handleVerifyExplorePost(post.id, 'approved')}
                              className="flex-1 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border-none px-4 py-2.5 text-sm font-bold transition-all active:scale-95 bg-primary text-white hover:opacity-90 dark:bg-teal-400 dark:text-slate-900"
@@ -1292,7 +1292,7 @@ function AdminDashboardPage() {
 
           {/* 4. TAB BUZÓN DE RECLAMOS (Complaints Inbox) */}
           {activeTab === 'complaints' && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-background-dark">
               <div className="max-w-5xl mx-auto space-y-4">
                 <div>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Reclamos</h2>
@@ -1300,11 +1300,11 @@ function AdminDashboardPage() {
                 </div>
                 
                 {complaints.length === 0 ? (
-                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="sentiment_satisfied" title="Sin reclamos" text="Nadie reportó problemas todavía." /></div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800"><EmptyState icon="sentiment_satisfied" title="Sin reclamos" text="Nadie reportó problemas todavía." /></div>
                 ) : (
                   <div className="space-y-4">
                     {complaints.map(ticket => (
-                      <div key={ticket.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 p-6 space-y-4">
+                      <div key={ticket.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800 p-6 space-y-4">
                         <div className="flex justify-between items-start flex-wrap gap-2">
                           <div>
                             <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${ticket.status === 'open' ? 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300'}`}>
@@ -1371,7 +1371,7 @@ function AdminDashboardPage() {
 
           {/* 4b. TAB ALERTAS DE SEGURIDAD (Security Alerts) */}
           {activeTab === 'security-alerts' && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-background-dark">
               <div className="max-w-5xl mx-auto space-y-4">
                 <div>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Alertas de seguridad</h2>
@@ -1379,11 +1379,11 @@ function AdminDashboardPage() {
                 </div>
                 
                 {securityAlerts.length === 0 ? (
-                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="verified_user" title="Sin alertas" text="Ninguna cuenta fue suspendida automáticamente." /></div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800"><EmptyState icon="verified_user" title="Sin alertas" text="Ninguna cuenta fue suspendida automáticamente." /></div>
                 ) : (
                   <div className="space-y-4">
                     {securityAlerts.map(alertItem => (
-                      <div key={alertItem.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 p-6 space-y-4">
+                      <div key={alertItem.id} className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800 p-6 space-y-4">
                         <div className="flex justify-between items-start flex-wrap gap-2">
                           <div className="flex items-center gap-2">
                             <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${alertItem.status === 'open' ? 'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300'}`}>
@@ -1435,10 +1435,10 @@ function AdminDashboardPage() {
 
           {/* 4. TAB MENSAJERÍA CENTRAL (Direct Chats console) */}
           {activeTab === 'chat' && (
-            <div className="h-full flex gap-4 overflow-hidden bg-slate-100/70 p-4 dark:bg-slate-950 animate-feedback">
+            <div className="h-full flex gap-4 overflow-hidden bg-slate-100/70 p-4 dark:bg-background-dark animate-feedback">
               
               {/* Chat Sidebar */}
-              <section className="w-full md:w-80 lg:w-96 flex flex-col h-full shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+              <section className="w-full md:w-80 lg:w-96 flex flex-col h-full shrink-0 overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800">
                 <div className="p-4 border-b border-outline-variant/10 dark:border-slate-800 space-y-3">
                   <h2 className="font-headline-md text-base font-bold text-primary dark:text-slate-100">Mensajería</h2>
                   
@@ -1469,7 +1469,7 @@ function AdminDashboardPage() {
                               handleStartChatWithUser(pro.id);
                               setSearchChatQuery('');
                             }}
-                            className="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 border border-primary/5 dark:border-slate-800 rounded-xl cursor-pointer hover:bg-primary/5 transition-colors"
+                            className="flex items-center gap-3 p-3 bg-white dark:bg-background-dark border border-primary/5 dark:border-slate-800 rounded-xl cursor-pointer hover:bg-primary/5 transition-colors"
                           >
                             <img src={getAbsoluteImageUrl(pro.imageUrl)} onError={handleImageError} alt={pro.name} className="w-9 h-9 rounded-full object-cover" />
                             <div>
@@ -1495,8 +1495,8 @@ function AdminDashboardPage() {
                               onClick={() => setActiveConversationId(chatItem.id)}
                               className={`flex items-center gap-3 p-3 border rounded-xl cursor-pointer transition-all ${
                                 isChatActive
-                                  ? 'border-primary/20 bg-surface-container dark:bg-slate-850 dark:border-teal-500/40 shadow-sm'
-                                  : 'border-primary/5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                  ? 'border-primary/20 bg-surface-container dark:bg-slate-800 dark:border-teal-500/40 shadow-sm'
+                                  : 'border-primary/5 bg-white dark:bg-background-dark hover:bg-slate-50 dark:hover:bg-slate-800'
                               }`}
                             >
                               <img 
@@ -1524,11 +1524,11 @@ function AdminDashboardPage() {
               </section>
 
               {/* Chat Conversation Pane */}
-              <section className="flex-1 flex flex-col h-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+              <section className="flex-1 flex flex-col h-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800">
                 {activeConversationId && activeConversationData ? (
                   <>
                     {/* Chat Header */}
-                    <div className="px-6 py-4 bg-background-light dark:bg-slate-900/80 border-b border-outline-variant/10 dark:border-slate-800 flex items-center justify-between shrink-0">
+                    <div className="px-6 py-4 bg-background-light dark:bg-background-dark/80 border-b border-outline-variant/10 dark:border-slate-800 flex items-center justify-between shrink-0">
                       <div className="flex items-center gap-3">
                         <img
                           className="w-10 h-10 rounded-full object-cover border border-primary/10"
@@ -1552,7 +1552,7 @@ function AdminDashboardPage() {
                     </div>
 
                     {/* Messages Body */}
-                    <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50 dark:bg-slate-950">
+                    <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50 dark:bg-background-dark">
                       {activeConversationData.messages?.length === 0 ? (
                         <div className="h-full flex items-center justify-center text-xs text-slate-400 italic">
                           No hay mensajes. ¡Escribe el primer mensaje para chatear!
@@ -1565,7 +1565,7 @@ function AdminDashboardPage() {
                               <div className={`max-w-[70%] rounded-2xl px-4 py-2.5 shadow-sm text-xs ${
                                 isMe
                                   ? 'bg-primary text-white dark:bg-teal-600 dark:text-white rounded-br-none'
-                                  : 'bg-white dark:bg-slate-900 border border-primary/5 dark:border-slate-800 text-primary dark:text-slate-100 rounded-bl-none'
+                                  : 'bg-white dark:bg-background-dark border border-primary/5 dark:border-slate-800 text-primary dark:text-slate-100 rounded-bl-none'
                               }`}>
                                 <p>{msg.content}</p>
                                 <p className={`text-xs mt-1 text-right ${isMe ? 'text-white/60' : 'text-muted dark:text-slate-400'}`}>
@@ -1580,7 +1580,7 @@ function AdminDashboardPage() {
                     </div>
 
                     {/* Messages Footer Input */}
-                    <form onSubmit={handleSendMessage} className="p-4 border-t border-outline-variant/10 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-2 shrink-0">
+                    <form onSubmit={handleSendMessage} className="p-4 border-t border-outline-variant/10 dark:border-slate-800 bg-white dark:bg-background-dark flex gap-2 shrink-0">
                       <input
                         type="text"
                         value={messageInput}
@@ -1608,7 +1608,7 @@ function AdminDashboardPage() {
 
           {/* 5. TAB HISTORIAL DE TRABAJOS (Jobs Table) */}
           {activeTab === 'jobs' && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-background-dark">
               <div className="max-w-6xl mx-auto space-y-4">
                 <div>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Historial de trabajos</h2>
@@ -1616,9 +1616,9 @@ function AdminDashboardPage() {
                 </div>
                 
                 {jobs.length === 0 ? (
-                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800"><EmptyState icon="work_history" title="Aún no hay trabajos" text="Cuando un cliente pida un trabajo, aparecerá aquí." /></div>
+                  <div className="rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800"><EmptyState icon="work_history" title="Aún no hay trabajos" text="Cuando un cliente pida un trabajo, aparecerá aquí." /></div>
                 ) : (
-                  <div className="overflow-x-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800">
+                  <div className="overflow-x-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-muted dark:border-slate-800 dark:text-slate-400">
@@ -1682,8 +1682,8 @@ function AdminDashboardPage() {
 
           {/* 6. TAB AJUSTES DE PERFIL ADMIN */}
           {activeTab === 'profile' && (
-            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-slate-950">
-              <div className="max-w-md mx-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-slate-900 dark:ring-slate-800 p-6 md:p-8 space-y-6">
+            <div className="h-full overflow-y-auto bg-slate-100/70 p-4 md:p-8 space-y-6 animate-feedback dark:bg-background-dark">
+              <div className="max-w-md mx-auto rounded-3xl bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70 dark:bg-background-dark dark:ring-slate-800 p-6 md:p-8 space-y-6">
                 <div>
                   <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink dark:text-white">Mi perfil</h2>
                   <p className="text-sm text-muted dark:text-slate-400 mt-1">Tus datos y tu contraseña de administrador.</p>

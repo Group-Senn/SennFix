@@ -57,7 +57,7 @@ function ExploreUploadDialog({ onClose, onPublished }) {
     }
   };
 
-  const field = 'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2.5 text-base text-ink dark:text-slate-100 placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-primary/30';
+  const field = 'w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark px-3 py-2.5 text-base text-ink dark:text-slate-100 placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-400 focus:outline-none focus:ring-2 focus:ring-primary/30';
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="upload-title" onClick={() => !uploading && onClose()} className="fixed inset-0 z-[2000] flex items-end justify-center bg-black/70 md:items-center md:p-4">

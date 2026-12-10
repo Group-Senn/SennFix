@@ -239,7 +239,7 @@ function SearchBar({ compact = false }) {
                         </div>
                         <p className="text-xs text-slate-500 dark:text-slate-400 truncate m-0">{prof.specialty || 'Profesional'}</p>
                       </div>
-                      <div className="flex items-center gap-0.5 text-xs text-amber-500 font-bold shrink-0">
+                      <div className="flex items-center gap-0.5 text-xs text-amber-700 dark:text-amber-400 font-bold shrink-0">
                         <span className="material-symbols-outlined text-sm font-fill">star</span>
                         {prof.rating ? prof.rating.toFixed(1) : 'Nuevo'}
                       </div>

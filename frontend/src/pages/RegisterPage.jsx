@@ -112,7 +112,7 @@ function RegisterPage() {
         </Link>
       </header>
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background-light dark:bg-background-dark">
-        <div className="w-full max-w-md p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
+        <div className="w-full max-w-md p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
           <div className="text-center">
             <img src={logoNav} alt="Logo de SENN Fix" className="h-14 w-auto mx-auto mb-4 object-contain dark:hidden" />
             <img src={logoNavDark} alt="Logo de SENN Fix" className="h-14 w-auto mx-auto mb-4 object-contain hidden dark:block" />
@@ -133,7 +133,7 @@ function RegisterPage() {
                   id="reg-name" value={name} autoComplete="name" 
                   onChange={e => setName(e.target.value)} 
                   required 
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="Tu nombre completo"
                 />
               </div>
@@ -147,7 +147,7 @@ function RegisterPage() {
                   id="reg-email" value={email} autoComplete="email" onBlur={e => validateField('email', e.target.value)} aria-invalid={!!fieldErrors.email} 
                   onChange={e => { setEmail(e.target.value); if (fieldErrors.email) validateField('email', e.target.value); }} 
                   required 
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="ejemplo@correo.com"
                 />
               </div>
@@ -157,7 +157,7 @@ function RegisterPage() {
               <div>
                 <label htmlFor="reg-phone" className="">Celular <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
                 </label>
-                <div className="flex rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 focus-within:ring-4 focus-within:ring-primary/10 dark:focus-within:ring-teal-500/10 focus-within:border-primary dark:focus-within:border-teal-500 transition-all overflow-hidden">
+                <div className="flex rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 focus-within:ring-4 focus-within:ring-primary/10 dark:focus-within:ring-teal-500/10 focus-within:border-primary dark:focus-within:border-teal-500 transition-all overflow-hidden">
                   <div className="flex items-center gap-1.5 px-3 bg-slate-200/40 dark:bg-slate-700 border-r border-primary/10 text-primary dark:text-slate-100 font-bold select-none text-sm sm:text-base">
                     <span className="text-lg">🇧🇴</span>
                     <span>+591</span>
@@ -197,7 +197,7 @@ function RegisterPage() {
                       id="reg-ci" value={identityCard} autoComplete="off" 
                       onChange={e => setIdentityCard(e.target.value.replace(/[^0-9]/g, ''))} 
                       placeholder="12345678"
-                      className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                      className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                     />
                   </div>
                 </div>
@@ -212,7 +212,7 @@ function RegisterPage() {
                   id="reg-password" value={password} autoComplete="new-password" 
                   onChange={e => setPassword(e.target.value)} 
                   required 
-                  className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                  className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="••••••••"
                 />
                 <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
@@ -221,7 +221,7 @@ function RegisterPage() {
               </div>
               
               {password.length > 0 && (
-                <div className="mt-2 text-xs space-y-1 bg-slate-50 dark:bg-slate-900/50 p-3.5 rounded-2xl border border-primary/5 dark:border-slate-700 animate-feedback">
+                <div className="mt-2 text-xs space-y-1 bg-slate-50 dark:bg-background-dark/50 p-3.5 rounded-2xl border border-primary/5 dark:border-slate-700 animate-feedback">
                   <p className="font-semibold text-primary/80 dark:text-slate-300 mb-1">Requisitos de la contraseña:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                     <div className={`flex items-center gap-1.5 ${password.length >= 8 ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
@@ -249,7 +249,7 @@ function RegisterPage() {
               )}
             </div>
 
-            <div className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-primary/5 dark:border-slate-750">
+            <div className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-background-dark/40 rounded-2xl border border-primary/5 dark:border-slate-750">
               <input type="checkbox" id="legal_accepted" required className="size-6 rounded text-primary focus:ring-primary shrink-0" />
               <label htmlFor="legal_accepted" className="text-sm text-primary/70 dark:text-slate-350">
                 He leído y acepto la{' '}
@@ -303,7 +303,7 @@ function RegisterPage() {
           onClick={() => setShowPrivacyModal(false)}
         >
           <div 
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
@@ -383,7 +383,7 @@ function RegisterPage() {
           onClick={() => setShowConditionsModal(false)}
         >
           <div 
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
@@ -459,7 +459,7 @@ function RegisterPage() {
           onClick={() => setShowNoLaborModal(false)}
         >
           <div 
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">

@@ -287,7 +287,7 @@ function JobCompletionPage() {
       case 'dispute':
         return (
           <div className="text-center space-y-6">
-            <span className="material-symbols-outlined text-7xl text-amber-500">support_agent</span>
+            <span className="material-symbols-outlined text-7xl text-amber-600 dark:text-amber-400">support_agent</span>
             <h1 className="text-2xl font-bold text-primary dark:text-slate-100">¿Deseas iniciar un proceso de Mediación?</h1>
             <p className="text-primary/80 dark:text-slate-300 mt-2 max-w-md mx-auto">
               Si marcas que el servicio no te trajo paz, el trabajo se congelará. Un administrador evaluará las evidencias del servicio para dar una solución.
@@ -344,7 +344,7 @@ function JobCompletionPage() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background-light dark:bg-background-dark p-4">
-      <div className="w-full max-w-2xl p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-lg border border-primary/5 dark:border-slate-700">
+      <div className="w-full max-w-2xl p-8 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-2xl shadow-lg border border-primary/5 dark:border-slate-700">
         {renderContent()}
       </div>
     </div>

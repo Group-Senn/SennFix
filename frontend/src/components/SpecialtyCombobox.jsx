@@ -114,7 +114,7 @@ function SpecialtyCombobox({ onSpecialtyChange, initialValue = '', id }) {
           onClick={handleFocus}
           placeholder="Busca o selecciona una especialidad"
           required
-          className="w-full pl-11 pr-20 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+          className="w-full pl-11 pr-20 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
         />
         <div className="absolute right-3 flex items-center gap-1">
           {query && (
@@ -140,7 +140,7 @@ function SpecialtyCombobox({ onSpecialtyChange, initialValue = '', id }) {
         </div>
       </div>
       {showDropdown && (
-        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-slate-800 border border-primary/10 dark:border-slate-700 rounded-2xl shadow-xl z-30 overflow-hidden animate-feedback">
+        <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] border border-primary/10 dark:border-slate-700 rounded-2xl shadow-xl z-30 overflow-hidden animate-feedback">
         <ul className="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700/50">
           {filteredServices.length > 0 ? (
             filteredServices.map(service => {
@@ -183,7 +183,7 @@ function SpecialtyCombobox({ onSpecialtyChange, initialValue = '', id }) {
             className={`flex w-full items-center gap-2 border-0 border-t border-slate-200 dark:border-slate-700 px-4 py-3 text-left text-sm font-bold cursor-pointer ${
               selectedSpecialty === OTHER
                 ? 'bg-primary/10 text-primary dark:bg-teal-500/15 dark:text-teal-300'
-                : 'bg-slate-50 text-primary hover:bg-primary/5 dark:bg-slate-900/60 dark:text-teal-400 dark:hover:bg-slate-700/60'
+                : 'bg-slate-50 text-primary hover:bg-primary/5 dark:bg-background-dark/60 dark:text-teal-400 dark:hover:bg-slate-700/60'
             }`}
           >
             <span aria-hidden="true" className="material-symbols-outlined text-lg">edit_note</span>

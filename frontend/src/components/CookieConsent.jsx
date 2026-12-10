@@ -29,7 +29,7 @@ function CookieConsent() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-[9999] animate-slide-up">
-      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border border-primary/10 dark:border-slate-800 rounded-3xl p-6 shadow-2xl flex flex-col gap-4 relative overflow-hidden transition-all duration-300">
+      <div className="bg-white/80 dark:bg-background-dark/80 backdrop-blur-lg border border-primary/10 dark:border-slate-800 rounded-3xl p-6 shadow-2xl flex flex-col gap-4 relative overflow-hidden transition-all duration-300">
         
         {/* Adorno brillante de fondo */}
         <div className="absolute top-0 right-0 -translate-x-1/2 -translate-y-1/2 size-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>

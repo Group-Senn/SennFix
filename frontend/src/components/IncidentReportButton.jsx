@@ -75,7 +75,7 @@ function IncidentReportButton({ reportedId, jobId, className = "" }) {
           onClick={() => setShowModal(false)}
         >
           <div
-            className="bg-white dark:bg-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4"
+            className="bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-center border-b pb-3 border-slate-200 dark:border-slate-700">

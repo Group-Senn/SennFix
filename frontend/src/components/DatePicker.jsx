@@ -104,7 +104,7 @@ function DatePicker({ value, onChange, label = 'Fecha de nacimiento' }) {
       </button>
 
       {isOpen && (
-        <div className="absolute z-50 mt-2 p-4 w-72 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-primary/10 dark:border-slate-700 transition-all transform origin-top-left scale-100">
+        <div className="absolute z-50 mt-2 p-4 w-72 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-xl shadow-xl border border-primary/10 dark:border-slate-700 transition-all transform origin-top-left scale-100">
           <div className="flex justify-between items-center mb-4 gap-1">
             <button
               type="button"

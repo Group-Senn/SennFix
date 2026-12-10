@@ -228,7 +228,7 @@ function LocationPicker({ onLocationChange, address, onAddressChange }) {
         />
         {isSearching && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted">Buscando...</span>}
         {searchResults.length > 0 && (
-          <ul className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-primary/10 dark:border-slate-700 rounded-lg shadow-lg z-[9999] max-h-60 overflow-y-auto">
+          <ul className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] border border-primary/10 dark:border-slate-700 rounded-lg shadow-lg z-[9999] max-h-60 overflow-y-auto">
             {searchResults.map(result => (
               <li
                 key={result.place_id}

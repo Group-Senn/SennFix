@@ -63,7 +63,7 @@ function ReviewForm({ professionalId, onClose, onReviewSubmit }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 w-full max-w-md shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-2xl p-6 w-full max-w-md shadow-xl" onClick={e => e.stopPropagation()}>
         <h2 className="text-xl font-bold text-primary text-center mb-4">Escribe tu reseña</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

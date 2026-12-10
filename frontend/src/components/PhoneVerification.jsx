@@ -187,7 +187,7 @@ function PhoneVerificationModal({ phoneNumber, onVerified, onClose }) {
 
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="phone-verification-title" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-feedback">
-      <div className="relative w-full max-w-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4">
+      <div className="relative w-full max-w-md bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4">
         <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
           <h3 id="phone-verification-title" className="font-display text-lg font-bold text-primary dark:text-slate-100">
             <span>Verificación por WhatsApp</span>

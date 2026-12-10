@@ -44,7 +44,7 @@ function BottomNav() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[1100] md:hidden rounded-full bg-[#022724] dark:bg-[#071311] ring-1 ring-white/10 shadow-[0_10px_28px_rgba(2,39,36,0.35)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.6)]"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[1100] md:hidden rounded-full bg-[#022724] dark:bg-background-dark ring-1 ring-white/10 shadow-[0_10px_28px_rgba(2,39,36,0.35)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.6)]"
     >
       <ul className="grid h-16 grid-cols-5 px-1.5">
         {TABS.map((tab) => {

@@ -129,7 +129,7 @@ export const NotificationProvider = ({ children }) => {
 
   const getIconClass = (type) => {
     switch (type) {
-      case 'new_message': return 'bg-blue-500/10 text-blue-600 dark:text-blue-400';
+      case 'new_message': return 'bg-blue-500/10 text-blue-700 dark:text-blue-400';
       case 'photo_verified': return 'bg-green-500/10 text-green-600 dark:text-green-400';
       case 'nearby_pro': return 'bg-amber-500/10 text-amber-600 dark:text-amber-400';
       default: return 'bg-primary/5 text-primary';
@@ -162,7 +162,7 @@ export const NotificationProvider = ({ children }) => {
         {toasts.map(toast => (
           <div
             key={toast.id}
-            className="pointer-events-auto bg-white dark:bg-slate-800 border border-outline-variant/10 dark:border-slate-700 p-4 rounded-xl shadow-2xl flex gap-3 animate-toast-in cursor-pointer hover:border-primary/20 dark:hover:border-teal-500 transition-colors"
+            className="pointer-events-auto bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] border border-outline-variant/10 dark:border-slate-700 p-4 rounded-xl shadow-2xl flex gap-3 animate-toast-in cursor-pointer hover:border-primary/20 dark:hover:border-teal-500 transition-colors"
             onClick={() => handleToastClick(toast)}
           >
             <div className={`size-8 rounded-full flex items-center justify-center shrink-0 ${getIconClass(toast.type)}`}>

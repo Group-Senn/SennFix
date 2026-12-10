@@ -324,7 +324,7 @@ function RegisterProfessionalPage() {
         </Link>
       </header>
       <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background-light dark:bg-background-dark">
-        <div className="w-full max-w-md lg:max-w-3xl p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
+        <div className="w-full max-w-md lg:max-w-3xl p-6 sm:p-8 space-y-5 bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] rounded-3xl shadow-xl shadow-primary/5 dark:shadow-black/20">
           <div className="text-center">
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-primary dark:text-slate-100">Únete como Profesional</h1>
             <p className="text-sm text-muted dark:text-slate-400 mt-2 font-medium">Crea tu perfil para que miles de clientes te encuentren.</p>
@@ -334,7 +334,7 @@ function RegisterProfessionalPage() {
           {step === 1 && (
           <div className="group/photo flex flex-col items-center pt-2">
             <label htmlFor="profileImage" className="cursor-pointer group">
-              <div className="w-24 h-24 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-muted dark:text-slate-400 ring-4 ring-primary/10 group-focus-within/photo:ring-primary dark:ring-slate-700 overflow-hidden relative">
+              <div className="w-24 h-24 rounded-full bg-slate-50 dark:bg-background-dark flex items-center justify-center text-muted dark:text-slate-400 ring-4 ring-primary/10 group-focus-within/photo:ring-primary dark:ring-slate-700 overflow-hidden relative">
                 {imagePreview ? (
                   <img src={imagePreview} alt="Vista previa" className="w-full h-full object-cover" />
                 ) : (
@@ -366,7 +366,7 @@ function RegisterProfessionalPage() {
 
             <div hidden={step !== 1} className="space-y-4">
             {/* Primero se elige el tipo: de eso dependen los nombres de los campos que siguen */}
-            <div className="p-3.5 bg-slate-50/80 dark:bg-slate-900/50 rounded-2xl border border-primary/10 dark:border-slate-700 space-y-2">
+            <div className="p-3.5 bg-slate-50/80 dark:bg-background-dark/50 rounded-2xl border border-primary/10 dark:border-slate-700 space-y-2">
               <p id="tipo-registro" className="text-xs font-bold text-primary/80 dark:text-slate-350 tracking-wider uppercase block">
                 ¿Cómo te registras?
               </p>
@@ -411,7 +411,7 @@ function RegisterProfessionalPage() {
                     value={formData.name} 
                     onChange={handleChange} 
                     required 
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                     placeholder={labels.namePlaceholder}
                   />
                 </div>
@@ -426,7 +426,7 @@ function RegisterProfessionalPage() {
                     value={formData.email} 
                     onChange={handleChange} 
                     required 
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                     placeholder="ejemplo@correo.com"
                   />
                 </div>
@@ -442,7 +442,7 @@ function RegisterProfessionalPage() {
                   value={formData.password} 
                   onChange={handleChange} 
                   required 
-                  className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                  className="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                   placeholder="••••••••"
                 />
                 <button type="button" aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-muted dark:text-slate-400 hover:text-primary dark:hover:text-slate-200 transition-colors border-none bg-transparent cursor-pointer flex items-center justify-center">
@@ -451,7 +451,7 @@ function RegisterProfessionalPage() {
               </div>
 
               {formData.password && formData.password.length > 0 && (
-                <div className="mt-2 text-xs space-y-1 bg-slate-50 dark:bg-slate-900/50 p-3.5 rounded-2xl border border-primary/5 dark:border-slate-700 animate-feedback">
+                <div className="mt-2 text-xs space-y-1 bg-slate-50 dark:bg-background-dark/50 p-3.5 rounded-2xl border border-primary/5 dark:border-slate-700 animate-feedback">
                   <p className="font-semibold text-primary/80 dark:text-slate-350 mb-1">Requisitos de la contraseña:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
                     <div className={`flex items-center gap-1.5 ${formData.password.length >= 8 ? 'text-green-600 dark:text-green-400' : 'text-red-700 dark:text-red-400'}`}>
@@ -509,7 +509,7 @@ function RegisterProfessionalPage() {
                         onChange={handleChange}
                         placeholder={labels.docPlaceholder}
                         required
-                        className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                        className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                       />
                     </div>
                     
@@ -537,7 +537,7 @@ function RegisterProfessionalPage() {
                   </div>
                   <div>
                     <label htmlFor="phone_number" className="text-xs font-bold text-primary/80 dark:text-slate-350 tracking-wider uppercase mb-1.5 block">Número de Celular <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span></label>
-                    <div className="flex rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 focus-within:ring-4 focus-within:ring-primary/10 dark:focus-within:ring-teal-500/10 focus-within:border-primary dark:focus-within:border-teal-500 transition-all overflow-hidden">
+                    <div className="flex rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 focus-within:ring-4 focus-within:ring-primary/10 dark:focus-within:ring-teal-500/10 focus-within:border-primary dark:focus-within:border-teal-500 transition-all overflow-hidden">
                       <div className="flex items-center gap-1.5 px-3 bg-slate-200/40 dark:bg-slate-700 border-r border-primary/10 text-primary dark:text-slate-100 font-bold select-none text-sm">
                         <span>🇧🇴</span>
                         <span>+591</span>
@@ -570,7 +570,7 @@ function RegisterProfessionalPage() {
                     value={formData.tutor_name} 
                     onChange={handleChange} 
                     required={isMinor} 
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                     placeholder="Nombre completo del tutor"
                   />
                 </div>
@@ -584,7 +584,7 @@ function RegisterProfessionalPage() {
                     value={formData.tutor_phone} 
                     onChange={handleChange} 
                     required={isMinor} 
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                     placeholder="7XXXXXXX"
                   />
                 </div>
@@ -611,7 +611,7 @@ function RegisterProfessionalPage() {
                       value={formData.customSpecialty} 
                       onChange={handleChange} 
                       required 
-                      className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
+                      className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200" 
                       placeholder="Ej: Instalador de paneles solares"
                     />
                   </div>
@@ -624,7 +624,7 @@ function RegisterProfessionalPage() {
                     onChange={handleChange} 
                     required 
                     rows="4" 
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                     placeholder="Describe tu experiencia, qué te hace diferente, etc."
                   ></textarea>
                 </div>
@@ -635,7 +635,7 @@ function RegisterProfessionalPage() {
                     value={formData.services_offered} 
                     onChange={handleChange} 
                     rows="3" 
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                     placeholder="Ej: Instalaciones eléctricas, mantenimiento de jardines, etc."
                   ></textarea>
                 </div>
@@ -648,7 +648,7 @@ function RegisterProfessionalPage() {
                       name="hashtags"
                       value={formData.hashtags}
                       onChange={handleChange}
-                      className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                      className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                       placeholder="ej: #carpinteriaFina #reparacionNeveras"
                     />
                   </div>
@@ -658,7 +658,7 @@ function RegisterProfessionalPage() {
                   <label htmlFor="felcc_rejap" className="text-xs font-bold text-primary/85 dark:text-slate-350 block mb-1">Certificado FELCC/REJAP (Opcional)</label>
                   <input id="felcc_rejap" type="file" name="felcc_rejap" onChange={handleFelccRejapChange} accept=".pdf,.jpg,.jpeg,.png" className="w-full text-xs text-primary/80 dark:text-slate-200 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-primary/10 dark:file:bg-white/10 file:text-primary dark:file:text-white hover:file:bg-primary/20 dark:hover:file:bg-white/20 transition-all cursor-pointer" />
                 </div>
-                <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-primary/5 dark:border-slate-750">
+                <div className="flex items-center gap-3 p-3 bg-slate-50 dark:bg-background-dark/40 rounded-2xl border border-primary/5 dark:border-slate-750">
                   <input type="checkbox" name="has_store" id="has_store" checked={formData.has_store} onChange={handleChange} className="size-5 rounded text-primary focus:ring-primary" />
                   <label htmlFor="has_store" className="text-sm font-bold text-primary/80 dark:text-slate-250">Tengo una tienda o local físico</label>
                 </div>
@@ -684,11 +684,11 @@ function RegisterProfessionalPage() {
                     onChange={handleChange}
                     min="1"
                     max="50"
-                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-slate-900/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
+                    className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 dark:bg-background-dark/50 border border-primary/10 dark:border-slate-700 text-primary dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-teal-500 focus:ring-4 focus:ring-primary/10 dark:focus:ring-teal-500/10 focus:outline-none transition-all duration-200"
                   />
                   <span className="text-xs text-muted dark:text-slate-400 block mt-1">Ej: 10 (km)</span>
                 </div>
-            <div className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900/40 rounded-2xl border border-primary/5 dark:border-slate-750">
+            <div className="flex items-start gap-3 p-3 bg-slate-50 dark:bg-background-dark/40 rounded-2xl border border-primary/5 dark:border-slate-750">
               <input type="checkbox" name="legal_accepted" id="legal_accepted" checked={formData.legal_accepted} onChange={handleChange} required className="size-5 rounded text-primary focus:ring-primary mt-0.5 shrink-0" />
               <label htmlFor="legal_accepted" className="text-sm text-primary/70 dark:text-slate-350">
                 He leído y acepto la{' '}
@@ -755,7 +755,7 @@ function RegisterProfessionalPage() {
           onClick={() => setShowTermsModal(false)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
@@ -836,7 +836,7 @@ function RegisterProfessionalPage() {
           onClick={() => setShowPrivacyModal(false)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
@@ -916,7 +916,7 @@ function RegisterProfessionalPage() {
           onClick={() => setShowConditionsModal(false)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
+            className="relative w-full max-w-2xl max-h-[85vh] bg-white dark:bg-slate-800 dark:ring-1 dark:ring-white/[0.06] text-slate-800 dark:text-slate-100 p-6 rounded-2xl shadow-2xl flex flex-col space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b pb-3 border-slate-200 dark:border-slate-700">
