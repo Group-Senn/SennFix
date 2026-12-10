@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
@@ -89,6 +90,7 @@ function readCachedLocation() {
 }
 
 function NearbyPage() {
+  usePageTitle('Profesionales cerca de ti');
   const [userLocation, setUserLocation] = useState(readCachedLocation);
   // 'near': quienes cubren tu ubicación · 'city': todos los activos de Santa Cruz
   const [mode, setMode] = useState(() => (readCachedLocation() ? 'near' : 'pending'));

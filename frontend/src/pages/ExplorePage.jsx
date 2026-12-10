@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useFeedback } from '../context/feedbackContext';
+import { usePageTitle } from '../utils/usePageTitle';
 import EmptyState from '../components/EmptyState';
 import PullToRefresh from '../components/PullToRefresh';
 import { flushSync } from 'react-dom';
@@ -13,6 +15,8 @@ import ExploreUploadDialog from '../components/ExploreUploadDialog';
 
 // Explorar: un mosaico de trabajos reales para descubrir profesionales (como la lupa de Instagram)
 function ExplorePage() {
+  const { showToast } = useFeedback();
+  usePageTitle('Explorar trabajos');
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -105,16 +109,22 @@ function ExplorePage() {
       navigate('/login', { state: { from: location } });
       return;
     }
+    // Instantáneo: el corazón cambia al tocarlo y se corrige con la respuesta del servidor (o vuelve atrás si falla)
+    const before = { likes_count: post.likes_count || 0, liked_by_me: Boolean(post.liked_by_me) };
+    const update = (fields) => setPosts(prev => prev.map(p => (p.id === post.id ? { ...p, ...fields } : p)));
+    update({ liked_by_me: !before.liked_by_me, likes_count: Math.max(0, before.likes_count + (before.liked_by_me ? -1 : 1)) });
     try {
       const response = await fetch(`${window.API_URL}/api/explore/posts/${post.id}/like`, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
       });
-      if (!response.ok) return;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
-      setPosts(prev => prev.map(p => (p.id === post.id ? { ...p, likes_count: data.likes_count, liked_by_me: data.liked } : p)));
+      update({ likes_count: data.likes_count, liked_by_me: data.liked });
     } catch (err) {
       console.error('Error al dar me gusta:', err);
+      update(before);
+      showToast('No pudimos guardar tu me gusta. Inténtalo de nuevo.');
     }
   };
 

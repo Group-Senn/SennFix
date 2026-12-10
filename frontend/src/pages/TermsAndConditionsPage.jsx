@@ -1,7 +1,9 @@
 import React from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { useNavigate } from 'react-router-dom';
 
 function TermsAndConditionsPage() {
+  usePageTitle('Términos y condiciones');
   const navigate = useNavigate();
 
   const handleBack = () => {

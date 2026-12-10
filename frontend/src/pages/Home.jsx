@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import NotificationBell from '../components/NotificationBell';
 import MapButton from '../components/MapButton';
 import PullToRefresh from '../components/PullToRefresh';
@@ -19,6 +20,7 @@ import letra from '../assets/letra.svg';
 import letraDark from '../assets/letraDark.svg';
 
 function Home() {
+  usePageTitle('Inicio');
   const { user, logout } = useAuth();
   const { showToast } = useFeedback();
   const navigate = useNavigate();

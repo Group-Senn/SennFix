@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { Link } from 'react-router-dom';
 import ColdStartNote from '../components/ColdStartNote';
 
@@ -18,6 +19,7 @@ function readCache() {
 const normalize = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 function AllServices() {
+  usePageTitle('Todos los oficios');
   const [services, setServices] = useState(() => readCache() || []);
   const [loading, setLoading] = useState(() => !readCache());
   const [error, setError] = useState(false);

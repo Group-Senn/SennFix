@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 import { useAuth } from '../context/AuthContext';
@@ -6,6 +7,7 @@ import logoNav from '../assets/logoNav.svg';
 import logoNavDark from '../assets/logoNavDark.svg';
 
 function LoginPage() {
+  usePageTitle('Iniciar sesión');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);

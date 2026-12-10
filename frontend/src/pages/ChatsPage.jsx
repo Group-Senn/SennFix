@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import EmptyState from '../components/EmptyState';
 import PullToRefresh from '../components/PullToRefresh';
 import { Link } from 'react-router-dom';
 import { getAbsoluteImageUrl, handleImageError } from '../utils/imageHelper';
 
 function ChatsPage() {
+  usePageTitle('Chats');
   const [conversations, setConversations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

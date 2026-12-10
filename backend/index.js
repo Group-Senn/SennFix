@@ -2071,6 +2071,12 @@ app.put('/api/admin/posts/:id/verify', adminMiddleware, async (req, res) => {
 
 // Endpoint para registrar un nuevo usuario (Cliente)
 app.post('/api/register', registerLimiter, async (req, res) => {
+  // Trampa para robots: el campo "website" está oculto para las personas. Si llega completado se
+  // responde como si el registro hubiera salido bien, sin crear nada, para no darle pistas al robot.
+  if (req.body?.website) {
+    console.warn('Registro bloqueado por la trampa antirrobots');
+    return res.status(201).json({ message: 'Usuario registrado con éxito.' });
+  }
   const { name, email, password, birth_date, identity_card, phone_verification_token } = req.body;
   // Seguridad: el tipo de usuario NUNCA se toma del cliente (evita registrarse como 'admin').
   // Los profesionales se registran por /api/register-professional.
@@ -2156,6 +2162,12 @@ app.post('/api/register-professional', registerLimiter, upload.fields([
   { name: 'felcc_rejap', maxCount: 1 },
   { name: 'academic_certificate', maxCount: 1 }
 ]), async (req, res) => {
+  // Trampa para robots: el campo "website" está oculto para las personas. Si llega completado se
+  // responde como si el registro hubiera salido bien, sin crear nada, para no darle pistas al robot.
+  if (req.body?.website) {
+    console.warn('Registro bloqueado por la trampa antirrobots');
+    return res.status(201).json({ message: 'Usuario registrado con éxito.' });
+  }
   const {
     name, email, password, specialty, bio, identity_card, birth_date,
     services_offered, has_store, store_address, latitude, longitude,

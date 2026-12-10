@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import EmptyState from '../components/EmptyState';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -503,6 +504,7 @@ function GuestPrompt() {
 
 // Componente principal que decide qué vista mostrar
 function MyProfilePage() {
+  usePageTitle('Mi perfil');
   const { isAuthenticated, user, login, logout } = useAuth();
 
   return isAuthenticated && user ? <UserDashboard user={user} login={login} logout={logout} /> : <GuestPrompt />;

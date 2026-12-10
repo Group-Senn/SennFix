@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import EmptyState from '../components/EmptyState';
 import { Link, useParams } from 'react-router-dom';
 import CredentialResults from '../components/CredentialResults';
@@ -6,6 +7,7 @@ import CredentialResults from '../components/CredentialResults';
 function ProfessionalsByCategoryPage() {
   const params = useParams();
   const categoryName = params['*'] || '';
+  usePageTitle(categoryName ? `${categoryName} en Santa Cruz` : 'Oficios');
   const [professionals, setProfessionals] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);

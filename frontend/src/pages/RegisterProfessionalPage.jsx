@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import HoneypotField from '../components/HoneypotField';
+import { usePageTitle } from '../utils/usePageTitle';
 import { Link, useNavigate } from 'react-router-dom';
 import LocationPicker from '../components/LocationPicker';
 import SpecialtyCombobox from '../components/SpecialtyCombobox';
@@ -11,6 +13,8 @@ import { validatePassword, EMAIL_REGEX, birthDateError } from '../utils/validati
 const STEP_TITLES = ['Tu cuenta', 'Tu identidad', 'Tu oficio'];
 
 function RegisterProfessionalPage() {
+  const honeypotRef = useRef(null);
+  usePageTitle('Regístrate como profesional');
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showConditionsModal, setShowConditionsModal] = useState(false);
@@ -256,6 +260,7 @@ function RegisterProfessionalPage() {
 
     submissionData.append('is_company', isCompany ? 'true' : 'false');
     if (phoneVerificationToken) submissionData.append('phone_verification_token', phoneVerificationToken);
+    submissionData.append('website', honeypotRef.current?.value || '');
 
     for (const key in formData) {
       if (key === 'phone_number') {
@@ -346,6 +351,7 @@ function RegisterProfessionalPage() {
           )}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <HoneypotField inputRef={honeypotRef} />
             <div className="space-y-2">
               <h2 ref={headingRef} tabIndex={-1} className="font-display text-xl font-extrabold text-primary dark:text-white focus:outline-none">
                 <span className="text-sm font-bold text-muted dark:text-slate-400 block">Paso {step} de {STEP_TITLES.length}</span>

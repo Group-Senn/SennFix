@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import HoneypotField from '../components/HoneypotField';
+import { usePageTitle } from '../utils/usePageTitle';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import DatePicker from '../components/DatePicker';
 import PhoneVerification from '../components/PhoneVerification';
@@ -7,6 +9,8 @@ import logoNav from '../assets/logoNav.svg';
 import logoNavDark from '../assets/logoNavDark.svg';
 
 function RegisterPage() {
+  const honeypotRef = useRef(null);
+  usePageTitle('Crear cuenta');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -79,7 +83,8 @@ function RegisterPage() {
           birth_date: birthDate, 
           identity_card: identityCard || null, 
           user_type: userType,
-          phone_verification_token: phoneVerificationToken
+          phone_verification_token: phoneVerificationToken,
+          website: honeypotRef.current?.value || ''
         }),
       });
 
@@ -118,6 +123,7 @@ function RegisterPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <HoneypotField inputRef={honeypotRef} />
             <div>
               <label htmlFor="reg-name" className="text-xs font-bold text-primary/80 dark:text-slate-350 tracking-wider uppercase mb-1.5 block">Nombre completo <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span></label>
               <div className="relative">

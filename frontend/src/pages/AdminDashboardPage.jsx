@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useFeedback } from '../context/feedbackContext';
@@ -38,6 +39,7 @@ const goldIcon = new L.Icon({
 });
 
 function AdminDashboardPage() {
+  usePageTitle('Panel de administración');
   const { user, token, login, logout } = useAuth();
   const { showToast, confirm } = useFeedback();
   const navigate = useNavigate();

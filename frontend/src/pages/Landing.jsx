@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { Link } from 'react-router-dom';
 import logoNav from '../assets/logoNav.svg';
 import logoNavDark from '../assets/logoNavDark.svg';
@@ -16,6 +17,7 @@ const STEPS = [
 ];
 
 function Landing() {
+  usePageTitle(null); // título general de SENN Fix
   const [professionals, setProfessionals] = useState(null);
 
   useEffect(() => {

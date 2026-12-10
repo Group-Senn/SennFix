@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import EmptyState from '../components/EmptyState';
 import { Link, useSearchParams } from 'react-router-dom';
 import SearchBar from '../components/SearchBar';
@@ -22,6 +23,7 @@ function TradeLink({ name, icon, label }) {
 function SearchResults() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
+  usePageTitle(query ? `Resultados para «${query}»` : 'Buscar');
   const [results, setResults] = useState({ professionals: [], services: [], recommendations: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);

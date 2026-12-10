@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -41,6 +42,7 @@ function Profile() {
   const navigate = useNavigate();
   const location = useLocation();
   const [professional, setProfessional] = useState(null);
+  usePageTitle(professional ? `${professional.name}, ${professional.specialty}` : null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [reviews, setReviews] = useState([]);

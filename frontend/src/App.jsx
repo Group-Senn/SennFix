@@ -11,6 +11,7 @@ import Landing from './pages/Landing';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ExplorePage from './pages/ExplorePage';
+import NotFoundPage from './pages/NotFoundPage';
 import RegisterProfessionalPage from './pages/RegisterProfessionalPage';
 import NearbyPage from './pages/NearbyPage';
 import EditProfessionalPage from './pages/EditProfessionalPage';
@@ -143,6 +144,7 @@ function App() {
 
           {/* Rutas Públicas (por ahora) */}
           <Route path="/explore" element={<ExplorePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
       {showNav && <BottomNav />}

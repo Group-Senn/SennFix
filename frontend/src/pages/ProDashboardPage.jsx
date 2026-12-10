@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { usePageTitle } from '../utils/usePageTitle';
 import { useCountUp } from '../utils/useCountUp';
 import EmptyState from '../components/EmptyState';
 import { Link } from 'react-router-dom';
@@ -25,6 +26,7 @@ function Stat({ icon, value, label, hint, format = (n) => Math.round(n) }) {
 
 // Panel del profesional: cómo le va en SENN Fix (reemplaza al mapa, que es una herramienta para clientes)
 function ProDashboardPage() {
+  usePageTitle('Mi panel');
   const { user } = useAuth();
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
