@@ -768,26 +768,26 @@ function AdminDashboardPage() {
           
           <div className="hidden md:flex items-center text-on-surface-variant dark:text-slate-350 font-semibold text-sm">
             <span className="material-symbols-outlined mr-2 text-primary dark:text-teal-400">dashboard</span>
-            <span>Panel Administrativo</span>
+            <span>Panel de administración</span>
             <span className="mx-2">/</span>
-            <span className="text-primary dark:text-teal-400 font-bold capitalize">
+            <span className="text-primary dark:text-teal-400 font-bold">
               {activeTab === 'stats' 
-                ? 'Dashboard de Estadísticas' 
+                ? 'Estadísticas' 
                 : activeTab === 'verifications' 
-                ? 'Aprobación de Cuentas' 
+                ? 'Aprobación de cuentas' 
                 : activeTab === 'portfolio-verifications'
-                ? 'Aprobación de Galería de Fotos'
+                ? 'Aprobación de fotos de trabajos'
                 : activeTab === 'explore-verifications'
-                ? 'Aprobación de Publicaciones'
+                ? 'Aprobación de publicaciones'
                 : activeTab === 'complaints' 
-                ? 'Reclamos de Soporte' 
+                ? 'Reclamos de soporte' 
                 : activeTab === 'security-alerts'
-                ? 'Alertas de Seguridad'
+                ? 'Alertas de seguridad'
                 : activeTab === 'chat' 
-                ? 'Mensajería Central' 
+                ? 'Mensajería central' 
                 : activeTab === 'profile'
-                ? 'Mi perfil Admin'
-                : 'Logs de Trabajos'}
+                ? 'Mi perfil de administrador'
+                : 'Registro de trabajos'}
             </span>
           </div>
         </header>

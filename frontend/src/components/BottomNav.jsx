@@ -4,8 +4,8 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
 
-// Barra de pestañas al estilo WhatsApp/TikTok: sólida de borde a borde, y la pestaña activa
-// se distingue solo porque su ícono se rellena y se ilumina. Esquinas e íconos redondeados para que no se vea plana
+// Barra de pestañas en píldora flotante (como el dock de escritorio): la pestaña activa se ilumina
+// sobre una píldora de verde más oscuro que envuelve ícono y nombre
 const CLIENT_TABS = [
   { to: '/home', icon: 'home', text: 'Inicio' },
   { to: '/explore', icon: 'explore', text: 'Explorar' },
@@ -44,9 +44,9 @@ function BottomNav() {
   return (
     <nav
       aria-label="Navegación principal"
-      className="fixed inset-x-0 bottom-0 z-[1100] md:hidden rounded-t-[28px] bg-[#022724] dark:bg-[#071311] ring-1 ring-white/10 shadow-[0_-8px_24px_rgba(2,39,36,0.25)] dark:shadow-[0_-8px_24px_rgba(0,0,0,0.6)] pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[1100] md:hidden rounded-full bg-[#022724] dark:bg-[#071311] ring-1 ring-white/10 shadow-[0_10px_28px_rgba(2,39,36,0.35)] dark:shadow-[0_10px_28px_rgba(0,0,0,0.6)]"
     >
-      <ul className="grid h-[68px] grid-cols-5 px-2">
+      <ul className="grid h-16 grid-cols-5 px-1.5">
         {TABS.map((tab) => {
           const badge = tab.to === '/chats' ? unreadChats : 0;
           return (
@@ -56,21 +56,21 @@ function BottomNav() {
                 viewTransition
                 aria-label={badge > 0 ? `${tab.text}, ${badge} sin leer` : tab.text}
                 onClick={tapFeedback}
-                className="group flex h-full flex-col items-center justify-center gap-1"
+                className="group flex h-full items-center justify-center"
               >
                 {({ isActive }) => (
-                  <>
-                    {/* Activa: el ícono se asienta sobre una sombra de verde más oscuro que la barra */}
-                    <span className={`relative flex h-8 w-14 items-center justify-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${isActive ? 'bg-black/35 shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)]' : 'bg-transparent'}`}>
+                  // Activa: ícono y nombre juntos sobre una píldora de verde más oscuro que la barra
+                  <span className={`flex h-[3.25rem] w-full flex-col items-center justify-center gap-0.5 rounded-full transition-[background-color,transform] duration-200 group-active:scale-90 ${isActive ? 'bg-black/35 shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)]' : 'bg-transparent'}`}>
+                    <span className="relative">
                       <span
-                        className={`material-symbols-rounded block text-[28px] transition-colors ${isActive ? 'text-white animate-nav-pop' : 'text-white/55'}`}
+                        className={`material-symbols-rounded block text-[26px] leading-none transition-colors ${isActive ? 'text-white animate-nav-pop' : 'text-white/55'}`}
                         aria-hidden="true"
                         style={{ fontVariationSettings: `'FILL' ${isActive ? 1 : 0}, 'wght' ${isActive ? 600 : 400}` }}
                       >
                         {tab.icon}
                       </span>
                       {badge > 0 && (
-                        <span className="absolute right-1.5 -top-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-xs font-bold leading-[18px] text-center ring-2 ring-[#022724] dark:ring-[#071311]">
+                        <span className="absolute -right-3 -top-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-xs font-bold leading-[18px] text-center ring-2 ring-[#022724] dark:ring-[#071311]">
                           {badge > 9 ? '9+' : badge}
                         </span>
                       )}
@@ -79,7 +79,7 @@ function BottomNav() {
                     <span aria-hidden="true" className={`text-xs leading-none transition-colors ${isActive ? 'font-bold text-white' : 'font-medium text-white/55'}`}>
                       {tab.text}
                     </span>
-                  </>
+                  </span>
                 )}
               </NavLink>
             </li>

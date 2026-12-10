@@ -21,7 +21,6 @@ function DesktopHeader() {
   const location = useLocation();
   const showSearch = !['/home', '/search'].includes(location.pathname);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [locationName, setLocationName] = useState(() => localStorage.getItem('locationName') || 'Buscando ubicación...');
   const menuRef = useRef(null);
 
   const handleLogout = () => {
@@ -63,42 +62,6 @@ function DesktopHeader() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  useEffect(() => {
-    if (!isAuthenticated) return;
-
-    const cached = localStorage.getItem('locationName');
-    if (cached) {
-      setLocationName(cached);
-      return;
-    }
-
-    // Este encabezado también se monta en celular (oculto): nunca pide permiso, solo usa la ubicación si ya está autorizada
-    const locate = () => navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        const { latitude, longitude } = position.coords;
-        try {
-          const geoResponse = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=es`);
-          const geoData = await geoResponse.json();
-          const city = geoData.address.city || geoData.address.town || geoData.address.state;
-          const country = geoData.address.country;
-          const name = `${city}, ${country}`;
-          setLocationName(name);
-          localStorage.setItem('locationName', name);
-        } catch (error) {
-          console.error("Error in reverse geocoding header:", error);
-          setLocationName('Ubicación no disponible');
-        }
-      },
-      (error) => {
-        console.error("Error getting location in header:", error);
-        setLocationName('Ubicación no permitida');
-      },
-      { enableHighAccuracy: false, timeout: 7000, maximumAge: 300000 }
-    );
-    navigator.permissions?.query({ name: 'geolocation' })
-      .then(status => { if (status.state === 'granted') locate(); })
-      .catch(() => {});
-  }, [isAuthenticated]);
 
   const navItems = [
     { to: '/home', text: 'Inicio', icon: 'home' },
@@ -185,17 +148,12 @@ function DesktopHeader() {
       {/* Right Controls */}
       <div className="flex items-center gap-4">
         {showSearch && (
-          <div className="hidden lg:block w-48 xl:w-44 2xl:w-60">
+          <div className="hidden lg:block w-48 min-w-[9rem] shrink xl:w-44 2xl:w-60">
             <SearchBar compact />
           </div>
         )}
         {isAuthenticated ? (
           <>
-            {/* Location Display */}
-            <div className="hidden 2xl:flex items-center gap-1 text-xs text-muted dark:text-slate-400 font-semibold max-w-[150px] mr-1">
-              <span className="material-symbols-outlined !text-[14px] shrink-0 text-primary dark:text-teal-400">location_on</span>
-              <span className="truncate" title={locationName}>{locationName}</span>
-            </div>
 
             <NotificationBell />
           </>
@@ -305,7 +263,7 @@ function DesktopHeader() {
                 account_circle
               </span>
             )}
-            <div className="hidden 2xl:flex flex-col max-w-[170px] [&>*]:truncate">
+            <div className="hidden min-[1800px]:flex flex-col max-w-[170px] [&>*]:truncate">
               <span className="text-xs font-bold text-primary dark:text-slate-100 leading-tight">
                 {user?.name}
               </span>
