@@ -222,7 +222,6 @@ function ExplorePage() {
         <ExplorePostDialog
           post={selectedPost}
           isOwn={String(user?.id) === String(selectedPost.professional_id)}
-          canLike={isAuthenticated}
           chatError={chatError}
           onClose={closePost}
           onLike={handleLike}

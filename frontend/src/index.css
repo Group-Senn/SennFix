@@ -561,6 +561,54 @@ html.native [role="button"] {
   }
 }
 
+/* ---- Botón "Me gusta" ----
+   From Uiverse.io by Priyanshu02020 - https://uiverse.io/Priyanshu02020/popular-puma-87
+   MIT License, Copyright (c) Priyanshu02020
+   Adaptado a SENN Fix: texto en español, modo claro y oscuro, y el número sube o baja con una
+   animación al dar o quitar el me gusta. */
+@keyframes countUp { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes countDown { from { transform: translateY(-110%); } to { transform: translateY(0); } }
+.count-roll { display: inline-block; animation: countUp 0.35s cubic-bezier(0.2, 0, 0, 1); }
+.count-roll[data-dir="down"] { animation-name: countDown; }
+@keyframes likeEnlarge { 0% { transform: scale(0.5); } 100% { transform: scale(1.2); } }
+
+/* Variante "corazon": corazón gris que se pinta de rojo y crece; el número sube en su casilla */
+.like-b {
+  display: inline-flex;
+  align-items: stretch;
+  height: 2.75rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  padding: 0;
+  color: #17201D;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+.like-b:active { transform: scale(0.96); }
+.like-b__main { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.9rem; font-size: 0.9375rem; }
+.like-b svg { width: 1.5rem; height: 1.5rem; fill: #94a3b8; transition: fill 0.2s ease-out; }
+.like-b[aria-pressed="true"] svg { fill: #e11d48; animation: likeEnlarge 0.2s ease-out; transform: scale(1.1); }
+.like-b__count {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  overflow: hidden;
+  border-left: 2px solid #e2e8f0;
+  color: #64748b;
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+.like-b[aria-pressed="true"] .like-b__count { color: #e11d48; }
+.dark .like-b { background: #1d1d1d; border-color: #333; color: #fcfcfc; box-shadow: inset -2px -2px 5px rgba(255, 255, 255, 0.06), 4px 4px 10px rgba(0, 0, 0, 0.4); }
+.dark .like-b svg { fill: #505050; }
+.dark .like-b__count { border-left-color: #4e4e4e; color: #a3a3a3; }
+.dark .like-b[aria-pressed="true"] svg,
+.dark .like-b[aria-pressed="true"] .like-b__count { fill: #fc4e4e; color: #fc4e4e; }
+
 /* Pestaña recién elegida: se encoge y rebota (respuesta exagerada y rápida al toque) */
 @keyframes navPop {
   0% { transform: scale(0.7); }

@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import LikeButton from './LikeButton';
 import { useSheetDrag } from '../utils/useSheetDrag';
 import { tapFeedback } from '../utils/native';
 import { Link } from 'react-router-dom';
@@ -13,10 +14,9 @@ const relativeTime = (iso) => {
 };
 
 // Ficha de una publicación: quién la hizo, qué trabajo es, me gusta y cómo contactarle
-function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, onChat }) {
+function ExplorePostDialog({ post, isOwn, chatError, onClose, onLike, onChat }) {
   const closeRef = useRef(null);
   // Cada me gusta nuevo lanza un "+1" (la clave distinta reinicia la animación)
-  const [plusOnes, setPlusOnes] = useState(0);
   const { panelRef, dragProps } = useSheetDrag(onClose);
 
   useEffect(() => {
@@ -97,36 +97,10 @@ function ExplorePostDialog({ post, isOwn, canLike, chatError, onClose, onLike, o
 
           {post.description && <p className="mt-4 whitespace-pre-line leading-relaxed text-ink dark:text-slate-300">{post.description}</p>}
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <button
-              onClick={() => {
-                tapFeedback();
-                if (canLike && !post.liked_by_me) setPlusOnes(n => n + 1);
-                onLike(post);
-              }}
-              aria-pressed={Boolean(post.liked_by_me)}
-              className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-bold cursor-pointer ${post.liked_by_me
-                ? 'border-red-700 bg-red-50 text-red-700 dark:border-red-400 dark:bg-red-950/40 dark:text-red-300'
-                : 'border-slate-300 bg-white text-ink dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'}`}
-            >
-              <span
-                key={post.liked_by_me ? 'si' : 'no'}
-                className={`material-symbols-outlined text-xl ${post.liked_by_me ? 'animate-nav-pop' : ''}`}
-                aria-hidden="true"
-                style={{ fontVariationSettings: `'FILL' ${post.liked_by_me ? 1 : 0}` }}
-              >
-                favorite
-              </span>
-              Me gusta
-              {plusOnes > 0 && (
-                <span key={plusOnes} aria-hidden="true" className="animate-plus-one pointer-events-none absolute -top-3 left-3 text-base font-extrabold text-red-600 dark:text-red-400">
-                  +1
-                </span>
-              )}
-            </button>
-            <span className="text-sm text-muted dark:text-slate-400" role="status">
-              {likes === 0 ? 'Sé la primera persona en dar me gusta' : `${likes} me gusta`}
-            </span>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <LikeButton liked={post.liked_by_me} count={likes} onClick={() => { tapFeedback(); onLike(post); }} />
+            {likes === 0 && <span className="text-sm text-muted dark:text-slate-400">Sé la primera persona en dar me gusta</span>}
+            <span className="sr-only" role="status">{`${likes} me gusta`}</span>
           </div>
 
           <div className="mt-auto flex flex-col gap-2 pt-6 sm:flex-row">
