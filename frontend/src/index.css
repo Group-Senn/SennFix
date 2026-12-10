@@ -716,6 +716,45 @@ html.native [role="button"] {
 .mapbtn:active + .mapbtn-pin { background-color: var(--btn-color); border-radius: 50% 50% 0 50%; transform: rotateZ(45deg); transition-duration: calc(var(--transition-dur) * 0.5); }
 .mapbtn:active ~ .mapbtn-map { transform: perspective(95px) rotateX(35deg) scaleX(0.85); opacity: 1; transition-duration: calc(var(--transition-dur) * 0.5); }
 
+/* ---- Campana de notificaciones ----
+   From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/tricky-bullfrog-41
+   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+   Adaptada a SENN Fix: verde Monte (menta en modo oscuro), tamaño del encabezado, y la campana
+   también suena sola cuando llega una notificación nueva (clase bell-btn__icon--ring). */
+.bell-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background-color: #043F3B;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.13);
+  cursor: pointer;
+  transition-duration: 0.3s;
+}
+.bell-btn:hover { background-color: #0a5a54; }
+.bell-btn:active { transform: scale(0.8); }
+.bell-btn:focus-visible { outline: 2px solid #043F3B; outline-offset: 3px; }
+.bell-btn__icon { width: 1.05rem; }
+.bell-btn__icon path { fill: #fff; }
+.dark .bell-btn { background-color: #2dd4bf; }
+.dark .bell-btn:hover { background-color: #5eead4; }
+.dark .bell-btn__icon path { fill: #0F1614; }
+.dark .bell-btn:focus-visible { outline-color: #2dd4bf; }
+@keyframes bellRing {
+  0%, 100% { transform-origin: top; }
+  15% { transform: rotateZ(10deg); }
+  30% { transform: rotateZ(-10deg); }
+  45% { transform: rotateZ(5deg); }
+  60% { transform: rotateZ(-5deg); }
+  75% { transform: rotateZ(2deg); }
+}
+.bell-btn:hover .bell-btn__icon,
+.bell-btn__icon--ring { animation: bellRing 0.9s both; transform-origin: top; }
+
 /* Pestaña recién elegida: se encoge y rebota (respuesta exagerada y rápida al toque) */
 @keyframes navPop {
   0% { transform: scale(0.7); }
