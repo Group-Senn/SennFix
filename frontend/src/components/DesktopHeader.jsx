@@ -108,7 +108,7 @@ function DesktopHeader() {
       <nav aria-label="Navegación principal" className="relative flex shrink-0 rounded-full bg-primary p-1 ring-1 ring-white/10 shadow-[0_6px_18px_rgba(4,63,59,0.25)]">
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-y-1 left-1 w-12 xl:w-24 2xl:w-[6.5rem] rounded-full bg-casco transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${activeIndex >= 0 ? 'opacity-100' : 'opacity-0'}`}
+          className={`pointer-events-none absolute inset-y-1 left-1 w-12 xl:w-24 2xl:w-[6.5rem] rounded-full bg-black/35 shadow-[inset_0_2px_6px_rgba(0,0,0,0.45)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${activeIndex >= 0 ? 'opacity-100' : 'opacity-0'}`}
           style={{ transform: `translateX(${Math.max(activeIndex, 0) * 100}%)` }}
         />
         {navItems.map((item) => (
@@ -120,7 +120,7 @@ function DesktopHeader() {
             aria-label={item.badge > 0 ? `${item.text}, ${item.badge} sin leer` : item.text}
             className={({ isActive }) =>
               `relative flex h-10 w-12 xl:w-24 2xl:w-[6.5rem] items-center justify-center gap-1.5 rounded-full text-sm transition-[color,transform] duration-150 active:scale-95 ${
-                isActive ? 'font-extrabold text-primary' : 'font-semibold text-white/80 hover:text-white'
+                isActive ? 'font-extrabold text-white' : 'font-semibold text-white/70 hover:text-white'
               }`
             }
           >
