@@ -68,4 +68,23 @@ async function watermarkAndSave(fileBuffer, filenamePrefix) {
   return `private_uploads/${filename}`;
 }
 
-export { watermarkAndSave };
+// Fotos públicas (trabajos, perfiles, reseñas): nadie las muestra a más de ~1280 px, así que se guardan
+// reducidas y en WebP. Respeta la orientación de la cámara (EXIF) y descarta los metadatos, incluida la ubicación GPS.
+// Si el archivo no es una imagen que sharp entienda, se devuelve tal cual.
+const MAX_PUBLIC_SIDE = 1280;
+async function shrinkPublicImage(buffer, mimetype) {
+  if (!/^image\/(jpeg|png|webp|heic|heif|avif|tiff)$/i.test(mimetype || '')) return null;
+  try {
+    const out = await sharp(buffer)
+      .rotate()
+      .resize({ width: MAX_PUBLIC_SIDE, height: MAX_PUBLIC_SIDE, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toBuffer();
+    return { buffer: out, ext: '.webp', mimetype: 'image/webp' };
+  } catch (err) {
+    console.warn('No se pudo reducir la imagen, se guarda la original:', err.message);
+    return null;
+  }
+}
+
+export { watermarkAndSave, shrinkPublicImage, MAX_PUBLIC_SIDE };

@@ -7,7 +7,7 @@ import path from 'path';
 import fs from 'fs';
 import 'dotenv/config';
 import db from './db.js';
-import { watermarkAndSave } from './imageService.js';
+import { watermarkAndSave, shrinkPublicImage } from './imageService.js';
 import { containsBlacklistedWords, validatePassword, validateBirthDate, blacklistError } from './validationService.js';
 import { startGoldSealCron } from './cronService.js';
 import { fileURLToPath } from 'url';
@@ -138,7 +138,10 @@ import { uploadToS3, deleteFromS3, getFromS3, BUCKET_NAME, PRIVATE_BUCKET_NAME }
 
 // Wrappers para manejo persistente de imágenes/documentos en S3
 async function saveUploadedFile(file, prefix, isPrivate = false) {
-  const filename = `${prefix}-${Date.now()}${path.extname(file.originalname)}`;
+  // Las imágenes públicas se guardan reducidas; los documentos privados (C.I., permisos) quedan intactos
+  const shrunk = isPrivate ? null : await shrinkPublicImage(file.buffer, file.mimetype);
+  if (shrunk) file = { ...file, buffer: shrunk.buffer, mimetype: shrunk.mimetype };
+  const filename = `${prefix}-${Date.now()}${shrunk ? shrunk.ext : path.extname(file.originalname)}`;
   
   // 1. Subir a S3/R2 si está configurado
   if (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) {
