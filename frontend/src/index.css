@@ -819,3 +819,71 @@ html.dark[data-scrolled] .app-header {
   .app-header, header.sticky { background-color: #F4F6F3 !important; }
   .dark .app-header, .dark header.sticky { background-color: #082522 !important; }
 }
+
+/* --- Del esqueleto al contenido: lo que llega reemplaza al gris con un fundido corto.
+   "backwards" solo aplica el estado inicial: al terminar no pisa los transform propios (active:scale) --- */
+@keyframes contentIn {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.content-in { animation: contentIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+/* --- Campos con error: borde rojo y un temblor corto. :user-invalid es la validación del navegador
+   (solo después de que la persona tocó el campo); aria-invalid, la validación propia --- */
+@keyframes fieldShake {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+form :is(input, select, textarea):user-invalid,
+form [aria-invalid="true"] {
+  border-color: #CC2B25 !important;
+  box-shadow: 0 0 0 3px rgb(204 43 37 / 0.15);
+  animation: fieldShake 0.35s ease-in-out;
+}
+.dark form :is(input, select, textarea):user-invalid,
+.dark form [aria-invalid="true"] {
+  border-color: #F07A70 !important;
+  box-shadow: 0 0 0 3px rgb(240 122 112 / 0.2);
+}
+form [role="alert"].animate-feedback { animation: slideDownBounce 0.3s ease-out, fieldShake 0.35s ease-in-out 0.3s; }
+
+/* --- Mantener presionado para confirmar (components/HoldButton.jsx) --- */
+.hold-btn { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform 0.15s ease; }
+.hold-fill {
+  position: absolute; inset: 0;
+  background: rgb(0 0 0 / 0.3);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.25s ease-out;
+}
+.hold-btn.is-holding { transform: scale(0.97); }
+.hold-btn.is-holding .hold-fill { transform: scaleX(1); transition: transform var(--hold-ms) linear; }
+
+/* --- Estado vacío: la ilustración entra con un pequeño rebote y el texto la sigue --- */
+@keyframes emptyArtIn {
+  from { opacity: 0; transform: scale(0.8) rotate(-6deg); }
+  70% { transform: scale(1.04) rotate(1deg); }
+}
+.empty-in { animation: contentIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards; }
+.empty-in__art { animation: emptyArtIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+/* --- Cambio de tema: el tema nuevo se revela en un círculo desde el interruptor (ThemeToggle) --- */
+@keyframes themeReveal {
+  from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
+  to { clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0)); }
+}
+html.theme-transition::view-transition-old(root) { animation: none; }
+html.theme-transition::view-transition-new(root) { animation: themeReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+/* Mientras dura, los colores cambian de golpe dentro del círculo (sin la transición de 0,3 s), salvo el propio interruptor */
+html.theme-transition *:not(.theme-switch, .theme-switch *) { transition: none !important; }
+
+/* --- Partículas al dar "me gusta" (LikeButton) --- */
+@keyframes likeBurst {
+  from { transform: rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+  to { transform: rotate(var(--a)) translateY(-26px) scale(0.3); opacity: 0; }
+}
+.like-burst { position: absolute; left: 1.65rem; top: 50%; pointer-events: none; }
+.like-burst span {
+  position: absolute; width: 6px; height: 6px; margin: -3px;
+  border-radius: 9999px; background: #CC2B25;
+  animation: likeBurst 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.like-burst span:nth-child(even) { background: #F2B33D; width: 5px; height: 5px; }

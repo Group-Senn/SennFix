@@ -1,4 +1,5 @@
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { useTheme } from '../context/ThemeContext';
 import { tapFeedback } from '../utils/native';
 
@@ -14,9 +15,16 @@ function ThemeToggle() {
       aria-checked={dark}
       aria-label="Modo oscuro"
       title={dark ? 'Activar modo claro' : 'Activar modo oscuro'}
-      onClick={() => {
+      onClick={(e) => {
         tapFeedback();
-        toggleTheme();
+        // El tema nuevo se revela en un círculo que crece desde el interruptor (estilos: .theme-transition en index.css)
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return toggleTheme();
+        const r = e.currentTarget.getBoundingClientRect();
+        const root = document.documentElement;
+        root.style.setProperty('--theme-x', `${r.left + r.width / 2}px`);
+        root.style.setProperty('--theme-y', `${r.top + r.height / 2}px`);
+        root.classList.add('theme-transition');
+        document.startViewTransition(() => flushSync(toggleTheme)).finished.finally(() => root.classList.remove('theme-transition'));
       }}
       className="theme-switch"
     >

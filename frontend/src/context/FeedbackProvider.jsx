@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSheetDrag } from '../utils/useSheetDrag';
 import { FeedbackContext } from './feedbackContext';
+import HoldButton from '../components/HoldButton';
 
 // Avisos y confirmaciones propios, en lugar de las ventanas alert()/confirm() del navegador
 // (bloquean la pantalla y en la app Android salen como "localhost dice").
@@ -72,10 +73,19 @@ export function FeedbackProvider({ children }) {
               <button ref={cancelRef} onClick={() => answer(false)} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-bold text-ink cursor-pointer dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
                 Cancelar
               </button>
-              <button onClick={() => answer(true)} className={`rounded-xl border-none px-4 py-2.5 font-bold text-white cursor-pointer ${dialog.danger ? 'bg-red-700' : 'bg-primary'}`}>
-                {dialog.confirmLabel}
-              </button>
+              {dialog.danger ? (
+                <HoldButton onConfirm={() => answer(true)} aria-describedby="feedback-hold-hint" className="rounded-xl border-none bg-red-700 px-4 py-2.5 font-bold text-white cursor-pointer">
+                  {dialog.confirmLabel}
+                </HoldButton>
+              ) : (
+                <button onClick={() => answer(true)} className="rounded-xl border-none bg-primary px-4 py-2.5 font-bold text-white cursor-pointer">
+                  {dialog.confirmLabel}
+                </button>
+              )}
             </div>
+            {dialog.danger && (
+              <p id="feedback-hold-hint" className="mt-3 text-right text-xs text-muted dark:text-slate-400">Mantén presionado el botón para confirmar.</p>
+            )}
           </div>
         </div>
       )}

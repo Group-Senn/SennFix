@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useLayoutEffect } from 'react';
 
 const ThemeContext = createContext(null);
 
@@ -15,7 +15,8 @@ export const ThemeProvider = ({ children }) => {
     return localStorage.getItem('theme') || 'light';
   });
 
-  useEffect(() => {
+  // useLayoutEffect: la clase .dark se aplica en el mismo paso que el render (lo necesita la transición del tema)
+  useLayoutEffect(() => {
     const root = window.document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');

@@ -4,8 +4,8 @@ import React from 'react';
 // (amarillo casco y menta). "children" lleva las acciones o lo que haga falta debajo del texto.
 function EmptyState({ icon, title, text, children }) {
   return (
-    <div className="flex flex-col items-center px-6 py-10 text-center">
-      <div className="relative mb-5 size-32" aria-hidden="true">
+    <div className="empty-in flex flex-col items-center px-6 py-10 text-center">
+      <div className="empty-in__art relative mb-5 size-32" aria-hidden="true">
         <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/10 to-teal-400/20 dark:from-teal-400/10 dark:to-primary/40" />
         <div className="absolute inset-4 rounded-full bg-white shadow-sm dark:bg-slate-800" />
         <span

@@ -160,7 +160,7 @@ function Profile() {
 
   return (
     <>
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-8 pb-28 md:pb-12">
+      <main className="content-in flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-4 md:pt-8 pb-28 md:pb-12">
         <button onClick={() => navigate(-1)} className="-ml-2 mb-3 inline-flex items-center gap-1 rounded-lg px-2 py-2 text-sm font-bold text-primary dark:text-teal-400 bg-transparent border-none cursor-pointer">
           <span className="material-symbols-outlined text-xl" aria-hidden="true">arrow_back</span>
           Volver

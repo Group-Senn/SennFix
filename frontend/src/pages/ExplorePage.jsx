@@ -203,7 +203,7 @@ function ExplorePage() {
                 <button
                   onClick={(e) => openPost(post, e.currentTarget)}
                   aria-label={`${post.professional_name}, ${post.specialty}${post.zone ? `, en ${post.zone}` : ''}${post.description ? `: ${post.description}` : ''}`}
-                  className="group relative block aspect-square w-full overflow-hidden rounded-xl border-none bg-slate-200 p-0 cursor-pointer transition-transform duration-150 ease-out active:scale-[0.96] dark:bg-slate-800"
+                  className="content-in group relative block aspect-square w-full overflow-hidden rounded-xl border-none bg-slate-200 p-0 cursor-pointer transition-transform duration-150 ease-out active:scale-[0.96] dark:bg-slate-800"
                 >
                   {/* Si la foto no carga queda el recuadro neutro: una imagen de relleno haría pasar un trabajo falso por real */}
                   <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(post.image_url)} onError={(e) => { e.target.style.visibility = 'hidden'; }} alt="" className="h-full w-full object-cover" />

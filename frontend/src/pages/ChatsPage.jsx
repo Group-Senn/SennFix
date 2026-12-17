@@ -69,7 +69,7 @@ function ChatsPage() {
         {!loading && !error && conversations.length > 0 && (
           <div className="p-4 space-y-2">
             {conversations.map(chat => (
-              <Link to={`/chats/${chat.id}`} key={chat.id} className="flex items-center gap-4 p-3 rounded-xl hover:bg-primary/5 transition-colors">
+              <Link to={`/chats/${chat.id}`} key={chat.id} className="content-in flex items-center gap-4 p-3 rounded-xl hover:bg-primary/5 transition-colors">
                 <div className="relative">
                   <img loading="lazy" decoding="async" 
                     src={getAbsoluteImageUrl(chat.other_user_avatar)} 

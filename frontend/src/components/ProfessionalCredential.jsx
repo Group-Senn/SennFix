@@ -12,7 +12,7 @@ function ProfessionalCredential({ professional }) {
   return (
     <Link
       to={`/profile/${id}`}
-      className="group flex flex-col h-full rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden transition-colors hover:border-primary/50 dark:hover:border-teal-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="content-in group flex flex-col h-full rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden transition-colors hover:border-primary/50 dark:hover:border-teal-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <div className="h-10 bg-primary dark:bg-slate-700 flex justify-center pt-2" aria-hidden="true">
         <span className="w-10 h-1.5 rounded-full bg-white/30" />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 // Corazón de "popular-puma-87" (Priyanshu02020, Uiverse, MIT)
 const Heart = () => (
@@ -9,15 +9,30 @@ const Heart = () => (
 
 // Botón "Me gusta": corazón que se pinta de rojo y contador que sube o baja (estilos en index.css: .like-b)
 function LikeButton({ liked, count, onClick }) {
+  // Cada "me gusta" nuevo (no al quitarlo) lanza una ráfaga de partículas; la clave la reinicia
+  const [burst, setBurst] = useState(0);
   // La cuenta sube al dar me gusta y baja al quitarlo; la clave nueva reinicia la animación
   const number = <span key={count} className="count-roll" data-dir={liked ? 'up' : 'down'}>{count}</span>;
   const label = `Me gusta, ${count} ${count === 1 ? 'persona' : 'personas'}`;
 
   return (
-    <button type="button" onClick={onClick} aria-pressed={Boolean(liked)} aria-label={label} className="like-b">
-      <span className="like-b__main" aria-hidden="true"><Heart />Me gusta</span>
-      <span className="like-b__count" aria-hidden="true">{number}</span>
-    </button>
+    <span className="relative inline-flex">
+      <button
+        type="button"
+        onClick={(e) => { if (!liked) setBurst((b) => b + 1); onClick(e); }}
+        aria-pressed={Boolean(liked)}
+        aria-label={label}
+        className="like-b"
+      >
+        <span className="like-b__main" aria-hidden="true"><Heart />Me gusta</span>
+        <span className="like-b__count" aria-hidden="true">{number}</span>
+      </button>
+      {burst > 0 && (
+        <span key={burst} className="like-burst" aria-hidden="true">
+          {[0, 60, 120, 180, 240, 300].map((a) => <span key={a} style={{ '--a': `${a}deg` }} />)}
+        </span>
+      )}
+    </span>
   );
 }
 

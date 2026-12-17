@@ -127,7 +127,7 @@ function AllServices() {
                   <li key={service.id}>
                     <Link
                       to={`/services/${service.name}`}
-                      className="flex h-full items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 hover:border-primary dark:hover:border-teal-400 transition-colors"
+                      className="content-in flex h-full items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-3 hover:border-primary dark:hover:border-teal-400 transition-colors"
                     >
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/5 dark:bg-teal-400/10">
                         <span className="material-symbols-outlined text-2xl text-primary dark:text-teal-400" aria-hidden="true">{service.icon}</span>
