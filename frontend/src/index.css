@@ -22,7 +22,7 @@
     transition: color 0.3s 0.1s ease-out;
   }
   .dark .btn-wave {
-    --wave-color: #2dd4bf;
+    --wave-color: #63CEC4;
   }
   .btn-wave::before {
     content: '';
@@ -76,7 +76,7 @@
     width: 50px;
     height: 50px;
     flex-shrink: 0;
-    border: 1px solid #cdcdcd;
+    border: 1px solid #C9D8D1;
     background: #fff;
     border-radius: 25px;
     overflow: hidden;
@@ -89,9 +89,9 @@
     transition: width 0.2s ease-in-out;
   }
   .dark .btn-add {
-    --add-color: #2dd4bf;
-    background: #1e293b;
-    border-color: #475569;
+    --add-color: #63CEC4;
+    background: #1F2C26;
+    border-color: #495851;
   }
   .btn-add::before,
   .btn-add::after {
@@ -216,19 +216,19 @@ body, header, footer, nav, aside, button, input, textarea, select, .bg-white, .d
 
 .dark .leaflet-bar a, 
 .dark .leaflet-control-layers {
-    background-color: #0f2322 !important; /* bg-background-dark */
-    color: #e2e8f0 !important;
+    background-color: #1F2C26 !important; /* tarjeta (slate-800) */
+    color: #E0EAE5 !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
 }
 
 .dark .leaflet-bar a:hover {
-    background-color: #1a3534 !important;
+    background-color: #36443D !important;
     color: #fff !important;
 }
 
 .dark .leaflet-bar a.leaflet-disabled {
-    background-color: #0b1a19 !important;
-    color: #475569 !important;
+    background-color: #16231D !important;
+    color: #495851 !important;
 }
 
 .dark .leaflet-control-layers-toggle {
@@ -237,14 +237,14 @@ body, header, footer, nav, aside, button, input, textarea, select, .bg-white, .d
 
 .dark .leaflet-popup-content-wrapper, 
 .dark .leaflet-popup-tip {
-    background-color: #0f2322 !important;
-    color: #e2e8f0 !important;
+    background-color: #1F2C26 !important;
+    color: #E0EAE5 !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
     border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .dark .leaflet-popup-content {
-    color: #e2e8f0 !important;
+    color: #E0EAE5 !important;
 }
 
 /* --- Aviso en pantalla: entrada breve y directa, sin rebote (es una interacción frecuente) --- */
@@ -437,7 +437,7 @@ html.native [role="button"] {
   outline-offset: 2px;
 }
 .dark .theme-switch:focus-visible {
-  outline-color: #2dd4bf;
+  outline-color: #63CEC4;
 }
 .theme-switch__cloud {
   position: absolute;
@@ -484,7 +484,7 @@ html.native [role="button"] {
 /* De noche el sol se corre a la derecha y se vuelve luna: gris claro con cráteres */
 .theme-switch[aria-checked="true"] .theme-switch__knob {
   transform: translateX(1.625rem);
-  background: #e2e8f0;
+  background: #E0EAE5;
   box-shadow: inset -0.2rem -0.15rem 0 rgba(148, 163, 184, 0.55), 0 0 0.5rem rgba(226, 232, 240, 0.5);
 }
 .theme-switch__knob::before,
@@ -555,7 +555,7 @@ html.native [role="button"] {
   height: 2.75rem;
   border-radius: 1rem;
   overflow: hidden;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #E0EAE5;
   background: #fff;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   cursor: pointer;
@@ -566,24 +566,24 @@ html.native [role="button"] {
 }
 .like-b:active { transform: scale(0.96); }
 .like-b__main { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.9rem; font-size: 0.9375rem; }
-.like-b svg { width: 1.5rem; height: 1.5rem; fill: #94a3b8; transition: fill 0.2s ease-out; }
-.like-b[aria-pressed="true"] svg { fill: #e11d48; animation: likeEnlarge 0.2s ease-out; transform: scale(1.1); }
+.like-b svg { width: 1.5rem; height: 1.5rem; fill: #96A69E; transition: fill 0.2s ease-out; }
+.like-b[aria-pressed="true"] svg { fill: #CC2B25; animation: likeEnlarge 0.2s ease-out; transform: scale(1.1); }
 .like-b__count {
   display: grid;
   place-items: center;
   min-width: 2.75rem;
   overflow: hidden;
-  border-left: 2px solid #e2e8f0;
-  color: #64748b;
+  border-left: 2px solid #E0EAE5;
+  color: #616D67;
   font-weight: 800;
   transition: color 0.3s ease;
 }
-.like-b[aria-pressed="true"] .like-b__count { color: #e11d48; }
-.dark .like-b { background: #1d1d1d; border-color: #333; color: #fcfcfc; box-shadow: inset -2px -2px 5px rgba(255, 255, 255, 0.06), 4px 4px 10px rgba(0, 0, 0, 0.4); }
-.dark .like-b svg { fill: #505050; }
-.dark .like-b__count { border-left-color: #4e4e4e; color: #a3a3a3; }
+.like-b[aria-pressed="true"] .like-b__count { color: #CC2B25; }
+.dark .like-b { background: #1F2C26; border-color: #36443D; color: #E8EEEB; box-shadow: inset -2px -2px 5px rgba(255, 255, 255, 0.06), 4px 4px 10px rgba(0, 0, 0, 0.4); }
+.dark .like-b svg { fill: #616D67; }
+.dark .like-b__count { border-left-color: #36443D; color: #9AA8A3; }
 .dark .like-b[aria-pressed="true"] svg,
-.dark .like-b[aria-pressed="true"] .like-b__count { fill: #fc4e4e; color: #fc4e4e; }
+.dark .like-b[aria-pressed="true"] .like-b__count { fill: #F07A70; color: #F07A70; }
 
 /* ---- Botón "Ver mapa" con mapa plegable ----
    From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/ancient-duck-34
@@ -593,6 +593,9 @@ html.native [role="button"] {
 .mapbtn-wrap {
   --btn-color: #043F3B;
   --text-color: #fff;
+  /* Al presionar: superficie clara y texto atenuado para que se vea el mapa */
+  --hover-bg: #fff;
+  --hover-text: rgba(4, 63, 59, 0.3);
   --land-color: #f3e2b3;
   --veg-color: rgba(26, 127, 75, 0.6);
   --water-color: #b9e4dd;
@@ -607,7 +610,7 @@ html.native [role="button"] {
     0 -20px 22px rgba(3, 7, 18, 0.02), 0 -32px 32px rgba(3, 7, 18, 0.06);
   transition: transform var(--transition-dur) ease;
 }
-.dark .mapbtn-wrap { --btn-color: #2dd4bf; --text-color: #0F1614; }
+.dark .mapbtn-wrap { --btn-color: #63CEC4; --text-color: #0F1614; --hover-bg: #1F2C26; --hover-text: rgba(99, 206, 196, 0.4); }
 .mapbtn {
   cursor: pointer;
   padding: 0.85em 1.4em 0.85em 3.2em;
@@ -683,11 +686,11 @@ html.native [role="button"] {
 /* Mapa abierto: con el mouse encima (escritorio) o mientras se presiona (también con el dedo) */
 @media (hover: hover) {
   .mapbtn-wrap:has(.mapbtn:hover) { transform: scale(1.06); }
-  .mapbtn:hover { background-color: var(--text-color); color: rgba(4, 63, 59, 0.3); }
+  .mapbtn:hover { background-color: var(--hover-bg); color: var(--hover-text); }
   .mapbtn:hover + .mapbtn-pin { background-color: var(--btn-color); border-radius: 50% 50% 0 50%; transform: rotateZ(45deg) translate(-0.3em, -0.3em); }
   .mapbtn:hover ~ .mapbtn-map { transform: perspective(100px) rotateX(35deg) scaleX(0.85); opacity: 1; }
 }
-.mapbtn:active { background-color: var(--text-color); color: rgba(4, 63, 59, 0.3); }
+.mapbtn:active { background-color: var(--hover-bg); color: var(--hover-text); }
 .mapbtn-wrap:has(.mapbtn:active) { transform: scale(1.02) translateY(0.2em); }
 .mapbtn:active + .mapbtn-pin { background-color: var(--btn-color); border-radius: 50% 50% 0 50%; transform: rotateZ(45deg); transition-duration: calc(var(--transition-dur) * 0.5); }
 .mapbtn:active ~ .mapbtn-map { transform: perspective(95px) rotateX(35deg) scaleX(0.85); opacity: 1; transition-duration: calc(var(--transition-dur) * 0.5); }
@@ -716,10 +719,10 @@ html.native [role="button"] {
 .bell-btn:focus-visible { outline: 2px solid #043F3B; outline-offset: 3px; }
 .bell-btn__icon { width: 1.05rem; }
 .bell-btn__icon path { fill: #fff; }
-.dark .bell-btn { background-color: #2dd4bf; }
-.dark .bell-btn:hover { background-color: #5eead4; }
+.dark .bell-btn { background-color: #63CEC4; }
+.dark .bell-btn:hover { background-color: #82E4DA; }
 .dark .bell-btn__icon path { fill: #0F1614; }
-.dark .bell-btn:focus-visible { outline-color: #2dd4bf; }
+.dark .bell-btn:focus-visible { outline-color: #63CEC4; }
 @keyframes bellRing {
   0%, 100% { transform-origin: top; }
   15% { transform: rotateZ(10deg); }

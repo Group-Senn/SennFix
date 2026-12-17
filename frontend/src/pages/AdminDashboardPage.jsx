@@ -553,7 +553,7 @@ function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background dark:bg-background text-primary dark:text-teal-400">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background dark:bg-background-dark text-primary dark:text-teal-400">
         <span className="material-symbols-outlined text-5xl animate-spin">sync</span>
         <p className="mt-4 font-semibold font-display">Cargando consola central...</p>
       </div>
@@ -562,7 +562,7 @@ function AdminDashboardPage() {
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background dark:bg-background text-red-500 text-center p-6">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background dark:bg-background-dark text-red-500 text-center p-6">
         <span className="material-symbols-outlined text-5xl">warning</span>
         <p className="mt-4 font-bold font-display">{error}</p>
         <Link to="/home" className="mt-6 px-6 py-3 bg-primary text-white rounded-lg font-bold">Volver al inicio</Link>

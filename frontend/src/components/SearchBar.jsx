@@ -207,7 +207,7 @@ function SearchBar({ compact = false }) {
                         <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate m-0">{service.name}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 truncate m-0">{service.category}</p>
                       </div>
-                      <span className="material-symbols-outlined text-sm text-primary/30 dark:text-slate-500">chevron_right</span>
+                      <span className="material-symbols-outlined text-sm text-primary/50 dark:text-slate-400">chevron_right</span>
                     </Link>
                   ))}
                 </div>

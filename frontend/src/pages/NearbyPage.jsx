@@ -285,9 +285,9 @@ function NearbyPage() {
                   <div className="flex items-center gap-3">
                     <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(prof.imageUrl)} onError={handleImageError} alt={prof.name} className="w-12 h-12 rounded-xl object-cover" />
                     <div>
-                      <p className="m-0 font-bold text-base text-ink">{prof.name}</p>
+                      <p className="m-0 font-bold text-base text-ink dark:text-slate-100">{prof.name}</p>
                       <p className="m-0 text-sm text-muted">{prof.specialty}</p>
-                      <Link to={`/profile/${prof.id}`} className="text-sm font-bold text-primary underline">Ver perfil</Link>
+                      <Link to={`/profile/${prof.id}`} className="text-sm font-bold text-primary dark:text-teal-400 underline">Ver perfil</Link>
                     </div>
                   </div>
                 </Popup>

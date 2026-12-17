@@ -41,7 +41,7 @@ function ChatsPage() {
         <h1 className="text-primary dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center">Chats</h1>
       </header>
 
-      <main className="flex-1 pb-32">
+      <main className="flex-1 w-full max-w-2xl mx-auto pb-32 md:pt-4">
         {loading && (
           <div className="p-4 space-y-4">
             {[...Array(5)].map((_, i) => (

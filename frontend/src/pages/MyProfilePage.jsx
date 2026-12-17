@@ -308,9 +308,9 @@ function UserDashboard({ user, login, logout }) {
                 </div>
                 <div className="flex-1 min-w-0 text-left">
                   <h2 className="font-bold text-teal-800 dark:text-teal-450 text-sm leading-snug">Consola de administración</h2>
-                  <p className="text-xs text-teal-900/70 dark:text-slate-350 mt-1 leading-snug">Gestionar verificaciones, buzón de reclamos, chats de soporte y estadísticas.</p>
+                  <p className="text-xs text-teal-900 dark:text-slate-350 mt-1 leading-snug">Gestionar verificaciones, buzón de reclamos, chats de soporte y estadísticas.</p>
                 </div>
-                <span className="material-symbols-outlined text-teal-800/40 dark:text-teal-400/40 text-lg shrink-0">chevron_right</span>
+                <span className="material-symbols-outlined text-teal-800/60 dark:text-teal-400/70 text-lg shrink-0">chevron_right</span>
               </Link>
             )}
 
@@ -325,7 +325,7 @@ function UserDashboard({ user, login, logout }) {
                 <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Mis Chats</h2>
                 <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Ver tus conversaciones con clientes y profesionales.</p>
               </div>
-              <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
+              <span className="material-symbols-outlined text-primary/50 dark:text-slate-400 text-lg shrink-0">chevron_right</span>
             </Link>
 
             {user.user_type === 'professional' ? (
@@ -341,7 +341,7 @@ function UserDashboard({ user, login, logout }) {
                     <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ver Mi perfil Público</h2>
                     <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Revisar cómo visualizan los clientes tu perfil y reseñas.</p>
                   </div>
-                  <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
+                  <span className="material-symbols-outlined text-primary/50 dark:text-slate-400 text-lg shrink-0">chevron_right</span>
                 </Link>
                 
                 <Link 
@@ -355,7 +355,7 @@ function UserDashboard({ user, login, logout }) {
                     <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ajustes del Perfil Profesional</h2>
                     <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Modificar tu biografía, catalogar tus servicios, actualizar ubicación y estado en línea.</p>
                   </div>
-                  <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
+                  <span className="material-symbols-outlined text-primary/50 dark:text-slate-400 text-lg shrink-0">chevron_right</span>
                 </Link>
 
                 {/* Portafolio Sección */}
@@ -436,7 +436,7 @@ function UserDashboard({ user, login, logout }) {
                   <h2 className="font-bold text-primary/95 dark:text-slate-100 text-sm leading-snug">Ajustes de la Cuenta</h2>
                   <p className="text-xs text-primary/70 dark:text-slate-350 mt-1 leading-snug">Modificar tu foto de perfil, nombre, correo y teléfono de contacto.</p>
                 </div>
-                <span className="material-symbols-outlined text-primary/30 dark:text-slate-500 text-lg shrink-0">chevron_right</span>
+                <span className="material-symbols-outlined text-primary/50 dark:text-slate-400 text-lg shrink-0">chevron_right</span>
               </button>
             )}
           </div>
