@@ -206,7 +206,7 @@ function ExplorePage() {
                   className="group relative block aspect-square w-full overflow-hidden rounded-xl border-none bg-slate-200 p-0 cursor-pointer transition-transform duration-150 ease-out active:scale-[0.96] dark:bg-slate-800"
                 >
                   {/* Si la foto no carga queda el recuadro neutro: una imagen de relleno haría pasar un trabajo falso por real */}
-                  <img src={getAbsoluteImageUrl(post.image_url)} onError={(e) => { e.target.style.visibility = 'hidden'; }} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(post.image_url)} onError={(e) => { e.target.style.visibility = 'hidden'; }} alt="" className="h-full w-full object-cover" />
                   {post.sponsorship_level > 0 && (
                     <span className="absolute left-2 top-2 rounded-full bg-casco px-2 py-0.5 text-xs font-bold text-slate-900">Patrocinado</span>
                   )}

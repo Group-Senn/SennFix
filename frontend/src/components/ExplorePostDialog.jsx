@@ -43,7 +43,7 @@ function ExplorePostDialog({ post, isOwn, chatError, onClose, onLike, onChat }) 
       >
         {/* En celular, la foto y la barrita sirven para arrastrar la hoja hacia abajo y cerrarla */}
         <div {...dragProps} className="relative h-64 w-full shrink-0 bg-slate-200 dark:bg-slate-700 md:h-auto md:min-h-[360px] md:w-1/2">
-          <img
+          <img loading="lazy" decoding="async"
             src={getAbsoluteImageUrl(post.image_url)}
             onError={(e) => { e.target.style.visibility = 'hidden'; }}
             alt={post.description || `Trabajo de ${post.professional_name}`}
@@ -64,7 +64,7 @@ function ExplorePostDialog({ post, isOwn, chatError, onClose, onLike, onChat }) 
           </button>
 
           <Link to={`/profile/${post.professional_id}`} onClick={onClose} className="flex items-center gap-3 pr-10">
-            <img
+            <img loading="lazy" decoding="async"
               src={getAbsoluteImageUrl(post.professional_image)}
               onError={handleImageError}
               alt=""

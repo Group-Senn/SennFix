@@ -760,3 +760,59 @@ html.native [role="button"] {
   }
 }
 
+
+/* --- Títulos sin palabras sueltas al final y párrafos con mejor corte --- */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* --- Revelado al hacer scroll (utils/scrollEffects.js). Solo se oculta si el script está activo:
+   sin JavaScript o con "reducir movimiento" todo queda visible --- */
+.reveal-on [data-reveal] {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-on [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* --- Cabecera: más sólida y con sombra al bajar (html[data-scrolled]) --- */
+.app-header {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+html[data-scrolled] .app-header {
+  background-color: rgb(255 255 255 / 0.94);
+  box-shadow: 0 1px 0 rgb(4 63 59 / 0.04), 0 8px 24px -12px rgb(4 63 59 / 0.25);
+}
+html.dark[data-scrolled] .app-header {
+  background-color: rgb(8 37 34 / 0.95);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6);
+}
+
+/* --- "Saltar al contenido": invisible hasta que se llega con el teclado --- */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: calc(env(safe-area-inset-top) + 0.75rem);
+  z-index: 3000;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  background: #043F3B;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: translateY(0); outline: 3px solid #F2B33D; outline-offset: 2px; }
+
+/* --- Preferencias del sistema --- */
+@media (prefers-contrast: more) {
+  :focus-visible { outline: 3px solid currentColor !important; outline-offset: 3px !important; }
+  .app-header, header { border-bottom-width: 2px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .app-header, header.sticky { background-color: #F4F6F3 !important; }
+  .dark .app-header, .dark header.sticky { background-color: #082522 !important; }
+}

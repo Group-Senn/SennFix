@@ -37,10 +37,10 @@ function Landing() {
     <div className="min-h-screen w-full flex flex-col bg-background-light dark:bg-background-dark text-ink dark:text-slate-100">
       <header className="w-full max-w-6xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
         <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="SENN Fix, inicio">
-          <img src={logoNav} alt="" className="h-8 w-auto dark:hidden" />
-          <img src={logoNavDark} alt="" className="h-8 w-auto hidden dark:block" />
-          <img src={letra} alt="" className="h-5 w-auto dark:hidden" />
-          <img src={letraDark} alt="" className="h-5 w-auto hidden dark:block" />
+          <img loading="lazy" decoding="async" src={logoNav} alt="" className="h-8 w-auto dark:hidden" />
+          <img loading="lazy" decoding="async" src={logoNavDark} alt="" className="h-8 w-auto hidden dark:block" />
+          <img loading="lazy" decoding="async" src={letra} alt="" className="h-5 w-auto dark:hidden" />
+          <img loading="lazy" decoding="async" src={letraDark} alt="" className="h-5 w-auto hidden dark:block" />
         </Link>
         <div className="flex shrink-0 items-center gap-2 md:gap-3">
           <ThemeToggle />
@@ -81,7 +81,7 @@ function Landing() {
         </section>
 
         {/* Personas reales, con su credencial */}
-        <section className="max-w-6xl mx-auto px-4 md:px-8 pb-16">
+        <section data-reveal className="max-w-6xl mx-auto px-4 md:px-8 pb-16">
           <div className="flex items-end justify-between gap-4 mb-5">
             <h2 className="text-2xl md:text-3xl font-extrabold text-primary dark:text-white">Profesionales en Santa Cruz</h2>
             <Link to="/home" className="shrink-0 text-sm font-bold text-primary dark:text-teal-400 hover:underline">Ver todos</Link>
@@ -96,7 +96,7 @@ function Landing() {
         </section>
 
         {/* Cómo funciona: aquí la numeración sí es una secuencia */}
-        <section className="bg-white dark:bg-slate-800/60 border-y border-slate-200 dark:border-slate-800">
+        <section data-reveal className="bg-white dark:bg-slate-800/60 border-y border-slate-200 dark:border-slate-800">
           <div className="max-w-6xl mx-auto px-4 md:px-8 py-14">
             <h2 className="text-2xl md:text-3xl font-extrabold text-primary dark:text-white mb-8">Cómo funciona</h2>
             <ol className="grid md:grid-cols-3 gap-8">
@@ -114,7 +114,7 @@ function Landing() {
         </section>
 
         {/* Qué significa el sello: la promesa que nos diferencia */}
-        <section className="max-w-6xl mx-auto px-4 md:px-8 py-16 grid md:grid-cols-2 gap-10 items-center">
+        <section data-reveal className="max-w-6xl mx-auto px-4 md:px-8 py-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <span className="verified-seal inline-flex items-center gap-2 px-3 py-1.5 rounded-md border-2 border-double border-primary dark:border-teal-400 text-primary dark:text-teal-400">
               <span className="material-symbols-outlined" aria-hidden="true">verified</span>
@@ -143,7 +143,7 @@ function Landing() {
         </section>
 
         {/* Para quienes trabajan en un oficio */}
-        <section className="max-w-6xl mx-auto px-4 md:px-8 pb-16">
+        <section data-reveal className="max-w-6xl mx-auto px-4 md:px-8 pb-16">
           <div className="rounded-3xl bg-primary text-white p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h2 className="text-2xl md:text-3xl font-extrabold">¿Trabajas en un oficio?</h2>

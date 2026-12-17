@@ -857,7 +857,7 @@ function AdminDashboardPage() {
                     
                     {/* Profile Panel Header */}
                     <div className="glass-panel p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-start md:items-center relative overflow-hidden shadow-sm dark:bg-background-dark dark:border-slate-800 animate-feedback">
-                      <img
+                      <img loading="lazy" decoding="async"
                         className="w-20 h-20 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm flex-shrink-0"
                         src={getAbsoluteImageUrl(selectedVerificationItem.imageUrl)}
                         onError={handleImageError}
@@ -915,7 +915,7 @@ function AdminDashboardPage() {
                             
                             <div className="w-full aspect-[1.58] bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden border border-outline-variant/10 relative group">
                               {selectedVerificationItem.ci_front_url ? (
-                                <img
+                                <img loading="lazy" decoding="async"
                                   className="w-full h-full object-cover"
                                   src={`${getAbsoluteImageUrl(selectedVerificationItem.ci_front_url)}?token=${fileToken}`}
                                   onError={handleGalleryError}
@@ -961,7 +961,7 @@ function AdminDashboardPage() {
                             
                             <div className="w-full aspect-[1.58] bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden border border-outline-variant/10 relative group">
                               {selectedVerificationItem.ci_back_url ? (
-                                <img
+                                <img loading="lazy" decoding="async"
                                   className="w-full h-full object-cover"
                                   src={`${getAbsoluteImageUrl(selectedVerificationItem.ci_back_url)}?token=${fileToken}`}
                                   onError={handleGalleryError}
@@ -1194,7 +1194,7 @@ function AdminDashboardPage() {
                         </div>
                         
                         <div className="relative aspect-video bg-slate-50 dark:bg-background-dark overflow-hidden flex items-center justify-center">
-                          <img 
+                          <img loading="lazy" decoding="async" 
                             src={getAbsoluteImageUrl(photo.image_url)} 
                             onError={handleGalleryError}
                             alt="Trabajo" 
@@ -1250,7 +1250,7 @@ function AdminDashboardPage() {
                         </div>
                          
                          <div className="relative aspect-square bg-slate-50 dark:bg-background-dark overflow-hidden flex items-center justify-center">
-                           <img 
+                           <img loading="lazy" decoding="async" 
                              src={getAbsoluteImageUrl(post.image_url)} 
                              onError={handleGalleryError}
                              alt="Publicación" 
@@ -1471,7 +1471,7 @@ function AdminDashboardPage() {
                             }}
                             className="flex items-center gap-3 p-3 bg-white dark:bg-background-dark border border-primary/5 dark:border-slate-800 rounded-xl cursor-pointer hover:bg-primary/5 transition-colors"
                           >
-                            <img src={getAbsoluteImageUrl(pro.imageUrl)} onError={handleImageError} alt={pro.name} className="w-9 h-9 rounded-full object-cover" />
+                            <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(pro.imageUrl)} onError={handleImageError} alt={pro.name} className="w-9 h-9 rounded-full object-cover" />
                             <div>
                               <p className="text-xs font-bold text-primary dark:text-slate-100">{pro.name}</p>
                               <p className="text-xs text-muted dark:text-slate-400">{pro.specialty}</p>
@@ -1499,7 +1499,7 @@ function AdminDashboardPage() {
                                   : 'border-primary/5 bg-white dark:bg-background-dark hover:bg-slate-50 dark:hover:bg-slate-800'
                               }`}
                             >
-                              <img 
+                              <img loading="lazy" decoding="async" 
                                 src={getAbsoluteImageUrl(chatItem.other_user_avatar)} 
                                 alt={chatItem.other_user_name} 
                                 className="w-10 h-10 rounded-full object-cover shrink-0" 
@@ -1530,7 +1530,7 @@ function AdminDashboardPage() {
                     {/* Chat Header */}
                     <div className="px-6 py-4 bg-background-light dark:bg-background-dark/80 border-b border-outline-variant/10 dark:border-slate-800 flex items-center justify-between shrink-0">
                       <div className="flex items-center gap-3">
-                        <img
+                        <img loading="lazy" decoding="async"
                           className="w-10 h-10 rounded-full object-cover border border-primary/10"
                           src={getAbsoluteImageUrl(activeConversationData.otherUser?.imageUrl)}
                           onError={handleImageError}
@@ -1700,7 +1700,7 @@ function AdminDashboardPage() {
                     <label htmlFor="admin-photo" className="text-sm font-bold text-ink dark:text-slate-200 block mb-2">Foto de perfil</label>
                     <div className="flex items-center gap-4">
                       {user?.imageUrl && (
-                        <img 
+                        <img loading="lazy" decoding="async" 
                           src={getAbsoluteImageUrl(user.imageUrl)} 
                           onError={handleImageError}
                           alt="Admin Avatar" 

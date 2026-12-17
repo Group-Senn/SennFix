@@ -30,7 +30,7 @@ const createProIcon = (imageUrl, name) => {
         <!-- Contenedor circular de foto con borde verde de la marca -->
         <div class="rounded-full border-2 border-primary bg-white shadow-lg overflow-hidden flex items-center justify-center transition-all duration-200 transform active:scale-95"
              style="width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important; display: flex !important; align-items: center !important; justify-content: center !important; border-radius: 9999px !important; overflow: hidden !important;">
-          <img src="${absoluteUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" 
+          <img loading="lazy" decoding="async" src="${absoluteUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" 
                style="width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: cover !important; display: block !important; border-radius: 9999px !important;" />
         </div>
         <!-- Puntero triangular -->
@@ -283,7 +283,7 @@ function NearbyPage() {
               <Marker key={prof.id} position={[prof.display_latitude, prof.display_longitude]} icon={createProIcon(prof.imageUrl, prof.name)}>
                 <Popup>
                   <div className="flex items-center gap-3">
-                    <img src={getAbsoluteImageUrl(prof.imageUrl)} onError={handleImageError} alt={prof.name} className="w-12 h-12 rounded-xl object-cover" />
+                    <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(prof.imageUrl)} onError={handleImageError} alt={prof.name} className="w-12 h-12 rounded-xl object-cover" />
                     <div>
                       <p className="m-0 font-bold text-base text-ink">{prof.name}</p>
                       <p className="m-0 text-sm text-muted">{prof.specialty}</p>

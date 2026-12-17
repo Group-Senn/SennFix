@@ -175,7 +175,7 @@ function Profile() {
               <span className="w-12 h-1.5 rounded-full bg-white/30" />
             </div>
             <div className="px-5 pb-5 -mt-10">
-              <img
+              <img loading="lazy" decoding="async"
                 src={getAbsoluteImageUrl(professional.imageUrl)}
                 onError={handleImageError}
                 alt={professional.name}
@@ -260,7 +260,7 @@ function Profile() {
                         aria-label={`Ampliar trabajo ${i + 1}`}
                         className="block w-full aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 cursor-pointer p-0"
                       >
-                        <img src={getAbsoluteImageUrl(photo.image_url)} onError={handleGalleryError} alt="" className="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(photo.image_url)} onError={handleGalleryError} alt="" className="w-full h-full object-cover" />
                       </button>
                     </li>
                   ))}
@@ -287,7 +287,7 @@ function Profile() {
                     {visibleReviews.map(review => (
                       <li key={review.id} className="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4">
                         <div className="mb-2 flex items-center gap-3">
-                          <img src={getAbsoluteImageUrl(review.clientimageurl || review.clientImageUrl)} onError={handleImageError} alt={review.clientname || review.clientName} className="w-10 h-10 rounded-full object-cover" />
+                          <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(review.clientimageurl || review.clientImageUrl)} onError={handleImageError} alt={review.clientname || review.clientName} className="w-10 h-10 rounded-full object-cover" />
                           <div>
                             <p className="font-bold text-ink dark:text-slate-100">{review.clientname || review.clientName}</p>
                             <StarRating rating={review.rating} />
@@ -367,7 +367,7 @@ function Profile() {
           >
             <span className="material-symbols-outlined text-2xl" aria-hidden="true">close</span>
           </button>
-          <img src={lightboxImage} onError={handleGalleryError} alt="Trabajo ampliado" className="max-w-full max-h-[85vh] object-contain rounded-xl" />
+          <img loading="lazy" decoding="async" src={lightboxImage} onError={handleGalleryError} alt="Trabajo ampliado" className="max-w-full max-h-[85vh] object-contain rounded-xl" />
         </div>
       )}
     </>

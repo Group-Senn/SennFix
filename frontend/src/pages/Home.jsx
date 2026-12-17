@@ -180,12 +180,12 @@ function Home() {
     <>
       <PullToRefresh onRefresh={() => { setRefreshKey(k => k + 1); return new Promise(resolve => setTimeout(resolve, 900)); }} />
       {/* Barra superior de celular, como en una app: marca a la izquierda y menú a la derecha */}
-      <header className="sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-primary/10 bg-background-light/90 px-4 py-2 backdrop-blur-md dark:border-slate-700 dark:bg-monte-noche/90 md:hidden">
+      <header className="app-header sticky top-0 z-40 flex items-center justify-between gap-2 border-b border-primary/10 bg-background-light/75 px-4 py-2 backdrop-blur-md dark:border-slate-700 dark:bg-monte-noche/75 md:hidden">
         <Link to="/home" className="flex items-center gap-2" aria-label="SENN Fix, inicio">
-          <img src={logoNav} alt="" className="h-8 w-auto dark:hidden" />
-          <img src={logoNavDark} alt="" className="hidden h-8 w-auto dark:block" />
-          <img src={letra} alt="" className="h-5 w-auto dark:hidden" />
-          <img src={letraDark} alt="" className="hidden h-5 w-auto dark:block" />
+          <img loading="lazy" decoding="async" src={logoNav} alt="" className="h-8 w-auto dark:hidden" />
+          <img loading="lazy" decoding="async" src={logoNavDark} alt="" className="hidden h-8 w-auto dark:block" />
+          <img loading="lazy" decoding="async" src={letra} alt="" className="h-5 w-auto dark:hidden" />
+          <img loading="lazy" decoding="async" src={letraDark} alt="" className="hidden h-5 w-auto dark:block" />
         </Link>
 
         <div className="flex items-center gap-1">
@@ -300,12 +300,12 @@ function Home() {
             </ul>
           </section>
 
-          <RecentWork key={refreshKey} />
+          <div data-reveal><RecentWork key={refreshKey} /></div>
 
           <AdBanner />
 
           {!loading && onlineNow.length > 0 && (
-            <section aria-labelledby="disponibles-titulo">
+            <section aria-labelledby="disponibles-titulo" data-reveal>
               <h2 id="disponibles-titulo" className="mb-4 flex items-center gap-2 text-xl md:text-2xl font-extrabold text-primary dark:text-white">
                 <span className="w-2.5 h-2.5 rounded-full bg-casco" aria-hidden="true" />
                 Disponibles ahora
@@ -315,7 +315,7 @@ function Home() {
           )}
 
           {(loading || others.length > 0 || onlineNow.length === 0) && (
-          <section aria-labelledby="cerca-titulo">
+          <section aria-labelledby="cerca-titulo" data-reveal>
             <h2 id="cerca-titulo" className="mb-4 text-xl md:text-2xl font-extrabold text-primary dark:text-white">
               {hasLocation ? 'Cerca de ti' : 'Profesionales en Santa Cruz'}
             </h2>

@@ -110,8 +110,9 @@ function App() {
       {/* Android 16 dibuja la app detrás de la barra de estado: esta franja del color de la app queda detrás de la hora
           para que el contenido que se desplaza no pase por debajo de los íconos del sistema (en la web mide 0) */}
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[1150] h-[env(safe-area-inset-top)] bg-background-light dark:bg-background-dark" />
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
       {showNav && <DesktopHeader />}
-      <div className={`flex-1 w-full flex flex-col ${showNav ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
+      <div id="contenido" tabIndex={-1} className={`flex-1 w-full flex flex-col outline-none ${showNav ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0' : ''}`}>
         <Suspense fallback={<PageLoading />}>
         <Routes>
           <Route path="/" element={isNative ? <Navigate to="/home" replace /> : <Landing />} />

@@ -32,11 +32,10 @@ function RecentWork() {
               aria-label={`Trabajo de ${post.professional_name}, ${post.specialty}${post.zone ? `, en ${post.zone}` : ''}`}
               className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-slate-200 transition-transform duration-150 active:scale-[0.96] dark:bg-slate-800"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={getAbsoluteImageUrl(post.image_url)}
                 onError={(e) => { e.target.style.visibility = 'hidden'; }}
                 alt=""
-                loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2.5 pt-10">

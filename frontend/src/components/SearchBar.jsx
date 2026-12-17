@@ -224,7 +224,7 @@ function SearchBar({ compact = false }) {
                       onClick={() => setShowDropdown(false)}
                       className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-primary/5 dark:hover:bg-slate-700/60 transition-colors text-left decoration-none"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={getAbsoluteImageUrl(prof.imageUrl)}
                         onError={handleImageError}
                         alt={prof.name}

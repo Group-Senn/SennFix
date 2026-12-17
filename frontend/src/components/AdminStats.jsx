@@ -98,7 +98,7 @@ function AdminStats({
             <ul className="space-y-2">
               {pendingProfessionals.slice(0, 5).map(pro => (
                 <li key={pro.id} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/60">
-                  <img src={getAbsoluteImageUrl(pro.imageUrl)} onError={handleImageError} alt="" className="size-11 shrink-0 rounded-full object-cover" />
+                  <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(pro.imageUrl)} onError={handleImageError} alt="" className="size-11 shrink-0 rounded-full object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold text-ink dark:text-slate-100">{pro.name}</p>
                     <p className="truncate text-sm text-muted dark:text-slate-400">{pro.specialty}</p>

@@ -75,28 +75,28 @@ function DesktopHeader() {
   const activeIndex = navItems.findIndex(i => location.pathname === i.to || location.pathname.startsWith(`${i.to}/`));
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-[2000] h-16 w-full bg-white/90 dark:bg-monte-noche/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm hidden md:flex items-center justify-between px-8">
+    <header className="app-header sticky top-0 left-0 right-0 z-[2000] h-16 w-full bg-white/75 dark:bg-monte-noche/75 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 hidden md:flex items-center justify-between px-8">
       {/* Brand Identity / Logo */}
       <Link to="/" className="flex shrink-0 items-center gap-2.5 group">
         {/* Logo image responsive to dark mode */}
-        <img 
+        <img loading="lazy" decoding="async" 
           src={logoNav} 
           alt="Logo de SENN Fix" 
           className="h-9 w-auto object-contain transition-transform dark:hidden" 
         />
-        <img 
+        <img loading="lazy" decoding="async" 
           src={logoNavDark} 
           alt="Logo de SENN Fix" 
           className="h-9 w-auto object-contain transition-transform hidden dark:block" 
         />
         
         {/* Brand Text image responsive to dark mode */}
-        <img 
+        <img loading="lazy" decoding="async" 
           src={letra} 
           alt="SENN Fix" 
           className="h-6 w-auto object-contain dark:hidden" 
         />
-        <img 
+        <img loading="lazy" decoding="async" 
           src={letraDark} 
           alt="SENN Fix" 
           className="h-6 w-auto object-contain hidden dark:block" 
@@ -252,7 +252,7 @@ function DesktopHeader() {
             className="flex items-center gap-2.5 text-left group p-1 rounded-xl hover:bg-primary/5 dark:hover:bg-slate-800 transition-colors"
           >
             {user?.imageUrl ? (
-              <img
+              <img loading="lazy" decoding="async"
                 src={getAbsoluteImageUrl(user.imageUrl)}
                 onError={handleImageError}
                 alt={user.name}

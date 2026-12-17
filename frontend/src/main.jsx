@@ -10,8 +10,10 @@ import { ThemeProvider } from './context/ThemeContext.jsx';
 import { NotificationProvider } from './context/NotificationContext.jsx';
 import { FeedbackProvider } from './context/FeedbackProvider.jsx';
 import { installNetworkHelpers } from './utils/network.js';
+import { installScrollEffects } from './utils/scrollEffects.js';
 
 installNetworkHelpers();
+installScrollEffects();
 // Estilos propios de la app (ver index.css: html.native)
 if (isNative) document.documentElement.classList.add('native');
 

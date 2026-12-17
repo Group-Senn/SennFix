@@ -225,7 +225,7 @@ function JobCompletionPage() {
                 <div className="flex flex-col items-center gap-3">
                   <label className="w-full flex flex-col items-center justify-center h-28 border-2 border-dashed border-primary/20 hover:border-primary/45 rounded-xl cursor-pointer bg-slate-50/30 dark:bg-slate-700/30 transition-colors">
                     {photoPreview ? (
-                      <img src={photoPreview} alt="Evidencia de reseña" className="h-full w-full object-cover rounded-xl" />
+                      <img loading="lazy" decoding="async" src={photoPreview} alt="Evidencia de reseña" className="h-full w-full object-cover rounded-xl" />
                     ) : (
                       <div className="text-center space-y-1">
                         <span className="material-symbols-outlined text-muted text-3xl">add_a_photo</span>

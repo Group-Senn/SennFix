@@ -83,7 +83,7 @@ function DocumentUploadCard({
         <div className="p-3 bg-slate-50 dark:bg-background-dark/60 rounded-2xl border border-primary/10 dark:border-slate-700 space-y-2.5 animate-feedback">
           {/* Vista previa de la imagen */}
           <div className="relative w-full h-36 sm:h-44 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-200/60 dark:border-slate-700/60">
-            <img
+            <img loading="lazy" decoding="async"
               src={previewUrl}
               alt={label}
               className={`w-full h-full object-contain transition-transform duration-200 ${rotating ? 'opacity-50' : 'opacity-100'}`}

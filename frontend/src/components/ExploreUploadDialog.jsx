@@ -76,7 +76,7 @@ function ExploreUploadDialog({ onClose, onPublished }) {
           <span id="foto-label" className="mb-1.5 block text-sm font-bold text-ink dark:text-slate-200">Foto del trabajo</span>
           {preview ? (
             <div className="relative overflow-hidden rounded-xl">
-              <img src={preview} alt="Vista previa de la foto elegida" className="aspect-video w-full object-cover" />
+              <img loading="lazy" decoding="async" src={preview} alt="Vista previa de la foto elegida" className="aspect-video w-full object-cover" />
               <button type="button" onClick={() => { setFile(null); setPreview(null); }} aria-label="Quitar foto" className="absolute right-2 top-2 flex size-10 items-center justify-center rounded-full border-none bg-black/60 text-white cursor-pointer">
                 <span className="material-symbols-outlined" aria-hidden="true">delete</span>
               </button>

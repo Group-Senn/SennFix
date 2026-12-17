@@ -197,7 +197,7 @@ function UserDashboard({ user, login, logout }) {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.08),transparent_70%)]"></div>
           <div className="relative mb-4">
             {user.imageUrl ? (
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={getAbsoluteImageUrl(user.imageUrl)} 
                 onError={handleImageError}
                 alt={user.name} 
@@ -231,9 +231,9 @@ function UserDashboard({ user, login, logout }) {
                 <label className="relative cursor-pointer group">
                   <div className="w-24 h-24 rounded-full bg-slate-100 dark:bg-background-dark border-2 border-primary/20 overflow-hidden flex items-center justify-center">
                     {editPreview ? (
-                      <img src={editPreview} alt="Preview" className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={editPreview} alt="Preview" className="w-full h-full object-cover" />
                     ) : user.imageUrl ? (
-                      <img src={getAbsoluteImageUrl(user.imageUrl)} onError={handleImageError} alt="Avatar" className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(user.imageUrl)} onError={handleImageError} alt="Avatar" className="w-full h-full object-cover" />
                     ) : (
                       <span className="material-symbols-outlined text-4xl text-muted">add_a_photo</span>
                     )}
@@ -402,7 +402,7 @@ function UserDashboard({ user, login, logout }) {
 
                         return (
                           <div key={photo.id} className="relative aspect-square rounded-2xl overflow-hidden border border-primary/10 group bg-slate-50 dark:bg-background-dark">
-                            <img src={getAbsoluteImageUrl(photo.image_url)} onError={handleGalleryError} alt="Trabajo" className="w-full h-full object-cover" />
+                            <img loading="lazy" decoding="async" src={getAbsoluteImageUrl(photo.image_url)} onError={handleGalleryError} alt="Trabajo" className="w-full h-full object-cover" />
                             
                             {/* Badge de Estado */}
                             <span className={`absolute top-2 left-2 px-1.5 py-0.5 text-xs font-bold rounded shadow-sm ${badgeClass}`}>

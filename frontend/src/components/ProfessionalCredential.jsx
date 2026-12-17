@@ -19,7 +19,7 @@ function ProfessionalCredential({ professional }) {
       </div>
 
       <div className="flex flex-col flex-1 px-4 pb-4 -mt-6">
-        <img
+        <img loading="lazy" decoding="async"
           src={getAbsoluteImageUrl(imageUrl)}
           onError={handleImageError}
           alt={name}

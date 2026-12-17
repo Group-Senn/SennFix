@@ -12,8 +12,8 @@ function DesktopFooter() {
       <div className="mx-auto grid max-w-6xl grid-cols-4 gap-8 px-8 py-10">
         <div>
           <Link to="/home" className="inline-flex items-center gap-2" aria-label="SENN Fix, inicio">
-            <img src={logoNavDark} alt="" className="h-9 w-auto" />
-            <img src={letraDark} alt="" className="h-6 w-auto" />
+            <img loading="lazy" decoding="async" src={logoNavDark} alt="" className="h-9 w-auto" />
+            <img loading="lazy" decoding="async" src={letraDark} alt="" className="h-6 w-auto" />
           </Link>
           <p className="mt-4 max-w-[240px] text-sm leading-relaxed text-white/70">
             Soluciones profesionales para el hogar y la oficina a un solo toque. Conectamos a los mejores profesionales con tus necesidades diarias.

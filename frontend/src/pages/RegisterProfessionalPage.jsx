@@ -336,7 +336,7 @@ function RegisterProfessionalPage() {
             <label htmlFor="profileImage" className="cursor-pointer group">
               <div className="w-24 h-24 rounded-full bg-slate-50 dark:bg-background-dark flex items-center justify-center text-muted dark:text-slate-400 ring-4 ring-primary/10 group-focus-within/photo:ring-primary dark:ring-slate-700 overflow-hidden relative">
                 {imagePreview ? (
-                  <img src={imagePreview} alt="Vista previa" className="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={imagePreview} alt="Vista previa" className="w-full h-full object-cover" />
                 ) : (
                   <span aria-hidden="true" className="material-symbols-outlined text-5xl">add_a_photo</span>
                 )}
